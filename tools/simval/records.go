@@ -312,6 +312,9 @@ func (r record) attackType() string {
 // the spell uses: a judgement is ranged, with no ranged weapon in sight.
 const dmgClassRanged = 3
 
+// SPELL_DAMAGE_CLASS_MAGIC.
+const dmgClassMagic = 1
+
 // tableAttackType is the attack the yellow table was rolled for.
 func (r record) tableAttackType() string {
 	if r.Spell.DmgClass == dmgClassRanged {

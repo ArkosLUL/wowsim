@@ -5939,6 +5939,64 @@ Cross-review (2026-10-25; report `.wave-loop\z17b-run1\xreview.md`):
   `spell_groups.json`, the recaptured records and logs with their drop lists and README rows, the guide facts its
   changes make wrong, a new `#### As built` at the end of this section.
 
+#### As built
+
+Stage capture (live server `b116692d3`, `updates` lists `2026_10_31_01`; notes in `tmp/ec-upstream3-capture.md`):
+- Spelldump recaptured, still 10856 spells; only the `scripts` field of Sudden Death 29723 to 29725 moved (they lose
+  `spell_war_sudden_death_aura`, `2026_10_28_01`): already matches. gen_serverdata found no DB disagreement and no
+  serverdata row moved. Six ids keep their committed lines (11350, 11351, 50689, 65861, 67485, 69734). `spellids`
+  reports nothing missing but 26545 and 53258.
+- Spell groups (211178758): Intellect Buffs 1124 and Spirit Buffs 1125 swapped their single-buff subgroups;
+  `spell_groups.json` re-exported, `TestSimSpellGroups` passes, `applyBuffEffects` already takes the max: already matches.
+
+Stage combat (offline; notes in `tmp/ec-upstream3-combat.md`, verdicts and the live plan in `tmp/ec-upstream3-audit.md`):
+- Combat table (727721cf8): fixed. `MeleeCritSuppressionPct` gives 0.12% a defense point over the attacker's max skill
+  against a creature, +3% from 15 points (4.8% vs a +3 boss); a player victim keeps 0.04%, so the boss's crit against
+  a player and the Caps tab's crit immunity (`sim/statcaps`) are unchanged. `SpellCritSuppressionPct` cuts harmful
+  magic class spells on a creature by 0.3% at +2 levels, 2.1% at +3, 0.7% a level more (`Spell.SpellCritChance`,
+  the caster's own level; positive spells and player targets are exempt; the chance can go below 0 as the server's).
+  Glancing is rolled at the attacker's level or above (`GlanceBP`: 6% + 1.2% a skill point, 24% vs +3), each glance
+  rolling its own percent off (`GlanceReductionRange`, `rollGlancingMultiplier`): 1 to 10% at the same level or +1, 20 to
+  30% at +3. Same attackers as before glance (players, `SummonedAsPet` pets); crit applies to players, pets, guardians
+  and totems alike. Tests failing on the old rules: `sim/core/crit_suppression_test.go`, `TestMeleeCritSuppression`,
+  `TestSpellCritSuppression`, `TestGlancing`, `TestWhiteSwingRates`, `TestOnlyPlayersAndPetsGlance`.
+- simval: `check.go` and `whitedamage.go` follow the new rules; records from before 727721cf8 pass under the old rule
+  with a detail that says so (`acceptOldRule`; `simval.jsonl`, `pets.jsonl`), and `droppedMobs` (Giant dummy `crit taken`,
+  24 checks) and `droppedFightChecks` (DeathknightBlood Bloodworm crits, ShamanEnhancement glance mean) have README rows
+  naming 727721cf8. They come out when the live stage re-records. `mobs.go` no longer floors the expected crit at 0.
+- ICC buff (445201df9): out of the sim's scope; the sim keeps the fixed 30% (the user's call), said in server-parity.md and
+  tank-modeling.md.
+- Read, likely moot: 15ad2d4bd, 4ad75f467, 9f66f29d9, 2cbedc560, b154239f0, 730ec98ed, 6d843ca92, b0b2c5dd7, f57777d50,
+  a0e58f115, 460e24980, 5cb5a3dfb, `2026_10_25_03` and mod-playerbots `1f679ce9a`: out of the sim's scope; b0b2c5dd7
+  already matches (the tables override). The other 20 commits and 23 SQL files are server operation, quests, locale and
+  boss scripts: out of scope. No SQL names a dummy.
+- Goldens (one full run; 33 of 37 suites move, only the healing suites stay): every DPS suite loses crit. Average-Default
+  DPS: Blood -2.481%, Frost DK -2.506, FrostUH -2.641, Unholy -2.781, BloodTank -2.584, Balance -1.864, BalancePhase3
+  -1.622, Feral -2.851, FeralApl -2.065, FeralTank -3.432, BM -2.577, MM -3.305, SV -2.772, Arcane -1.199, Fire -1.825,
+  mage Frost -1.330, FrostFire -1.897, Holy paladin -3.207, Protection -2.400, Retribution -2.550, Shadow -1.758, Smite
+  -0.999, Assassination -3.346, Combat -2.618, Subtlety -1.953, Elemental -2.314, Enhancement -2.194, Affliction -1.260,
+  Demonology -1.379, Destruction -1.682, Arms -3.570, Fury -3.750, ProtectionWarrior -4.578. Taken apart: physical crit
+  alone moves the melee, ranged and pet suites by 0.0 to 4.1%, the spell cut the casters by 1.0 to 1.9%, and glancing
+  gives back 0.3 to 0.5% on white-heavy suites (24% of whites at 0.75 against 25% at 0.70). Per-suite columns and rates
+  in `tmp/ec-upstream3-combat.md`.
+- Live plan (about 25 min): `e2e/run.sh` for `simval.jsonl`, `TestSimvalMobs`, `TestPetfixRecords`, and
+  `TestSimvalFight` for DeathknightBlood and ShamanEnhancement; commands, numbers and drop removals in the audit notes.
+
+Stage live (server `b116692d3`, about 14 min; notes in `tmp/ec-upstream3-live.md`):
+- Re-recorded and replaced: `simval.jsonl` (with `damage.jsonl`), `mobs.jsonl`, `pets.jsonl` and the DeathknightBlood and
+  ShamanEnhancement fight logs. Server numbers match the sim: crit suppression 4.8% vs a +3 boss, spell cut 2.1%, glancing
+  24% with a 0.75 mean, Lava Burst and Exorcism `critTaken` included. The old-rule fallbacks (`acceptOldRule`, the inline
+  crit and glance ones), `droppedMobs` and `droppedFightChecks` entries and their README rows are gone.
+- Module follow-up (C++/e2e, read-only here): `SimValidationSnapshot.cpp:360` derives `glancingBp` as
+  `min((10 + defenseSkill - skill) * 100, 4000)`; the server now rolls `600 + (defense - skill) * 120` from the
+  creature's level, 0 when below 0. Until then `white glancing` passes on the old value with a detail saying so. Update the
+  module's e2e assertions too: `simval_test.go:264,268,327,342` (`boss glancingBp` 2500, crit suppression `-0.6`) and the
+  white-damage and `TestSimvalMobs` melee table checks (25% glancing), which fail on the live server. `TestSimvalP7TankDruid`
+  can fail once on a talent save race; rerun it.
+- Verification: 33 suites move on goldens as in stage combat (deltas unchanged), the rest pass; `tools/simval`, `simval.jsonl`
+  (1135 of 1135), `spellids` (only 26545 and 53258 unknown), vet and gofmt are clean.
+
+
 ### EC-CORE-FIX13 (Z18; changes goldens, full suite; stages: code)
 
 Scratch paths below are under `G:\DevStuff\GitHub\.wave-loop\`.

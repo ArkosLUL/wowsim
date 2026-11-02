@@ -152,18 +152,27 @@ func MeleeMissBP(in MeleeTableInput, isSpell bool) int32 {
 }
 
 // GlanceBP is capped at 40% and only players and their pets land one, against
-// something above their own level that is neither.
+// a creature of their own level or higher. 6% at the same level, 1.2% more a
+// skill point, so 24% against a +3 boss.
 func GlanceBP(in MeleeTableInput) int32 {
-	if !in.AttackerIsPlayerOrPet || in.DefenderIsPlayerOrPet || in.AttackerLevel >= in.DefenderLevel {
+	if !in.AttackerIsPlayerOrPet || in.DefenderIsPlayerOrPet || in.AttackerLevel > in.DefenderLevel {
 		return 0
 	}
-	return min((10+in.DefenderSkill-min(in.AttackerSkill, in.AttackerMaxSkill))*100, 4000)
+	chance := min(600+(in.DefenderSkill-min(in.AttackerSkill, in.AttackerMaxSkill))*120, 4000)
+	return max(chance, 0)
 }
 
-// GlancingMultiplier is 0.1 off per level, three levels deep at most, so 0.70
-// against a level 83 boss. It reads the raw levels, not the boss flag's.
-func GlancingMultiplier(attackerLevel int32, defenderLevel int32) float64 {
-	return 1 - float64(min(max(defenderLevel-attackerLevel, 0), 3))*0.1
+// GlanceReductionRange is the inclusive percent range a glance takes off the
+// damage: 1 to 10 at the same level or +1, up to 20 to 30 at +3.
+func GlanceReductionRange(attackerLevel int32, defenderLevel int32) (lo int32, hi int32) {
+	hi = min(max(defenderLevel-attackerLevel, 1), 3) * 10
+	return max(1, hi-10), hi
+}
+
+// GlancingMultiplier is what one glance keeps of the damage, from the percent it
+// rolled. The server holds it in a float32.
+func GlancingMultiplier(reductionPct int32) float64 {
+	return float64(1 - float32(reductionPct)/100)
 }
 
 // CrushBP needs four levels and fifteen points of skill, so nothing a level 83
@@ -289,12 +298,34 @@ func PartialBlockBP(blockPct float32, attackerOwnSkill int32, defenderOwnMaxSkil
 	return chanceToBP(chance)
 }
 
-// MeleeCritSuppressionPct is the term GetUnitCriticalChance adds from the skill
-// difference, and SpellDoneCritChance repeats for melee and ranged class spells.
-// It is worth -0.6% against a level 83 boss, not retail's -4.8%. Spells of the
-// magic damage class get nothing at all.
-func MeleeCritSuppressionPct(attackerMaxSkill int32, defenderSkill int32) float64 {
-	return float64(defenderSkill-attackerMaxSkill) * PercentPerSkillPoint
+// MeleeCritSuppressionPct is what Unit::GetCritChanceFromSkillDiff takes off the
+// crit chance, for white hits and melee or ranged class spells. A creature that
+// out-defends the attacker costs 0.12% a point, plus 3% from 15 points: 4.8%
+// against a +3 boss. A player defender, or a skill lead, keeps 0.04% a point
+// (a lead comes back negative). Magic class spells use SpellCritSuppressionPct.
+func MeleeCritSuppressionPct(attackerMaxSkill int32, defenderSkill int32, defenderIsPlayer bool) float64 {
+	diff := defenderSkill - attackerMaxSkill
+	if defenderIsPlayer || diff <= 0 {
+		return float64(diff) * PercentPerSkillPoint
+	}
+	suppression := float64(diff) * 0.12
+	if diff >= 15 {
+		suppression += 3
+	}
+	return suppression
+}
+
+// SpellCritSuppressionPct is the cut Unit::SpellTakenCritChance makes to a harmful
+// magic class spell on a creature, by how many levels it reads above the caster:
+// none at +1, 0.3% at +2, 2.1% at +3 and 0.7% more a level after.
+func SpellCritSuppressionPct(levelDiff int32) float64 {
+	switch {
+	case levelDiff == 2:
+		return 0.3
+	case levelDiff >= 3:
+		return 2.1 + float64(levelDiff-3)*0.7
+	}
+	return 0
 }
 
 // SpellMissBP is MagicSpellHitResult's miss threshold. The server rolls

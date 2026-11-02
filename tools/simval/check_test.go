@@ -49,8 +49,8 @@ func TestAgainstServerRecords(t *testing.T) {
 }
 
 // No armor, no attack power and a 10 to 12 weapon leave the rolls 10, 11 and 12: the server truncates
-// the range and rounds armor up, so the 0.7 glance floors 7.7 to 7 and 8.4 to 8, and a level 83
-// creature blocks 41.
+// the range and rounds armor up, a glance keeps 70 to 80% in whole percents and floors each (257 over
+// 33 combinations), and a level 83 creature blocks 41.
 func TestWhiteDamageModelOnHandCheckedRolls(t *testing.T) {
 	body := func(normal, glancing float64) record {
 		return spellRecord(t, fmt.Sprintf(`{
@@ -66,13 +66,13 @@ func TestWhiteDamageModelOnHandCheckedRolls(t *testing.T) {
 		}`, normal, glancing))
 	}
 
-	for _, check := range whiteDamageChecks(body(11, 7.0+1.0/3), 0, 2) {
+	for _, check := range whiteDamageChecks(body(11, 257.0/33), 0, 2) {
 		if !check.Passed {
 			t.Errorf("%s: %s", check.Name, check.Detail)
 		}
 	}
 	failed := 0
-	for _, check := range whiteDamageChecks(body(12, 7.0+1.0/3), 0, 2) {
+	for _, check := range whiteDamageChecks(body(12, 257.0/33), 0, 2) {
 		if !check.Passed {
 			failed++
 		}
@@ -95,7 +95,7 @@ func TestWhiteDamageModelTakesArmorPenetrationAuras(t *testing.T) {
 			"outcomes": {
 				"normal": {"count": 1000, "meanDamage": 51},
 				"crit": {"count": 1000, "meanDamage": 102},
-				"glancing": {"count": 1000, "meanDamage": 35},
+				"glancing": {"count": 1000, "meanDamage": 37.727272727},
 				"block": {"count": 1000, "meanDamage": 10}
 			}
 		}`, armorPenPct))

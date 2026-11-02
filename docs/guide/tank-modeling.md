@@ -25,7 +25,8 @@ melee-only `GenericBossTarget` instead, with Patchwerk's numbers.
   `Target.enemy_dodge_multiplier`, which core's melee table reads. Core has no hit for an enemy's swing, so the
   AI takes `hitChance` off `PseudoStats.IncreasedMissChance`.
 - `icecrownBuff` is Icecrown's +30% health, damage and healing (ICC.Buff.Horde 73822, ICC.Buff.Alliance 73828: auras
-  133, 79, 136, cast on every player inside). Every tank request sets `raid.buffs.strengthOfWrynn` to it, whatever
+  133, 79, 136, cast on every player inside). The server's buff is progressive (5% to 30%); the sim keeps the
+  30% by choice ([server parity](server-parity.md)). Every tank request sets `raid.buffs.strengthOfWrynn` to it, whatever
   the page had, so phase 4 has it and the rest don't. The pin (below) sims the buffed fight, and the healing
   model's heals take ×1.3 on top of it through `HealingTakenMultiplier`.
 - The boss's hit chance and each ability travel as labelled `target_inputs`, an ability starting at its

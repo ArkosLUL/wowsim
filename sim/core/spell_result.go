@@ -299,11 +299,23 @@ func (spell *Spell) spellCritRating(target *Unit) float64 {
 		target.PseudoStats.BonusSpellCritRatingTaken
 }
 
-// SpellCritChance has no level-based suppression: SpellDoneCritChance only
-// applies the skill term to melee and ranged damage class spells, which go
-// through PhysicalCritChance instead.
+// SpellCritChance takes the level cut SpellTakenCritChance makes to a harmful
+// spell on a creature. The skill term is for melee and ranged damage class
+// spells, which go through PhysicalCritChance instead. It can come out below 0,
+// as on the server, where the roll then never crits.
 func (spell *Spell) SpellCritChance(target *Unit) float64 {
-	return spell.spellCritRating(target) / (CritRatingPerCritChance * 100)
+	return spell.spellCritRating(target)/(CritRatingPerCritChance*100) - spell.spellCritSuppression(target)
+}
+
+func (spell *Spell) spellCritSuppression(target *Unit) float64 {
+	if target.Type != EnemyUnit {
+		return 0
+	}
+	if sd := spell.ServerSpell(); sd != nil && sd.Flags&serverdata.FlagPositive != 0 {
+		return 0
+	}
+	caster := spell.Unit
+	return SpellCritSuppressionPct(LevelForTarget(target.Level, target.IsWorldBoss, caster.Level)-caster.Level) / 100
 }
 func (spell *Spell) MagicCritCheck(sim *Simulation, target *Unit) bool {
 	critChance := spell.SpellCritChance(target)

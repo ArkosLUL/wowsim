@@ -62,6 +62,9 @@ and every test's run line.
     mobs that swing back ([update timing](spell-data-and-timing.md#update-timing)).
 
 Gotchas (GM commands' own are in [server-dev gotchas](azerothcore-server.md#server-dev-gotchas)):
+- A `melee` or `taken` record's derived `glancingBp` is the module's old formula (10% plus 1% a point, below the
+  creature's level only), not the server's rolled one (6% plus 1.2% a point): trust the rolled rate. Its
+  `TestSimvalWarrior`, `TestSimvalWhiteDamage` and `TestSimvalMobs` assertions hold the old glancing and crit numbers too.
 - Armor can't be equipped or removed in combat (equip error 60), and `.simval threat` engages the dummy, so
   `.combatstop` first.
 - Equipping starts item proc cooldowns (`Player::ApplyEquipCooldown`), so equip under `.cheat cooldown`.
