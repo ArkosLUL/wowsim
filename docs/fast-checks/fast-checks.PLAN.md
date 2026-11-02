@@ -1,7 +1,8 @@
 # fast-checks: one fast check call for wowsim agents
 
-**Status:** P1, P2 and P3 landed; idle-machine timings next, timing the baseline with the pre-P1
-`dock.sh` (`d511cb999`). Branch `fast-checks`, worktree
+**Status:** landed (P1, P2, P3 on master). Idle-machine timings skipped by the user's call; the table
+below holds the numbers measured with the AC server up. Follow-up: parallel `tools/simval` and
+`sim/optimizer` tests, planned as its own effort. Branch `fast-checks`, worktree
 `G:\DevStuff\GitHub\wowsimwotlk-checks`.
 
 ## Notes from P1 and P2
@@ -19,18 +20,21 @@
 
 ## Timings
 
-Idle machine (AC server stopped), wall seconds.
+Wall seconds, AC server up. Before: agents' runs and int-check logs from Oct 19–26.
 
-| Command | Baseline | P1 | P2 | P3 |
-|---|---|---|---|---|
-| `dock.sh test -count=1 ./sim/... ./tools/... ./cmd/...` | | | | |
-| `dock.sh test -count=1 ./sim/rogue` | | | | |
-| `dock.sh tsc` | | | | |
-| `dock.sh exec make dist/wotlk/.dirstamp` | | | | |
-| check, no-op rerun | | | | |
-| check, one-spec edit | | | | |
-| check `--fresh`, full | | | | |
-| `dock.sh dev-up` | | | | |
+| Task | Before | After |
+|---|---|---|
+| Full Go suite, `-count=1` | ~230 (int-check's test step) | 191–198 |
+| Full Go suite, unchanged tree | not cached (goldens never cached) | 5 |
+| `./sim/rogue`, `-count=1` | — | 26 |
+| tsc | 98–137 | 10 |
+| eslint | ~37 per file | 1–5 total |
+| check, no-op rerun | — | 12 |
+| check, one-spec edit | — | ~195 (simval and optimizer rerun) |
+| Integration check, all fresh | int-check: ~366 idle, 504 median | 198 |
+| UI build, clean | `make dist`: 237 median | 87–90 (`dock.sh dist`) |
+| UI build, unchanged | — | 6 |
+| Dev server ready after a UI edit | ~237 build + ~183 start | 82–87 (`dock.sh dev-up`) |
 
 ## Context
 
