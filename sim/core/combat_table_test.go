@@ -58,7 +58,7 @@ func TestWhiteMeleeTableVsBoss(t *testing.T) {
 		Dodge:  645,
 		Parry:  1400,
 		Block:  560,
-		Glance: 2500,
+		Glance: 2400,
 	})
 
 	// Sword Specialization is 3 expertise, so 0.75% off dodge and parry.
@@ -69,7 +69,7 @@ func TestWhiteMeleeTableVsBoss(t *testing.T) {
 		Dodge:  570,
 		Parry:  1325,
 		Block:  560,
-		Glance: 2500,
+		Glance: 2400,
 	})
 
 	behind := bossDummy()
@@ -77,7 +77,7 @@ func TestWhiteMeleeTableVsBoss(t *testing.T) {
 	checkTable(t, "boss from behind", WhiteMeleeTableBP(behind), MeleeTableBP{
 		Miss:   800,
 		Dodge:  645,
-		Glance: 2500,
+		Glance: 2400,
 	})
 
 	dualWield := bossDummy()
@@ -99,7 +99,7 @@ func TestWhiteMeleeTableVsNonBoss(t *testing.T) {
 		Dodge:  560,
 		Parry:  560,
 		Block:  560,
-		Glance: 2500,
+		Glance: 2400,
 	})
 
 	beast := eliteDummy()
@@ -109,10 +109,11 @@ func TestWhiteMeleeTableVsNonBoss(t *testing.T) {
 	}
 
 	checkTable(t, "level 80", WhiteMeleeTableBP(levelEightyDummy()), MeleeTableBP{
-		Miss:  500,
-		Dodge: 500,
-		Parry: 500,
-		Block: 500,
+		Miss:   500,
+		Dodge:  500,
+		Parry:  500,
+		Block:  500,
+		Glance: 600,
 	})
 }
 
@@ -196,12 +197,14 @@ func TestGlancing(t *testing.T) {
 	for _, tc := range []struct {
 		defenderLevel int32
 		chanceBP      int32
-		multiplier    float64
+		reductionLo   int32
+		reductionHi   int32
 	}{
-		{80, 0, 1},
-		{81, 1500, 0.9},
-		{82, 2000, 0.8},
-		{83, 2500, 0.7},
+		{79, 0, 1, 10},
+		{80, 600, 1, 10},
+		{81, 1200, 1, 10},
+		{82, 1800, 10, 20},
+		{83, 2400, 20, 30},
 	} {
 		in := eliteDummy()
 		in.DefenderLevel = tc.defenderLevel
@@ -211,8 +214,8 @@ func TestGlancing(t *testing.T) {
 		if got := GlanceBP(in); got != tc.chanceBP {
 			t.Errorf("glance chance vs level %d = %d, want %d", tc.defenderLevel, got, tc.chanceBP)
 		}
-		if got := GlancingMultiplier(80, tc.defenderLevel); math.Abs(got-tc.multiplier) > 1e-12 {
-			t.Errorf("glance multiplier vs level %d = %.2f, want %.2f", tc.defenderLevel, got, tc.multiplier)
+		if lo, hi := GlanceReductionRange(80, tc.defenderLevel); lo != tc.reductionLo || hi != tc.reductionHi {
+			t.Errorf("glance reduction vs level %d = %d to %d, want %d to %d", tc.defenderLevel, lo, hi, tc.reductionLo, tc.reductionHi)
 		}
 	}
 
@@ -236,7 +239,7 @@ func TestCreatureVsPlayerTable(t *testing.T) {
 		DefenderIsPlayerOrPet: true,
 		MissPct:               5,
 		BlockPct:              5,
-		CritPct:               5 - float32(MeleeCritSuppressionPct(415, 400)),
+		CritPct:               5 - float32(MeleeCritSuppressionPct(415, 400, true)),
 		InFront:               true,
 		CanDodge:              true,
 		CanBlock:              true,
@@ -269,12 +272,36 @@ func TestCreatureVsPlayerTable(t *testing.T) {
 	}
 }
 
+// GetCritChanceFromSkillDiff: 0.12% a skill point against a creature that out-defends the
+// attacker, 3% more from 15 points, and the old 0.04% against a player.
 func TestMeleeCritSuppression(t *testing.T) {
-	if got := MeleeCritSuppressionPct(400, 415); math.Abs(got-0.6) > 1e-12 {
-		t.Errorf("crit suppression vs boss = %.2f%%, want 0.6%%", got)
+	for _, tc := range []struct {
+		name             string
+		attackerMax      int32
+		defenderSkill    int32
+		defenderIsPlayer bool
+		want             float64
+	}{
+		{"level 80 creature", 400, 400, false, 0},
+		{"+1 creature", 400, 405, false, 0.6},
+		{"+2 creature", 400, 410, false, 1.2},
+		{"+3 boss", 400, 415, false, 4.8},
+		{"+4 creature", 400, 420, false, 3 + 20*0.12},
+		{"player defender keeps 0.04", 400, 415, true, 0.6},
+		{"skill lead is a bonus", 415, 400, false, -0.6},
+	} {
+		if got := MeleeCritSuppressionPct(tc.attackerMax, tc.defenderSkill, tc.defenderIsPlayer); math.Abs(got-tc.want) > 1e-12 {
+			t.Errorf("%s: crit suppression = %.4f%%, want %.4f%%", tc.name, got, tc.want)
+		}
 	}
-	if got := MeleeCritSuppressionPct(400, 400); got != 0 {
-		t.Errorf("crit suppression vs level 80 = %.2f%%, want 0", got)
+}
+
+// SpellTakenCritChance: nothing at +1, 0.3% at +2, 2.1% at +3 and 0.7% a level past it.
+func TestSpellCritSuppression(t *testing.T) {
+	for levelDiff, want := range map[int32]float64{0: 0, 1: 0, 2: 0.3, 3: 2.1, 4: 2.8, 5: 3.5} {
+		if got := SpellCritSuppressionPct(levelDiff); math.Abs(got-want) > 1e-12 {
+			t.Errorf("spell crit suppression at +%d = %.2f%%, want %.2f%%", levelDiff, got, want)
+		}
 	}
 }
 

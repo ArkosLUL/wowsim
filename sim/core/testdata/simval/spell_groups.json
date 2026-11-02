@@ -109,7 +109,7 @@
   {"id":1121,"rule":1,"description":"Elemental Slave Buffs","members":[3671,3672,3673]},
   {"id":1122,"rule":3,"description":"Temporary Haste Buffs","members":[2825,10060,32182]},
   {"id":1123,"rule":4,"description":"Power Infusion and Arcane Power","members":[10060,12042]},
-  {"id":1124,"rule":3,"description":"Intellect Buffs","members":[-1115,-1085,-1073]},
-  {"id":1125,"rule":3,"description":"Spirit Buffs","members":[-1083,-1073]},
+  {"id":1124,"rule":3,"description":"Intellect Buffs","members":[-1115,-1083,-1073]},
+  {"id":1125,"rule":3,"description":"Spirit Buffs","members":[-1085,-1073]},
   {"id":1126,"rule":3,"description":"Stamina Buffs","members":[-1115,-1084]}
 ]}

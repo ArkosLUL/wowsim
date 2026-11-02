@@ -154,7 +154,7 @@ func (spell *Spell) OutcomeMagicHit(sim *Simulation, result *SpellResult, attack
 
 func (spell *Spell) OutcomeMeleeWhite(sim *Simulation, result *SpellResult, attackTable *AttackTable) {
 	table := WhiteMeleeTableBP(spell.WhiteTableInput(attackTable))
-	if !result.applyMeleeTable(spell, attackTable, table, sim.rollBP(spell.Unit, "White Hit Table"), false) {
+	if !result.applyMeleeTable(sim, spell, attackTable, table, sim.rollBP(spell.Unit, "White Hit Table"), false) {
 		result.applyAttackTableHit(spell)
 	}
 }
@@ -199,7 +199,7 @@ func (spell *Spell) OutcomeRangedHitAndCrit(sim *Simulation, result *SpellResult
 func (dot *Dot) OutcomeRangedHitAndCritSnapshot(sim *Simulation, result *SpellResult, attackTable *AttackTable) {
 	spell := dot.Spell
 	table := YellowMeleeTableBP(spell.YellowTableInput(attackTable), YellowOptions{Ranged: true})
-	if result.applyMeleeTable(spell, attackTable, table, sim.rollBP(spell.Unit, "White Hit Table"), true) {
+	if result.applyMeleeTable(sim, spell, attackTable, table, sim.rollBP(spell.Unit, "White Hit Table"), true) {
 		return
 	}
 
@@ -217,7 +217,7 @@ func (dot *Dot) OutcomeRangedHitAndCritSnapshot(sim *Simulation, result *SpellRe
 
 func (spell *Spell) OutcomeEnemyMeleeWhite(sim *Simulation, result *SpellResult, attackTable *AttackTable) {
 	table := WhiteMeleeTableBP(spell.WhiteTableInput(attackTable))
-	if !result.applyMeleeTable(spell, attackTable, table, sim.rollBP(spell.Unit, "Enemy White Hit Table"), false) {
+	if !result.applyMeleeTable(sim, spell, attackTable, table, sim.rollBP(spell.Unit, "Enemy White Hit Table"), false) {
 		result.applyAttackTableHit(spell)
 	}
 }
@@ -243,7 +243,7 @@ func (spell *Spell) rollYellow(sim *Simulation, result *SpellResult, attackTable
 	alwaysHit := spell.Flags.Matches(SpellFlagAlwaysHit)
 	if !alwaysHit {
 		table := YellowMeleeTableBP(spell.YellowTableInput(attackTable), opts)
-		if result.applyMeleeTable(spell, attackTable, table, sim.rollBP(spell.Unit, "White Hit Table"), true) {
+		if result.applyMeleeTable(sim, spell, attackTable, table, sim.rollBP(spell.Unit, "White Hit Table"), true) {
 			return
 		}
 	}
@@ -265,7 +265,7 @@ func (spell *Spell) rollYellow(sim *Simulation, result *SpellResult, attackTable
 // blockIsFull is for the yellow table, where a block only shows up for
 // COMPLETELY_BLOCKED spells and stops them outright (SPELL_MISS_BLOCK). A white
 // block is a partial one that still lands.
-func (result *SpellResult) applyMeleeTable(spell *Spell, attackTable *AttackTable, table MeleeTableBP, roll int32, blockIsFull bool) bool {
+func (result *SpellResult) applyMeleeTable(sim *Simulation, spell *Spell, attackTable *AttackTable, table MeleeTableBP, roll int32, blockIsFull bool) bool {
 	metrics := &spell.SpellMetrics[result.Target.UnitIndex]
 	sum := table.Miss
 
@@ -304,7 +304,7 @@ func (result *SpellResult) applyMeleeTable(spell *Spell, attackTable *AttackTabl
 
 	if sum += table.Glance; roll < sum {
 		result.Outcome = OutcomeGlance
-		result.Damage *= attackTable.GlanceMultiplier
+		result.Damage *= attackTable.rollGlancingMultiplier(sim, spell.Unit)
 		metrics.Glances++
 		return true
 	}
@@ -327,6 +327,14 @@ func (result *SpellResult) applyMeleeTable(spell *Spell, attackTable *AttackTabl
 	}
 
 	return false
+}
+
+// rollGlancingMultiplier is CalculateMeleeDamage's irand over the reduction range,
+// drawn again for every glance.
+func (at *AttackTable) rollGlancingMultiplier(sim *Simulation, attacker *Unit) float64 {
+	lo, hi := at.GlanceReductionMin, at.GlanceReductionMax
+	reduction := lo + int32(sim.UnitRandomFloat(attacker, "Glancing Damage")*float64(hi-lo+1))
+	return GlancingMultiplier(min(reduction, hi))
 }
 
 // rollPartialBlock is isSpellBlocked, which CalculateSpellDamageTaken rolls on
@@ -447,7 +455,7 @@ func (spell *Spell) enemyCritChance(attackTable *AttackTable) float64 {
 	critChance := (spell.Unit.stats[stats.MeleeCrit]+spell.BonusCritRating)/(CritRatingPerCritChance*100) -
 		defender.stats[stats.Resilience]/ResilienceRatingPerCritReductionChance/100 -
 		defender.PseudoStats.ReducedCritTakenChance -
-		MeleeCritSuppressionPct(attackTable.AttackerSkill, defenseSkill)/100
+		MeleeCritSuppressionPct(attackTable.AttackerSkill, defenseSkill, defender.Type == PlayerUnit)/100
 	return max(0, critChance)
 }
 
@@ -470,7 +478,7 @@ func (spell *Spell) OutcomeExpectedMagicCrit(_ *Simulation, result *SpellResult,
 	}
 
 	averageMultiplier := 1.0
-	averageMultiplier += spell.SpellCritChance(result.Target) * (spell.CritMultiplier - 1)
+	averageMultiplier += max(0, spell.SpellCritChance(result.Target)) * (spell.CritMultiplier - 1)
 
 	result.Damage *= averageMultiplier
 }
@@ -482,7 +490,7 @@ func (spell *Spell) OutcomeExpectedMagicHitAndCrit(_ *Simulation, result *SpellR
 
 	averageMultiplier := 1.0
 	averageMultiplier -= spell.SpellChanceToMiss(attackTable)
-	averageMultiplier += averageMultiplier * spell.SpellCritChance(result.Target) * (spell.CritMultiplier - 1)
+	averageMultiplier += averageMultiplier * max(0, spell.SpellCritChance(result.Target)) * (spell.CritMultiplier - 1)
 
 	result.Damage *= averageMultiplier
 }

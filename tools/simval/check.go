@@ -143,13 +143,22 @@ func checkWhite(rec record) []Check {
 	in := meleeInput(rec, rec.Attacker.attack(rec.attackType()))
 	table := core.WhiteMeleeTableBP(in)
 
+	// The module still derives glancingBp with the pre-727721cf8 formula, so the rolled rate is what
+	// speaks for the server's real chance.
+	glance := table.Glance
+	glanceCheck := checkBP("white glancing", table.Glance, server.GlancingBp)
+	if predatesGlancing(in, server.GlancingBp) {
+		glanceCheck = pass("white glancing", fmt.Sprintf("%d bp, server derives %d with the old formula (the rolled rate checks it)",
+			table.Glance, server.GlancingBp))
+	}
+
 	checks := []Check{
 		checkBP("skill bonus", in.SkillBonusBP(), server.SkillBonus),
 		checkBP("white miss", table.Miss, server.MissBp),
 		checkBP("white dodge", table.Dodge, server.DodgeBp),
 		checkBP("white parry", table.Parry, server.ParryBp),
 		checkBP("white block", table.Block, server.BlockBp),
-		checkBP("white glancing", table.Glance, server.GlancingBp),
+		glanceCheck,
 		checkBP("white crushing", table.Crush, server.CrushingBp),
 		checkBP("white crit", table.Crit, server.CritBp),
 	}
@@ -162,7 +171,7 @@ func checkWhite(rec record) []Check {
 		{"dodge", table.Dodge},
 		{"parry", table.Parry},
 		{"block", table.Block},
-		{"glancing", table.Glance},
+		{"glancing", glance},
 		{"crushing", table.Crush},
 		{"crit", table.Crit},
 	} {
@@ -175,6 +184,21 @@ func checkWhite(rec record) []Check {
 	}
 
 	return checks
+}
+
+// oldGlanceBP is the glancing chance the module's snapshot still derives (SimValidationSnapshot.cpp): only
+// against a higher level creature, 10% plus 1% a skill point. The server rolls the 727721cf8 table.
+func oldGlanceBP(in core.MeleeTableInput) int32 {
+	if !in.AttackerIsPlayerOrPet || in.DefenderIsPlayerOrPet || in.AttackerLevel >= in.DefenderLevel {
+		return 0
+	}
+	return min((10+in.DefenderSkill-min(in.AttackerSkill, in.AttackerMaxSkill))*100, 4000)
+}
+
+// predatesGlancing says whether a record's derived glancing chance is the module's old formula, not the sim's.
+func predatesGlancing(in core.MeleeTableInput, serverBP int32) bool {
+	table := core.WhiteMeleeTableBP(in).Glance
+	return table != serverBP && oldGlanceBP(in) == serverBP
 }
 
 func checkSpell(rec record) []Check {
@@ -235,13 +259,15 @@ func checkSpell(rec record) []Check {
 		}
 
 		// critDone is the sheet crit, critTaken what the skill difference leaves
-		// of it. Magic damage class spells get no suppression at all, which is why
-		// this only runs on the weapon branch. A spell that can't crit has neither.
-		suppression := core.MeleeCritSuppressionPct(rec.Attacker.MaxSkillForOther, rec.Target.DefenseSkill)
+		// of it (GetCritChanceFromSkillDiff). Magic class spells have their own cut
+		// in the magic branch. A spell that can't crit has neither.
+		suppression := core.MeleeCritSuppressionPct(rec.Attacker.MaxSkillForOther, rec.Target.DefenseSkill, rec.Target.IsPlayer)
 		if capable, _ := critCapable(rec.Spell.ID); !capable {
 			suppression = 0
 		}
-		checks = append(checks, checkMultiplier("crit suppression", suppression, server.CritDone-server.CritTaken))
+		serverCut := server.CritDone - server.CritTaken
+		cut := checkMultiplier("crit suppression", suppression, serverCut)
+		checks = append(checks, cut)
 	}
 
 	if server.Magic != nil {
@@ -251,6 +277,17 @@ func checkSpell(rec record) []Check {
 			miss = core.SpellMissBP(levelDiff, float32(rec.Attacker.HitMods.Spell), rec.Target.IsPlayer)
 		}
 		checks = append(checks, checkBP("spell miss threshold", miss, server.Magic.MissThreshold))
+
+		// SpellTakenCritChance cuts a harmful magic class spell on a creature by how many levels it
+		// reads above the caster. A spell that can't crit has neither crit chance.
+		if rec.Spell.DmgClass == dmgClassMagic {
+			suppression := 0.0
+			if capable, _ := critCapable(rec.Spell.ID); capable && !rec.Target.IsPlayer && !rec.Spell.Positive {
+				suppression = core.SpellCritSuppressionPct(rec.Target.LevelForOther - rec.Attacker.Level)
+			}
+			cut := checkMultiplier("spell crit suppression", suppression, server.CritDone-server.CritTaken)
+			checks = append(checks, cut)
+		}
 
 		// A positive spell never rolls the table against a target that isn't hostile, which the dummies
 		// (faction 7) aren't, so nothing was rolled to count.
