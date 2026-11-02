@@ -1,0 +1,2 @@
+# Linux bash can't run CRLF scripts, and core.autocrlf would hand these out that way
+*.sh text eol=lf

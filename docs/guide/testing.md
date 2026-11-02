@@ -2,16 +2,22 @@
 
 How to verify a change. Run every command in the toolchain container ([dev-environment.md](dev-environment.md)).
 
+The default verification is [tools/check](../../tools/check/README.md): Go tests, vet, gofmt, simval, tsc
+and eslint for the changed files, in one call. The commands below are for targeted runs: one test
+(`dock.sh test -run`), race, benchmarks, the slow suite, depth runs.
+
 ## Go
 
 - Tests: `go test --tags=with_db $(go list ./sim/... | grep -v /sim/web$) ./tools/... ./cmd/...`
   - `sim/web` needs `binary_dist/dist.go`.
-  - `(cached)` means it passed on the same binary, env vars read and files read inside the module,
-    golden suites included. Files outside it (`/ac`, `/dbc`) and the live DB aren't tracked: after
-    those change, `-count=1` reruns. Files are matched by size and mtime: touching a `sim/` `.go` file,
-    even back to the same bytes, reruns `sim`, `sim/optimizer` and `tools/simval` (~3 min), which read
-    the sources.
-  - On a loaded machine `./tools/simval` can pass go's 10 min default: add `-timeout 45m`.
+  - `(cached)` means it passed on identical inputs: the same binary, flags, env vars read and files read
+    inside the module, golden suites included. Files outside it (`/ac`, `/dbc`) and the live DB aren't
+    tracked: after those change, rerun with `-count=1` (the check's `--fresh`). Files are matched by size
+    and mtime: touching a `sim/` `.go` file, even back to the same bytes, reruns `sim`, `sim/optimizer`
+    and `tools/simval` (~3 min), which read the sources.
+  - `dock.sh` sets `GOFLAGS=-timeout=40m` in every container: go's 10 min default is too short for
+    `./tools/simval` on a loaded machine, and `dock.sh test` shares cache entries with the check only
+    under the same `-timeout`.
   - Ready to paste from Git Bash:
     `MSYS_NO_PATHCONV=1 docker compose run --rm toolchain sh -c 'go test --tags=with_db $(go list ./sim/... | grep -v /sim/web$) ./tools/... ./cmd/...'`
   - `dock.sh test [args]` runs `./sim/...` by default and generates `binary_dist` itself.
@@ -61,8 +67,8 @@ How to verify a change. Run every command in the toolchain container ([dev-envir
   `WorldUpdateIntervalMs`. A bound on a time left has to allow the longest world tick, 59 ms live
   (`unit.DurationThroughLastTick(0)` gives it; `TestTheLongestLiveWorldTickIsUnder60Ms` holds a hardcoded bound
   to it).
-- Reviewers build and test too. A review that skipped the build ("Go not installed") once missed a
-  compile error.
+- Reviewers run the check too, again after their fixes. A review that skipped the build ("Go not
+  installed") once missed a compile error.
 
 ## Goldens
 
@@ -133,13 +139,10 @@ How to verify a change. Run every command in the toolchain container ([dev-envir
 - Behaviour: the Playwright suite in `tools/uitest` ([README](../../tools/uitest/README.md)), against a dev
   server. Verify a UI change there, with a test for the behaviour it changes.
 - Type-check: `npx tsc --noEmit`.
-- `npm run lint:js` already fails on master (`bulk_tab.ts`, `equipped_item.ts`, `importers.ts`). Compare
-  each touched file against HEAD instead:
-  `git -c safe.directory=/wotlk show HEAD:$f | npx eslint --stdin --stdin-filename $f` vs `npx eslint $f`.
-  In a worktree, git fails in the container (`.git` points outside the mount): `git show` the HEAD copy
-  into the gitignored `tmp/` on the host, then lint `< tmp/$f` in the container. Name that copy `.txt`:
-  `tsconfig.json` includes `.` with `allowJs`, so a stray `.ts`, `.js` or `.cjs` file under `tmp/` fails the
-  type-check and `make dist`.
+- `npm run lint:js` already fails on master (`bulk_tab.ts`, `equipped_item.ts`, `importers.ts`), so the
+  check's eslint compares each changed file's findings per rule against its baseline.
+- `tsconfig.json` includes `.` with `allowJs`, so a stray `.ts`, `.js` or `.cjs` file under `tmp/` fails a
+  mounted type-check and `make dist`: name scratch copies `.txt`.
 - Add a new import to the existing import line for that module (`import/no-duplicates`).
 - `npm run build` and `npm test` call bazel and don't work.
 

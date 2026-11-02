@@ -1,20 +1,21 @@
 # fast-checks: one fast check call for wowsim agents
 
-**Status:** P1 landed; P2 next. Timings wait for an idle machine (the AC server was in use by another
-work item); the baseline is then timed with master's `dock.sh`. Branch `fast-checks`, worktree
+**Status:** P1 and P2 landed; P3 next. Timings wait for an idle machine (the AC server was in use by
+another work item); the baseline is then timed with master's `dock.sh`. Branch `fast-checks`, worktree
 `G:\DevStuff\GitHub\wowsimwotlk-checks`.
 
-## Carried from P1 into P2
+## Notes from P1 and P2
 
-- Go's test-cache key includes the flags (`-timeout` too): the check passes the same ones every run.
-- Streamed runs aren't interruptible: SIGINT waits for the container, a hard kill leaves it running with
-  its results lost. Name the check's container and `docker rm -f` it from an INT/TERM trap.
+- `tools/check/README.md` is the routing's source of truth; it routes more than the P2 table below
+  (`ui/**/*.json` and `ui/` scripts to `go-test` too; `docs/` scripts by extension).
+- Loaded machine: no-op check 12 s, `--fresh` full 198 s (int-check's median was 504 s), one-spec
+  edit ~3 min 15 s: any spec edit reruns `tools/simval` (~190 s) and `sim/optimizer` (~116 s), whose
+  160 and 227 tests run serially (no `t.Parallel`). That bounds the one-spec target; a follow-up, not
+  this plan's scope.
 - [ac] files (streamed to `/ac`), DBCs and the live DB are outside the module, so a cached test doesn't
   see them change; `--fresh` covers it. Option: unpack [ac] inside the module (e.g. `/wotlk/.ac`,
   symlinked from `/ac`) so go hashes it.
-- `dock.sh delta` lists only dps rows as `gone`; a dropped stats or stat-weights row fails the suite
-  while `delta` calls it unchanged. The check's MOVED rule must not treat such a suite as unexplained.
-- `dock.sh` dispatches at the bottom: sourcing it from `tools/check` needs a guard.
+- Two checks started within ~1 s can both take a slot; a `kill -9` leaves the container holding one.
 
 ## Timings
 

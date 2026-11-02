@@ -34,8 +34,13 @@ docker compose build toolchain   # after a Dockerfile change
   `build`, `proto`, `test [args]`, `tsc`, `run <pkg> [args]`, `exec <cmd>`, `dps`, `delta`,
   `promote <dir>`. `exec` quotes its arguments, so compound commands need `exec bash -c '…'`.
   - `test` and `tsc` stream the checkout (git's files plus the generated protos, `binary_dist/`, and
-    `node_modules` for `tsc`) into a tmpfs, and copy back what the run created or changed when it ends;
-    a file it deletes stays. `run` and `exec` mount it, so writes land as they happen.
+    `node_modules`) into a tmpfs, and copy back what the run created or changed when it ends; a file it
+    deletes stays. `run` and `exec` mount it, so writes land as they happen.
+  - `test` streams `node_modules` whenever there is one: `sim`, `tools/simval` and `spellset` list the
+    checkout's root through `go/build`, so its entries are part of their test cache key, which
+    [tools/check](../../tools/check/README.md) shares. The check streams too, running all its container
+    checks in one container.
+  - Every container gets `GOFLAGS=-timeout=40m` ([why](testing.md#go)).
   - Files keep their host mtimes; dirs (except `node_modules`) get a fixed one, since go's test cache
     hashes each opened dir's mtime and a host dir's moves with every ignored file made or deleted in it.
   - Streamed runs never write `node_modules` back: `tsc` reinstalls a stale one over the mount first.
@@ -193,4 +198,5 @@ npx protoc --ts_out ui/core/proto --proto_path proto proto/ui.proto
 - Python exact-string edits miss on CRLF files.
 - Host Python can't see Git Bash's `/tmp`: use Windows paths.
 - Under `pipefail`, `tr </dev/urandom | head` exits 141.
-- `*.sh` must be LF, because CRLF breaks Git Bash. `tools/acore/.gitattributes` enforces it there.
+- `*.sh` must be LF: the containers' bash fails on CRLF (Git Bash copes). `.gitattributes` enforces it
+  in `tools/acore`, `tools/check`, `tools/perf` and `docs/wave-loop`; the check's `scripts` fails a CRLF one.

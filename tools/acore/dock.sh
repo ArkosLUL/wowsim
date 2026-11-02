@@ -18,7 +18,8 @@ usage: tools/acore/dock.sh <command> [args]
 
   build             (re)build the toolchain image
   proto             regenerate the Go and TypeScript protobuf code
-  test [args]       go test --tags=with_db, default ./sim/... ; args go to `go test`
+  test [args]       go test --tags=with_db, default ./sim/... ; args go to `go test`,
+                    whose -timeout defaults to 40m in every container
   tsc               type-check the UI
   run <pkg> [args]  go run a tool package, e.g. run ./tools/database/acdiff
   exec <cmd> [args] anything else inside the container
@@ -78,6 +79,9 @@ base_args() {
 		-v "$GOCACHE_VOLUME:/root/.cache/go-build"
 		--add-host=host.docker.internal:host-gateway
 		-e NPM_CONFIG_UPDATE_NOTIFIER=false
+		# go test's cache keys on -timeout, so every caller gets the same one; commands that don't know
+		# the flag skip it
+		-e GOFLAGS=-timeout=40m
 	)
 	if [ -d "$DBC_DIR" ]; then
 		args+=(-v "$(hostpath "$DBC_DIR"):/dbc:ro")
@@ -102,6 +106,13 @@ go_deps='make -s sim/core/proto/api.pb.go binary_dist/dist.go'
 
 # Host side of /out for streamed runs.
 out="$root/tmp/dock-$$"
+
+# Set by a script that sources this file: a name for stream's container, extra docker run args, and a
+# function stream calls right before docker run. A named container runs as a background job, since a
+# foreground docker run holds off the caller's INT or TERM trap until the container exits.
+stream_name=
+stream_args=()
+stream_before=
 
 # Container side of stream; with "ac" as $1, [ac]'s files come in on stdin. A file's mtime comes from
 # the host, so anything newer than the stamp was written by the run. Dirs get a fixed mtime: go's test
@@ -180,27 +191,41 @@ stream() {
 	if [ -d "$root/binary_dist" ]; then trees+=(binary_dist); fi
 	# through /out, not docker run -i: stdin moves ~18 MB/s, a file there read in 1 MB records ~200.
 	# tar's status goes unchecked: a file changing mid-read only warns, a broken archive fails the unpack.
+	local node_tar=
 	if [ -n "$node" ]; then
 		tar --force-local -C "$root" -b 2048 -cf "$out/node.tar" node_modules &
+		node_tar=$!
 	fi
 	tar --force-local -C "$root" -b 2048 -cf "$out/in.tar" --null --verbatim-files-from \
 		--no-recursion -T "$out/files" --recursion "${trees[@]}"
-	wait
+	# not a bare wait, which would also reap a sourcing script's own jobs
+	if [ -n "$node_tar" ]; then wait "$node_tar"; fi
 	if [ -n "$ac" ] && [ -d "$AC_DIR" ]; then
 		for dir in src modules configurationOverrides env/dist/etc/modules; do
 			if [ -d "$AC_DIR/$dir" ]; then acdirs+=("$dir"); fi
 		done
 	fi
+	local run=(docker run "${args[@]}" "${stream_args[@]}" --tmpfs /wotlk:exec,size=8g -v "$(hostpath "$out"):/out")
+	if [ -n "$stream_name" ]; then run+=(--name "$stream_name"); fi
+	if [ -n "$stream_before" ]; then "$stream_before" || return; fi
 	if [ ${#acdirs[@]} = 0 ]; then
-		MSYS_NO_PATHCONV=1 docker run "${args[@]}" --tmpfs /wotlk:exec,size=8g \
-			-v "$(hostpath "$out"):/out" "$IMAGE" bash -c "$unpack"
+		stream_docker "${run[@]}" "$IMAGE" bash -c "$unpack"
 		return
 	fi
 	# go's test cache runs EvalSymlinks on every file a test opened outside the module: ~43 s for
 	# spellmods' 3,900 over the mount. Through stdin (12 MB gzipped), so [ac]'s .env credentials never
 	# land in tmp/. A find warning only drops files, so its status is ignored too.
-	{ ac_tar "${acdirs[@]}" || true; } | MSYS_NO_PATHCONV=1 docker run -i "${args[@]}" \
-		--tmpfs /wotlk:exec,size=8g --tmpfs /ac -v "$(hostpath "$out"):/out" "$IMAGE" bash -c "$unpack" unpack ac
+	stream_docker "${run[@]}" -i --tmpfs /ac "$IMAGE" bash -c "$unpack" unpack ac < <(ac_tar "${acdirs[@]}" || true)
+}
+
+stream_docker() {
+	if [ -z "$stream_name" ]; then
+		MSYS_NO_PATHCONV=1 "$@"
+		return
+	fi
+	# without the explicit <&0 a background job reads /dev/null
+	MSYS_NO_PATHCONV=1 "$@" <&0 &
+	wait $!
 }
 
 stream_land() {
@@ -225,8 +250,11 @@ ensure_node_modules() {
 }
 
 cmd_test() {
-	local rc=0 mod dir
-	stream -a "set -eo pipefail
+	local rc=0 mod dir opts=(-a)
+	# sim, tools/simval and spellset list the checkout's root through go/build, so its entries are part
+	# of their cache key: streaming node_modules every time keeps them one key with tools/check's UI runs
+	if [ -d "$root/node_modules" ]; then opts+=(-n); fi
+	stream "${opts[@]}" "set -eo pipefail
 $go_deps
 go test --tags=with_db $(quote "${@:-./sim/...}") | tee /out/test.log" || rc=$?
 	# A suite only writes .results.tmp when it fails, so an old one where this run tested is stale.
@@ -428,30 +456,37 @@ cmd_promote() {
 	echo "$count promoted"
 }
 
-cmd=${1:-}
-[ $# -gt 0 ] && shift || true
+main() {
+	local cmd=${1:-}
+	[ $# -gt 0 ] && shift || true
 
-case "$cmd" in
-build) build_image ;;
-proto) dock 'make proto' ;;
-test) cmd_test "$@" ;;
-tsc)
-	ensure_node_modules
-	streamed -n 'set -e; make -s ui/core/proto/api.ts ui/core/index.ts; npx tsc --noEmit'
-	;;
-run)
-	[ $# -gt 0 ] || { usage; exit 1; }
-	dock "set -e; $go_deps; go run $(quote "$@")"
-	;;
-exec)
-	[ $# -gt 0 ] || { usage; exit 1; }
-	dock "$(quote "$@")"
-	;;
-dps) cmd_dps "$@" ;;
-delta) cmd_delta "$@" ;;
-promote) cmd_promote "$@" ;;
-*)
-	usage
-	[ -z "$cmd" ] && exit 1 || exit 2
-	;;
-esac
+	case "$cmd" in
+	build) build_image ;;
+	proto) dock 'make proto' ;;
+	test) cmd_test "$@" ;;
+	tsc)
+		ensure_node_modules
+		streamed -n 'set -e; make -s ui/core/proto/api.ts ui/core/index.ts; npx tsc --noEmit'
+		;;
+	run)
+		[ $# -gt 0 ] || { usage; exit 1; }
+		dock "set -e; $go_deps; go run $(quote "$@")"
+		;;
+	exec)
+		[ $# -gt 0 ] || { usage; exit 1; }
+		dock "$(quote "$@")"
+		;;
+	dps) cmd_dps "$@" ;;
+	delta) cmd_delta "$@" ;;
+	promote) cmd_promote "$@" ;;
+	*)
+		usage
+		[ -z "$cmd" ] && exit 1 || exit 2
+		;;
+	esac
+}
+
+# tools/check/check.sh sources this file for its helpers
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+	main "$@"
+fi

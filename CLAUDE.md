@@ -14,6 +14,11 @@ Paths used across the docs:
 
 - Go and make aren't on the host: run go, protoc, npx and make in the toolchain container
   ([dev-environment](docs/guide/dev-environment.md)).
+- Verify with `bash tools/check/check.sh <every path changed>` (or `--base <ref>`): one foreground Bash
+  call with `timeout: 600000` per batch of edits, over everything changed so far. Never several calls
+  over subsets, never `sleep`/poll loops; if the call moves to the background, wait for its
+  notification. `FAIL` ends the cycle: fix or report. `MOVED`: judge each delta against the intended
+  change before promoting ([README](tools/check/README.md)).
 - Never `make update-tests`: it deletes every `.results` golden. Promote suite by suite
   ([testing](docs/guide/testing.md)).
 - The live DB is SELECT-only. Every server rebuild, restart or config change needs the user's OK, beyond
@@ -39,6 +44,7 @@ Before starting, read every doc whose trigger matches the task.
 |---|---|
 | [CONTEXT.md](CONTEXT.md) | a project term is unclear, or you're naming something |
 | [dev-environment](docs/guide/dev-environment.md) | building, running, regenerating protos, any Docker or shell work |
+| [check README](tools/check/README.md) | verifying any change, reading the check's output |
 | [testing](docs/guide/testing.md) | verifying or reviewing a change with Go or UI tests, touching goldens |
 | [server-validation](docs/guide/server-validation.md) | replaying or recapturing server records, running or writing a live e2e test, judging parity |
 | [sim-architecture](docs/guide/sim-architecture.md) | locating sim, proto, UI or tool code |

@@ -27,9 +27,10 @@ How the user runs efforts, beyond the hard rules in [CLAUDE.md](../../CLAUDE.md)
 
 ## Review and landing
 
-1. A subagent implements the phase and verifies it (build and tests in the container), uncommitted.
-2. A fresh subagent reviews it by hand at high effort, fixes every finding and re-verifies; reviewers run Go
-   and TS in the container too. The orchestrator reports the findings.
+1. A subagent implements the phase and verifies it with [the check](../../tools/check/README.md),
+   uncommitted.
+2. A fresh subagent reviews it by hand at high effort, fixes every finding and reruns the check (an
+   unchanged tree answers from cache). The orchestrator reports the findings.
 3. Without waiting for the user, re-verify the reviewer's edits, commit on the effort branch and in any
    sibling repo the phase changed, then `git switch master && git merge --ff-only <branch>`. If auto mode
    blocks the commit, ask the user.

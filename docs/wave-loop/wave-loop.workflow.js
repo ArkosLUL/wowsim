@@ -77,7 +77,7 @@ function brief(item, stage) {
     item.goldenChanging
       ? `This item changes goldens${item.fullSuite ? ' and runs all 37 suites' : ''}: report each suite's dock.sh delta with the expected effect, its moved abilities in abilityDelta. Never promote.`
       : 'This item must leave every golden unchanged.',
-    `Verification: ${item.verify.join(' ; ')}`,
+    `Verification: bash ${item.worktree}/tools/check/check.sh --base ${args.baseSha}, as one foreground Bash call with timeout 600000 per batch of edits, never sleep or poll loops (if it moves to the background, wait for its notification)${item.verify.length ? `; then ${item.verify.join(' ; ')}` : ''}.`,
     server
       ? 'It needs the live server: hold the server lock and follow the RUNBOOK server rules.'
       : 'It must not touch the live server beyond SELECTs.',

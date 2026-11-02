@@ -66,15 +66,10 @@ loop" re-affirms them.
 4. **Integrate** green WIs one at a time, in registry order:
    1. Check `git -C <wi> branch --show-current`. Stage only owned paths; skip CRLF-only `.results`. Commit.
    2. `git -C [int] merge --no-ff <branch>`. Resolve conflicts with `/resolving-merge-conflicts`.
-   3. In [int], through dock.sh (`proto` first if the merge touched `proto/`):
-      - `test ./sim/... ./tools/... ./cmd/...`
-      - `go vet ./sim/... ./tools/... ./cmd/...`
-      - `tsc`, and eslint per changed file vs HEAD
-      - the simval replay
-      - gofmt through `tr -d '\r'`
-
-      `bash [int]/docs/wave-loop/int-check.sh <pre-merge sha> <name>` runs them all, plus `delta`, with logs
-      in `G:\DevStuff\GitHub\.wave-loop\logs\checks\<name>`.
+   3. In [int]:
+      `CHECK_LOGS=G:/DevStuff/GitHub/.wave-loop/logs/checks/<name> bash [int]/tools/check/check.sh --fresh --base <pre-merge sha>`,
+      then `dock.sh delta`. The check regenerates protos a merge left stale. `MOVED` is expected only from a
+      golden-changing WI (next step).
    4. Golden-changing WI:
       - `dock.sh delta`. The WI was built on the wave base, so judge its delta on top of the earlier merges
         and against its report.
@@ -116,7 +111,7 @@ loop" re-affirms them.
 - No git writes. Leave everything uncommitted.
 
 **Build and test**
-- Build and test only through `tools/acore/dock.sh`.
+- Verify through `tools/check/check.sh`, everything else through `tools/acore/dock.sh`.
 - Never `make update-tests`, and never promote.
 - Golden-changing WIs report `dock.sh delta` per suite, with the expected effect and a diff of stats,
   abilities and weights.
@@ -149,6 +144,9 @@ loop" re-affirms them.
 specPath, specSection, ownedPaths, goldenChanging, fullSuite, verify: [cmd], server, devPort, notes?,
 priorReport?, stages?: [{label, notes, server, priorReport?}]}]}
 ```
+
+`verify` holds only what the check doesn't cover (live e2e, depth runs, a specific benchmark): the brief
+runs the check first.
 
 `priorReport`, a finished implementer's report from an earlier run, sends the item straight to review;
 on a stage, it skips that stage.

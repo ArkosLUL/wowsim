@@ -234,10 +234,9 @@ healer haste caps.
   a server stage that comes back `waiting-server` stays pending), `waveZ15-xreview-brief.md`,
   `waveZ15-specs-brief.md`, `waveZ15-guides-brief.md`, `waveZ12-picks-brief.md`; `journal-dump.py` splits a run's
   reports; the slow suite: `z15-slow.sh`, its row: the session scratchpad's `slow-row.py`; `lint-range.sh <base>`
-  lints a cross-review's committed files. After a master merge that touches `proto/`, run `dock.sh proto` before
-  `int-check.sh`.
-  Another session's `wotlk-bisdata` container can load most cores: `sim/optimizer` then passes Go's 10-minute test
-  timeout in `int-check.sh`; rerun it alone with `-timeout 40m`.
+  lints a cross-review's committed files.
+  Another session's `wotlk-bisdata` container can load most cores, slowing `sim/optimizer` toward the check's
+  40-minute test timeout.
   Proto numbers taken: `ServerSettings` 9, `Target` 24, `UnitMetrics` 25, `OptimizerMetrics` 7, `Raid` 10,
   `TargetedActionMetrics` 16, `IndividualSimSettings` 15, `APLValue` 67, `APLAction` 20, `UnitReference.Type` 9,
   `OtherAction` 18.
