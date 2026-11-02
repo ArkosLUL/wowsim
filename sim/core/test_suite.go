@@ -2,6 +2,7 @@ package core
 
 import (
 	"errors"
+	"flag"
 	"fmt"
 	"maps"
 	"math"
@@ -209,8 +210,17 @@ func compareAbilities(t *testing.T, expected, actual *proto.AbilitiesTestResult)
 	}
 }
 
+// Done writes <suite>.results.tmp only for a failed suite: go won't cache a test that opened a file in
+// the module modified in the last 2 s, so a passing suite must write nothing.
 func (testSuite *IndividualTestSuite) Done(t *testing.T) {
-	testSuite.writeToFile(testSuite.Name + ".results.tmp")
+	path := testSuite.Name + ".results.tmp"
+	if t.Failed() {
+		testSuite.writeToFile(path)
+		return
+	}
+	if err := os.Remove(path); err != nil && !errors.Is(err, os.ErrNotExist) {
+		t.Errorf("removing the stale %s: %v", path, err)
+	}
 }
 
 const tolerance = 0.00001
@@ -315,6 +325,36 @@ func (testSuite *IndividualTestSuite) readExpectedResults() (*proto.TestSuiteRes
 		return nil, err
 	}
 	return results, err
+}
+
+func testNamesOf(results *proto.TestSuiteResult) map[string]bool {
+	names := map[string]bool{}
+	for name := range results.GetCharacterStatsResults() {
+		names[name] = true
+	}
+	for name := range results.GetStatWeightsResults() {
+		names[name] = true
+	}
+	for name := range results.GetDpsResults() {
+		names[name] = true
+	}
+	for name := range results.GetAbilityResults() {
+		names[name] = true
+	}
+	return names
+}
+
+// wholeSuiteRan reports whether t ran every test of its suite, so a golden test it didn't produce was
+// dropped from the generator. -short skips the Average tests, -failfast the rest after a failure.
+func wholeSuiteRan(t *testing.T) bool {
+	flagValue := func(name string) string {
+		if f := flag.Lookup(name); f != nil {
+			return f.Value.String()
+		}
+		return ""
+	}
+	return !strings.Contains(flagValue("test.run"), "/") && flagValue("test.skip") == "" && !testing.Short() &&
+		!(flagValue("test.failfast") == "true" && t.Failed())
 }
 
 func newTestSuiteResult() *proto.TestSuiteResult {
@@ -569,6 +609,15 @@ func RunTestSuite(t *testing.T, suiteName string, generator TestGenerator) {
 				panic("No test request provided")
 			}
 		})
+	}
+
+	if expectedResults != nil && wholeSuiteRan(t) {
+		ran := testNamesOf(testSuite.testResults)
+		for _, name := range slices.Sorted(maps.Keys(testNamesOf(expectedResults))) {
+			if !ran[name] {
+				t.Errorf("%s is in the golden, but the suite no longer runs it", name)
+			}
+		}
 	}
 
 	testSuite.Done(t)

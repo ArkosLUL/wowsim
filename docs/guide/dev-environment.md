@@ -30,9 +30,21 @@ docker compose build toolchain   # after a Dockerfile change
 - The image has no docker CLI. Copy DBCs out on the host first, or mount the client-data volume
   ([azerothcore-server.md](azerothcore-server.md#dbcs)).
 - `tools/acore/dock.sh` wraps all of this. It uses image `wowsim-toolchain`,
-  volumes `wowsim-gomod`/`wowsim-gocache`, and mounts DBCs at `/dbc` and [ac] at `/ac`. Subcommands:
+  volumes `wowsim-gomod`/`wowsim-gocache`, and mounts DBCs at `/dbc`. Subcommands:
   `build`, `proto`, `test [args]`, `tsc`, `run <pkg> [args]`, `exec <cmd>`, `dps`, `delta`,
   `promote <dir>`. `exec` quotes its arguments, so compound commands need `exec bash -c '…'`.
+  - `test` and `tsc` stream the checkout (git's files plus the generated protos, `binary_dist/`, and
+    `node_modules` for `tsc`) into a tmpfs, and copy back what the run created or changed when it ends;
+    a file it deletes stays. `run` and `exec` mount it, so writes land as they happen.
+  - Files keep their host mtimes; dirs (except `node_modules`) get a fixed one, since go's test cache
+    hashes each opened dir's mtime and a host dir's moves with every ignored file made or deleted in it.
+  - Streamed runs never write `node_modules` back: `tsc` reinstalls a stale one over the mount first.
+  - [ac] is at `/ac`: `run` and `exec` mount it read-only, `test` copies in a subset over stdin (so its
+    `.env` credentials never touch disk), `tsc` gets none. The subset: `*.cpp`, `*.h`, `*.hpp`, `*.conf`,
+    `*.conf.dist` and `*.env` under `src`, `modules`, `configurationOverrides` and `env/dist/etc/modules`,
+    skipping `.git`, `build`, `node_modules` and `deps` dirs (`ac_tar` in `dock.sh`). A test reading
+    another [ac] file needs it extended. Why: go's test cache runs `EvalSymlinks` on every file a test
+    opened outside the module, ~43 s for spellmods' 3,900 over the mount.
 - The `wotlk-toolchain` image is a stray duplicate of the toolchain image.
 
 ## Protos
