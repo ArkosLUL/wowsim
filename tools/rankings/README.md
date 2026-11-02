@@ -23,7 +23,8 @@ python tools/rankings/merge.py --out tmp/rankings
   the iterations or the fights changed.
 - Merge fails on a missing or stale result, or on results that mix seeds, iterations, fights or sim builds.
   It writes `assets/rankings/rankings.json` (`--dest` for elsewhere), so run it right after the runner.
-- **Rerun** after every BiS preset re-baseline and after any sim change that moves DPS, then commit the JSON.
+- **Rerun** after every BiS preset re-baseline and after any sim change that moves DPS, check what moved
+  ([comparing runs](#comparing-runs)), then commit the JSON.
   After a re-baseline, capture into a fresh work directory: capture skips existing files, and the stale
   check compares item ids only, missing a changed gem, enchant or reforge.
 
@@ -58,6 +59,21 @@ In `--out`:
 - `sim_commit` (HEAD, `-dirty` when `sim/`, `proto/` or `assets/` outside `assets/rankings/` changed),
   `generated_at`, `catalog_date` (one value across the BiS presets), `iterations`, `seed`, `fights`.
 - `builds[]`: `key`, `name`, `class`, `spec`, `dir`, `talents`, and `phases[]` of `{phase, fights, link}`.
+
+## Comparing runs
+
+```sh
+python tools/rankings/compare.py [--base REV|FILE] [--rankings FILE] [--fights 180,300] [--detail]
+python -B -m unittest tools/rankings/compare_test.py
+```
+
+- `--base`: a `rankings.json`, or a git revision whose committed one is read (default `HEAD`, so right after
+  merge it shows what the new run changed). `--rankings` defaults to the working copy's file, `--fights` to
+  every length in either run.
+- Per fight, a row per build: its DPS change per phase, `*` when beyond noise (3 standard errors of the
+  difference, from each run's stdev and iterations), and its tier, `old>new` when it moved. Then every tier
+  change, and a note when the catalog dates differ (the BiS gear changed too).
+- `--detail` adds each cell's ranking: rank and its change, DPS, % of top and tier, old and new.
 
 ## Balance check
 
