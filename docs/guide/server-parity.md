@@ -16,9 +16,9 @@ Verified on the server by simval.
 
 | Mechanic | Classic sim | Server |
 |---|---|---|
-| Melee crit suppression vs +3 boss | 4.8% | 0.6% |
-| Spell crit suppression | 2.1% | none |
-| Glancing | 24%, ×0.75 | 25%, ×0.70 |
+| Melee crit suppression vs +3 boss | 4.8% | 4.8%: against a creature 0.12% a defense point over the attacker's max skill, +3% from 15 points (`Unit::GetCritChanceFromSkillDiff`); a player victim keeps 0.04% a point |
+| Spell crit suppression | 2.1% | 2.1%: harmful magic class spells on a creature, 0.3% at +2 levels, 2.1% at +3, 0.7% a level past it (`SpellTakenCritChance`); exempt only when the cast and the spell its damage is read from are both positive (the trap's 49065 and Penance's 53000 are harmful under positive casts); can go below 0 |
+| Glancing | 24%, ×0.75 | 24% (6% at the creature's level, +1.2% a skill point, cap 40%), each glance rolling its own 1–10% off at the same level or +1, 10–20% at +2, 20–30% at +3 |
 | Who glances | players and every pet | players and `SUMMON_PET` pets (hunter, warlock, Master of Ghouls ghoul), never guardians |
 | Boss dodge / parry | 6.5% / 14% | 6.45% / 14% |
 | Level-83 non-boss dodge = parry | – | 5.6% |
@@ -41,6 +41,8 @@ Other differences:
 - `SPELL_ATTR3_COMPLETELY_BLOCKED` without direct damage blocks inside the yellow table, as
   `SPELL_MISS_BLOCK`, which stops the spell.
 - Chill of the Throne (aura 49) is -20% dodge on the player, not the boss.
+- The ICC buff is progressive on the server (`ICC.Buff.Progressive`, default on): 5% at world state 20009 = 0, +5%
+  per Lich King kill per lockout, 30% at 5. The sim keeps the fixed 30% (the user's call).
 
 ## Base stats and ratings
 

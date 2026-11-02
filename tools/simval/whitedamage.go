@@ -64,25 +64,35 @@ func whiteDamageChecks(rec record, attackPower, critMultiplier float64) []Check 
 	}
 
 	armor := float32(armorMultiplier(rec, rec.Target.Resistances[0]))
-	glance := float32(core.GlancingMultiplier(attacker.Level, rec.Target.Level))
+	targetLevel := rec.Target.LevelForOther
+	if targetLevel == 0 {
+		targetLevel = rec.Target.Level
+	}
+	glanceLo, glanceHi := core.GlanceReductionRange(attacker.Level, targetLevel)
 	crit := uint32(critMultiplier)
 	var blockValue uint32
 	if !rec.Target.IsPlayer {
 		blockValue = uint32(core.CreatureBlockValue(rec.Target.Level, rec.Target.Stats.Strength))
 	}
 
+	// A glance rolls its own reduction percent, so it has one damage per percent in the range.
 	outcomes := []struct {
-		name   string
-		damage func(armored uint32) uint32
+		name    string
+		damages func(armored uint32, add func(uint32))
 	}{
-		{"normal", func(d uint32) uint32 { return d }},
-		{"crit", func(d uint32) uint32 { return d * crit }},
-		{"glancing", func(d uint32) uint32 { return uint32(glance * float32(d)) }},
-		{"block", func(d uint32) uint32 {
-			if d < blockValue {
-				return 0
+		{"normal", func(d uint32, add func(uint32)) { add(d) }},
+		{"crit", func(d uint32, add func(uint32)) { add(d * crit) }},
+		{"glancing", func(d uint32, add func(uint32)) {
+			for reduction := glanceLo; reduction <= glanceHi; reduction++ {
+				add(uint32(float32(core.GlancingMultiplier(reduction)) * float32(d)))
 			}
-			return d - blockValue
+		}},
+		{"block", func(d uint32, add func(uint32)) {
+			if d < blockValue {
+				add(0)
+				return
+			}
+			add(d - blockValue)
 		}},
 	}
 
@@ -93,13 +103,16 @@ func whiteDamageChecks(rec record, attackPower, critMultiplier float64) []Check 
 			continue
 		}
 
-		var sum, sumSquares float64
-		for roll := lo; roll <= hi; roll++ {
-			damage := float64(outcome.damage(uint32(math.Ceil(float64(float32(roll) * armor)))))
+		var sum, sumSquares, n float64
+		add := func(d uint32) {
+			damage := float64(d)
 			sum += damage
 			sumSquares += damage * damage
+			n++
 		}
-		n := float64(hi-lo) + 1
+		for roll := lo; roll <= hi; roll++ {
+			outcome.damages(uint32(math.Ceil(float64(float32(roll)*armor))), add)
+		}
 		mean := sum / n
 		stderr := math.Sqrt(max(sumSquares/n-mean*mean, 0) / counts.Count)
 

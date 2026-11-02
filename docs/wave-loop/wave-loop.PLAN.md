@@ -96,6 +96,7 @@ G = changes goldens. FS = runs all 37 suites.
 | Z16 | CAP-TAB · CAP-ROSTER | |
 | Z17 | CAP-FLOORS · CAP-SERVER (C++, live) | |
 | Z17b | EC-UPSTREAM2 (G, FS, live) | ✔ |
+| Z17c | EC-UPSTREAM3 (G, FS, live) | ✔ |
 | Z18 | EC-CORE-FIX13 (G, FS) · EC-PET-FIX11 (live) · EC-CLASS-FIX12 (live) · EC-TOOLS6 | ✔ |
 
 F2 is an inserted wave, not a fifth item in F: the core swing and cast fixes of PAR-P7-0c have to land
@@ -179,7 +180,7 @@ HL1 to HL3 are the user's call (2026-10-23), before Z18: the [healer pages](../h
 whose own registry lists their items. HL1 and HL2 move only healer suites and skip the re-baseline; HL3's proc
 type check moves DPS suites too, so it runs it. Z17b (the user, 2026-10-24) syncs the sim with the server's
 upstream merge of that day, before Z18. HL4 (the user, 2026-10-25), before Z18 too: effective healing and the
-healer haste caps.
+healer haste caps. Z17c (the user, 2026-11-02), before Z18 too, syncs the server's upstream merge of that day.
 
 **Where the specs are:**
 
@@ -199,6 +200,11 @@ healer haste caps.
 ## Current wave
 
 - Wave: Z18 next (Z15's follow-ups), on the user's go.
+  Z17c landed (EC-UPSTREAM3, the e2e-coverage PLAN: the server's upstream merge `b116692d3`; base `1162bd159`, args
+  `waveZ17c-build.py`, run `wf_e3e21d17-1e0`; master merged at start and before landing, `810ac7807`). Cross-review
+  `.wave-loop\z17c-run1\xreview.md` (brief `waveZ17c-xreview-brief.md`); item notes `.wave-loop\z17c-run1\ec-upstream3-tmp`.
+  After it, on the user's call: mod-sim-validation derives the new glancing chance (its e2e passes on the rebuilt
+  server, records re-recorded) and prod was rebuilt. The BiS chain hasn't been rerun.
   HL4 landed ([healer-sims PLAN](../healer-sims/healer-sims.PLAN.md): HEAL-CAPS, HEAL-EFFECTIVE; base `e37b39df1`,
   args `waveHL4-build.py`, run `wf_126541ca-02f`; master merged mid-wave, `1d365b5df`). Cross-review
   `.wave-loop\hl4-run1\xreview.md` (brief `waveHL4-xreview-brief.md`); item notes `.wave-loop\hl4-run1\heal-*-tmp`.
@@ -222,11 +228,13 @@ healer haste caps.
   spec-balance is closed (2026-10-22). Its `Player.playerbot` switch (`docs/guide/playerbot-rules.md`) stays on in
   presetgen, statweights' capture and the rankings, so the BiS chain optimizes under bot rules.
   Live stages stay short: the user finds hours of recordings not worth it (2026-10-16).
-  The server runs [ac] `ea83cc94b` (image rebuilt 2026-10-24 13:18 UTC), an upstream merge over `62fb09c68` that
-  Z17b synced; `62fb09c68` was the merge of 338 commits over `3d89793c7` (DB import ran, `simval trace` row present). Its image is rebuilt by other sessions for mod-playerbots (last 2026-10-19 16:23 local, same rev); a
-  rebuild compiles every module's working tree as it stands, so a wave's uncommitted module C++ goes live with it.
-  EC-UPSTREAM2 recaptured the spelldump and the eight dual-wield fight logs on `ea83cc94b`; the other committed
-  records and fight logs predate it.
+  The server runs [ac] `b116692d3` with mod-sim-validation `f362dfb` (image rebuilt 2026-11-02 21:29 UTC), an upstream merge over `ea83cc94b` that
+  Z17c synced (DB import ran); `ea83cc94b` (Z17b) merged over `62fb09c68`, the merge of 338 commits over `3d89793c7`.
+  Other sessions rebuild its image for mod-playerbots; a rebuild compiles every module's working tree as it stands,
+  so a wave's uncommitted module C++ goes live with it.
+  EC-UPSTREAM2 recaptured the eight dual-wield fight logs on `ea83cc94b`; EC-UPSTREAM3 the spelldump, `simval.jsonl`,
+  `damage.jsonl`, `mobs.jsonl`, `pets.jsonl` and the DeathknightBlood and ShamanEnhancement logs on `b116692d3`. The
+  other committed records and fight logs predate both.
   Z15's reports: `.wave-loop\z15-run1\*.json` and `xreview.md`; item notes
   `.wave-loop\{ec-core-fix12,ec-pet-fix10,ec-class-fix11,ec-tools5}-tmp`. Briefs to copy: `waveZ15-build.py`, the
   script `wave-loop-z14-wf_05383cd2-e97.js` (session `workflows\scripts`: an item's stages up to its first quiet live
@@ -267,7 +275,7 @@ healer haste caps.
   - Perf scenarios refreshed `56a295570`, baseline on the 9950X3D `77b061b0c`.
   - Next time: [tools/bischain/README.md](../../tools/bischain/README.md) runs the whole chain; a narrowed run
     takes `--from-work bis-chain-1021`.
-- Workflow runIds: Z17b's `wf_723d139c-669` (base `e25e40799`; the cross-review ran as a plain agent); Z17's `wf_7326f510-421` (both, base `65cc430ed`, resumed once for the live stage; the cross-review ran as a plain agent); Z16's `wf_b6e64cf4-f8b` (both, base `6e24c717c`; the cross-review ran as a plain agent); Z15's `wf_22003b88-2d4` (all four, base `0127441aa`; the cross-review, the specs and the guides ran as plain agents); Z14's `wf_05383cd2-e97` (all four, base `36e678932`; the cross-review, the specs and the guides ran as plain agents); Z13's `wf_6395e35a-086` (all four, base `d61bbed61`; the cross-review, the specs and the guides ran as plain agents); Z12's `wf_661e4362-520` and `wf_ce509f13-550` (base `9a5d8fb6a`; the cross-review, the picks, the specs and the guides ran as plain agents); Z11's `wf_ccee67e3-394` (all four, base `434442b93`; the spawn spots, the cross-review, the specs and the guides ran as plain agents); Z10's `wf_bd8bf9a8-4de` (all four, base `346249292`; the cross-review, the phase 4 picks, the specs and the guides ran as plain agents); Z9's `wf_68977dde-6ef` (all four, base `b4e8f6d52`) `wf_bade63ce-ecd` (BIS-TANK-PICKS's picks stage) and `wf_af6c63ed-d23` (its review); Z8's `wf_22d8a7f1-a8a` (all four, base `c244f8ee9`) and `wf_6d39358e-cad` (EC-PET-FIX4's live stage and review); Z7's `wf_90c05e5f-5b7` (all four, base `fd12d68cc`); Z6's `wf_9f63df91-dcd` (all four, base `c00231f37`); Z5's `wf_2bd87279-a32` (run 1, base `a1bb8d403`), `wf_caa6cd72-af1` (the rotations, base
+- Workflow runIds: Z17c's `wf_e3e21d17-1e0` (base `1162bd159`; the cross-review ran as a plain agent); Z17b's `wf_723d139c-669` (base `e25e40799`; the cross-review ran as a plain agent); Z17's `wf_7326f510-421` (both, base `65cc430ed`, resumed once for the live stage; the cross-review ran as a plain agent); Z16's `wf_b6e64cf4-f8b` (both, base `6e24c717c`; the cross-review ran as a plain agent); Z15's `wf_22003b88-2d4` (all four, base `0127441aa`; the cross-review, the specs and the guides ran as plain agents); Z14's `wf_05383cd2-e97` (all four, base `36e678932`; the cross-review, the specs and the guides ran as plain agents); Z13's `wf_6395e35a-086` (all four, base `d61bbed61`; the cross-review, the specs and the guides ran as plain agents); Z12's `wf_661e4362-520` and `wf_ce509f13-550` (base `9a5d8fb6a`; the cross-review, the picks, the specs and the guides ran as plain agents); Z11's `wf_ccee67e3-394` (all four, base `434442b93`; the spawn spots, the cross-review, the specs and the guides ran as plain agents); Z10's `wf_bd8bf9a8-4de` (all four, base `346249292`; the cross-review, the phase 4 picks, the specs and the guides ran as plain agents); Z9's `wf_68977dde-6ef` (all four, base `b4e8f6d52`) `wf_bade63ce-ecd` (BIS-TANK-PICKS's picks stage) and `wf_af6c63ed-d23` (its review); Z8's `wf_22d8a7f1-a8a` (all four, base `c244f8ee9`) and `wf_6d39358e-cad` (EC-PET-FIX4's live stage and review); Z7's `wf_90c05e5f-5b7` (all four, base `fd12d68cc`); Z6's `wf_9f63df91-dcd` (all four, base `c00231f37`); Z5's `wf_2bd87279-a32` (run 1, base `a1bb8d403`), `wf_caa6cd72-af1` (the rotations, base
   `5692dd49d`), `wf_0d256663-f64` (EC-THREAT-FIX4's live stage) and `wf_4c054cc8-0ce` (the live records, base
   `ef598ad48`); Z4's `wf_e9e036c7-5bd`; Z3's `wf_9aabe6e6-7af` (all four); Z2's `wf_7c79ba74-4ca` (code stages) and `wf_7e9c6966-820` (live stages, BIS-ALTS); Z's `wf_8821da6d-91f` (all five); Y's `wf_e58e8b14-102` (all four), `wf_d290cc37-ee6` and `wf_fe29d895-a35` (EC-TICK-FIX's rest and
   review); X2's `wf_b555c578-f46` (code stages), `wf_a0107f34-c7b` (live stages) and `wf_b00ecbe0-79a` (EC-RECHECK's
@@ -341,6 +349,7 @@ Reckoning that way), but J isn't DPS: see below.
 | Z15 | 8603.0, +217 / +218 | 10770.0, +855 / +875 | 5012.8, +80 / +74 | 12929.4, +222 / +259 | 5744.3, +1244 / +1970 | 1846.3, -74 / +129 |
 | HL3 | 8645.8, +214 / +211 | 10809.7, +865 / +875 | 5009.8, +100 / +85 | 14006.9, +104 / +89 | 5744.3, +2045 / +1970 | 1846.3, +6 / +129 |
 | Z17b | 8742.8, +210 / +227 | 10813.7, +650 / +696 | 5009.8, +100 / +85 | 14006.9, +104 / +89 | 5744.3, +2045 / +1970 | 1846.3, +6 / +129 |
+| Z17c | 8848.7, +193 / +221 | 10809.1, +652 / +670 | 5007.9, +63 / +75 | 14048.8, +141 / +150 | 5645.7, +2090 / +2132 | 1838.5, -17 / +127 |
 
 Quick / Normal. Ret P4 ran at Quick only in wave D, after the glyph fix; its wave C numbers
 (12821.9, +54 / +73) came from a seed that wore the glyph. The two tanks arrive with
@@ -479,6 +488,11 @@ In Z17b (`1269d7464`, logs `.wave-loop/logs/z17b-rebaseline`) all twelve pass. F
 to 8179.0) with TestFury, and its J rose 1.1% on a 2.5% lower normalizer. Combat Rogue's rose 6.0% (10920.4 to
 11573.1; TestCombat +3.3%) and its J held on a 5.9% higher normalizer; its gains fell from +865 / +875 to +650 / +696
 (not traced). The other four repeat HL3's.
+In Z17c (`f9a2a4105`, logs `.wave-loop/logs/z17c-rebaseline`) all twelve pass. Every `dps_preset` fell with its
+goldens' crit loss: Fury 7879.3 (-3.7%), Combat Rogue 11282.8 (-2.5%), Fire Mage 12010.7 (-1.8%), Ret 16471.3 (-2.6%),
+Prot Pal 4403.5 (-2.4%), Feral Tank 4236.2 (-2.6%). The normalizers fell with them (Fury -4.8%, Ret -2.9%), so Fury's J
+rose 1.2% and Ret's 0.3%, the others' fell up to 1.7% (Prot Pal). Feral Tank's Quick pick scores under the preset (-17;
+Normal +127; Z12's Quick was -74).
 
 ## Sim throughput
 
@@ -934,6 +948,8 @@ crashed before F2, so its column starts there.
 | wave Z17b cross-review | direct | `dc9cb2af1` | Borrowed Time's charge before the effects (Hymn of Hope unhasted, Inner Focus takes it), Meteorite on casts outside `OnCastComplete`, the trap arming at its first update; TestDisc one row (`1269d7464`) |
 | BIS-TANK-ICC | direct | `37677896d`, presets on `e7aca8432` | Icecrown's +30% buff in the P4 tank fight (`TankBoss.icecrownBuff`, heals ×1.3), the three two-hand runes gated; the five tanks' presets P1 to P5 (Blood on a two-hander, Frost on Nerubian Carapace); every P4 pick still dies mostly (Blood 72%); no golden moves |
 | BIS-TANK-RESCALE | direct | `d9e44f7dd`, presets `259fd5feb` | a tank run measures its objective again at the first search's pick and searches again, scored on the pick's scale, when death chance comes back or the balance between terms moves over 15% (`scaleShift`); DPS, HPS and raid runs unchanged; downstream the five tanks' presets and stat values, Bulwark's and Felesta's tooltip data; no golden moves |
+| EC-UPSTREAM3 | merged | `4e325b36d` | the server's upstream merge `b116692d3` (727721cf8): boss crit suppression 4.8% (0.12% a defense point, +3% from 15), 2.1% off harmful spells' crit at +3, glancing 24% from the creature's level with its own 20 to 30% roll per glance; spelldump, spell groups, the simval records and two fight logs recaptured live; 33 of 37 suites lose 1.0 to 4.6% (ProtectionWarrior -4.58%, Fury -3.75%, Smite -1.00%), healing suites unchanged (`6409aab80`) |
+| wave Z17c cross-review | direct | `ebc796343` | the spell crit cut follows the spell that deals the damage (Explosive Trap, Penance), the glance checks fail a sim that never glances at the creature's level, the UI's melee crit cap at 4.8% and 24%; the hunter suites within 0.011% (`f9a2a4105`) |
 
 
 Later WIs are added as their wave starts.

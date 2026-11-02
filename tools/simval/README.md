@@ -34,7 +34,8 @@ Commands covered: `melee`, `taken`, `yellow`, `spell`, `armor`, `info`, `procs`;
   checks it against the spelldump. An id missing from serverdata counts as a ranged weapon spell.
 - Crit suppression is expected only from crit-capable spells (`critcap.go`: the spelldump's `critCapable`,
   false for a `CANT_CRIT` spell too); a spell that can't crit has none. An id missing from the spelldump
-  is assumed capable and gets a row in the fixture README.
+  is assumed capable and gets a row in the fixture README. A magic class spell (`dmgClass` 1) is held to the
+  level cut instead: none when positive or on a player, else `SpellCritSuppressionPct`.
 - Partial block is expected for every weapon class spell without `NO_ACTIVE_DEFENSE` or
   `ALWAYS_HIT`, from the front, whatever its school; only physical spells roll it.
 - A positive spell at the dummies (faction 7, not hostile, so `Unit::SpellHitResult` never rolls it) has its
@@ -48,9 +49,9 @@ added by hand, such as a talent, isn't detected.
 `melee` of a naked player, bare-handed or with only a main-hand weapon, also compares `meanDamage` per outcome
 (normal, crit, glancing, block) with the sim's attack power, armor after the attacker's armor penetration
 (rating plus auras such as Battle Stance's 10%, as in `armor`), glancing, crit and block value, over the
-server's integer rolls (the range truncates, armor rounds up), within |z| ≤ 5. The record carries the weapon's
-range and speed; an armed swing whose attack power differs from the bare sim character's (a weapon with stats)
-is skipped. A weapon enchant's flat damage isn't in the record. `taken` isn't compared.
+server's integer rolls (the range truncates, armor rounds up, a glance takes each percent of its range once),
+within |z| ≤ 5. The record carries the weapon's range and speed; an armed swing whose attack power differs from
+the bare sim character's (a weapon with stats) is skipped. A weapon enchant's flat damage isn't in the record. `taken` isn't compared.
 
 `TestFixtureHasEveryE2ERecord` fails when the fixture lacks a record a full e2e run produces, unless the record
 is dropped with a row in the fixture README.

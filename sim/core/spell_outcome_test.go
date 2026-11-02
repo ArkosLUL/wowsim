@@ -83,9 +83,9 @@ func TestYellowCritAndBlockAreIndependent(t *testing.T) {
 	pBlock := float64(blocks) / float64(landed)
 	pBoth := float64(both) / float64(landed)
 
-	// 40% crit rating less the 0.6% the skill difference takes off.
-	if math.Abs(pCrit-0.394) > 0.005 {
-		t.Errorf("crit rate = %.4f, want 0.394", pCrit)
+	// 40% crit rating less the 4.8% the skill difference takes off.
+	if math.Abs(pCrit-0.352) > 0.005 {
+		t.Errorf("crit rate = %.4f, want 0.352", pCrit)
 	}
 	if math.Abs(pBlock-0.044) > 0.003 {
 		t.Errorf("block rate = %.4f, want 0.044", pBlock)
@@ -124,9 +124,9 @@ func TestAlwaysHitNeverMissesOrBlocks(t *testing.T) {
 	if blocks != 0 {
 		t.Errorf("always-hit blocks = %d, want 0", blocks)
 	}
-	// Same 39.4% as TestYellowCritAndBlockAreIndependent: crit is unaffected.
-	if pCrit := float64(crits) / iterations; math.Abs(pCrit-0.394) > 0.005 {
-		t.Errorf("crit rate = %.4f, want 0.394", pCrit)
+	// Same 35.2% as TestYellowCritAndBlockAreIndependent: crit is unaffected.
+	if pCrit := float64(crits) / iterations; math.Abs(pCrit-0.352) > 0.005 {
+		t.Errorf("crit rate = %.4f, want 0.352", pCrit)
 	}
 }
 
@@ -154,8 +154,8 @@ func TestWhiteSwingRates(t *testing.T) {
 		{OutcomeDodge, "dodge", 0.0645},
 		{OutcomeParry, "parry", 0.14},
 		{OutcomeHit | OutcomeBlock, "block", 0.056},
-		{OutcomeGlance, "glance", 0.25},
-		{OutcomeCrit, "crit", 0.194},
+		{OutcomeGlance, "glance", 0.24},
+		{OutcomeCrit, "crit", 0.152},
 	} {
 		got := float64(counts[tc.outcome]) / iterations
 		if math.Abs(got-tc.want) > 0.004 {
@@ -401,8 +401,8 @@ func TestOnlyPlayersAndPetsGlance(t *testing.T) {
 	if got := GlanceBP(NewAttackTable(guardian, boss).meleeTableInput()); got != 0 {
 		t.Errorf("guardian glance chance = %d, want 0", got)
 	}
-	if got := GlanceBP(NewAttackTable(pet, boss).meleeTableInput()); got != 2500 {
-		t.Errorf("pet glance chance = %d, want 2500", got)
+	if got := GlanceBP(NewAttackTable(pet, boss).meleeTableInput()); got != 2400 {
+		t.Errorf("pet glance chance = %d, want 2400", got)
 	}
 }
 

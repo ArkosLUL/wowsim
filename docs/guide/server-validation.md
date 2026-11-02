@@ -40,7 +40,9 @@ and every test's run line.
   1. `MSYS_NO_PATHCONV=1 docker exec ac-worldserver tail -F -n +1 /azerothcore/env/dist/logs/simval/simval.jsonl > tmp/stream.jsonl &`,
      note the PID and the start time in ms.
   2. `e2e/run.sh`, then stop the tail by PID (and its `tail` process in the container, which outlives it).
-  3. Keep lines whose `unixMs` is at or after the start, dedupe by line (`awk '!seen[$0]++'`).
+     Git Bash's `kill` leaves `docker.exe` streaming, so stop it with PowerShell's `Stop-Process`; the container
+     has no `pkill`: `docker exec ac-worldserver kill <pid>` from its `ps aux`.
+  3. Keep lines whose `unixMs` is from the start to the run's end, dedupe by line (`awk '!seen[$0]++'`).
   4. `dock.sh run ./tools/simval -records /wotlk/tmp/<capture> -fixture` replaces the fixture. Every
      failing record is a sim/server mismatch: remove it, add a row to the fixture README, and open a
      follow-up. Never fix the sim here. Move the `damage` lines to `damage.jsonl`.

@@ -271,10 +271,12 @@ type AttackTable struct {
 	// A player's comes from their live block chance instead.
 	PartialBlockBP int32
 
-	GlanceMultiplier float64
+	// The percent range one glance takes off the damage, rolled per glance.
+	GlanceReductionMin int32
+	GlanceReductionMax int32
 
-	// (defender skill - attacker skill) * 0.04, so 0.6% against a level 83 boss.
-	// Magic damage class spells get nothing, so there is no spell counterpart.
+	// GetCritChanceFromSkillDiff against a creature: 4.8% against a level 83 boss.
+	// Magic class spells have their own cut, SpellCritSuppressionPct.
 	MeleeCritSuppression float64
 
 	// getLevelForTarget in each direction, which the boss flag moves and the
@@ -328,9 +330,9 @@ func NewAttackTable(attacker *Unit, defender *Unit) *AttackTable {
 	// A player defender's avoidance is all rating and talent driven, so those
 	// percentages are read at roll time instead of cached here.
 
-	table.MeleeCritSuppression = MeleeCritSuppressionPct(table.AttackerSkill, table.DefenderMaxSkill) / 100
+	table.MeleeCritSuppression = MeleeCritSuppressionPct(table.AttackerSkill, table.DefenderMaxSkill, defender.Type == PlayerUnit) / 100
 
-	table.GlanceMultiplier = GlancingMultiplier(attacker.Level, defender.Level)
+	table.GlanceReductionMin, table.GlanceReductionMax = GlanceReductionRange(attacker.Level, table.DefenderLevel)
 
 	return table
 }

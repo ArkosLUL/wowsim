@@ -166,12 +166,15 @@ func checkWhite(rec record) []Check {
 		{"crushing", table.Crush},
 		{"crit", table.Crit},
 	} {
-		if rolled.chanceBP <= 0 {
+		counts, ok := rec.Outcomes[rolled.outcome]
+		if !ok {
 			continue
 		}
-		if counts, ok := rec.Outcomes[rolled.outcome]; ok {
-			checks = append(checks, checkRate("rolled "+rolled.outcome, counts.Count, rec.Iterations, rolled.chanceBP))
+		// a glance the server rolled still counts against a sim chance of 0
+		if rolled.chanceBP <= 0 && (rolled.outcome != "glancing" || counts.Count == 0) {
+			continue
 		}
+		checks = append(checks, checkRate("rolled "+rolled.outcome, counts.Count, rec.Iterations, rolled.chanceBP))
 	}
 
 	return checks
@@ -235,13 +238,15 @@ func checkSpell(rec record) []Check {
 		}
 
 		// critDone is the sheet crit, critTaken what the skill difference leaves
-		// of it. Magic damage class spells get no suppression at all, which is why
-		// this only runs on the weapon branch. A spell that can't crit has neither.
-		suppression := core.MeleeCritSuppressionPct(rec.Attacker.MaxSkillForOther, rec.Target.DefenseSkill)
+		// of it (GetCritChanceFromSkillDiff). Magic class spells have their own cut
+		// in the magic branch. A spell that can't crit has neither.
+		suppression := core.MeleeCritSuppressionPct(rec.Attacker.MaxSkillForOther, rec.Target.DefenseSkill, rec.Target.IsPlayer)
 		if capable, _ := critCapable(rec.Spell.ID); !capable {
 			suppression = 0
 		}
-		checks = append(checks, checkMultiplier("crit suppression", suppression, server.CritDone-server.CritTaken))
+		serverCut := server.CritDone - server.CritTaken
+		cut := checkMultiplier("crit suppression", suppression, serverCut)
+		checks = append(checks, cut)
 	}
 
 	if server.Magic != nil {
@@ -251,6 +256,17 @@ func checkSpell(rec record) []Check {
 			miss = core.SpellMissBP(levelDiff, float32(rec.Attacker.HitMods.Spell), rec.Target.IsPlayer)
 		}
 		checks = append(checks, checkBP("spell miss threshold", miss, server.Magic.MissThreshold))
+
+		// SpellTakenCritChance cuts a harmful magic class spell on a creature by how many levels it
+		// reads above the caster. A spell that can't crit has neither crit chance.
+		if rec.Spell.DmgClass == dmgClassMagic {
+			suppression := 0.0
+			if capable, _ := critCapable(rec.Spell.ID); capable && !rec.Target.IsPlayer && !rec.Spell.Positive {
+				suppression = core.SpellCritSuppressionPct(rec.Target.LevelForOther - rec.Attacker.Level)
+			}
+			cut := checkMultiplier("spell crit suppression", suppression, server.CritDone-server.CritTaken)
+			checks = append(checks, cut)
+		}
 
 		// A positive spell never rolls the table against a target that isn't hostile, which the dummies
 		// (faction 7) aren't, so nothing was rolled to count.

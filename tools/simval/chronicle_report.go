@@ -402,7 +402,7 @@ func printAbilities(out io.Writer, stats *runStats, top int) {
 		for kind, count := range ability.Misses {
 			misses = append(misses, fmt.Sprintf("%s %s %d", trim(ability.Name, 20), strings.ToLower(kind), count))
 		}
-		// The glancing rate is a parity number of its own: 25% against a +3 boss.
+		// The glancing rate is a parity number of its own: 24% against a +3 boss.
 		for _, outcome := range []struct {
 			name  string
 			count int

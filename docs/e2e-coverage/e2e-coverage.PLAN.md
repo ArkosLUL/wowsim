@@ -60,6 +60,7 @@ The live e2e and the replays leave timing, costs, threat, pets, gear and buffs u
 | Z14 | EC-UPSTREAM (G, FS, live) · EC-CORE-FIX11 (G, FS, live) · EC-PET-FIX9 (G, live) · EC-CLASS-FIX10 (G) | The server's upstream merge, then Z13's follow-ups |
 | Z15 | EC-CORE-FIX12 (G) · EC-PET-FIX10 (live) · EC-CLASS-FIX11 (G, live) · EC-TOOLS5 (C++, live) | Z14's follow-ups, and Z13's UI one |
 | Z17b | EC-UPSTREAM2 (G, FS, live) | The server's 2026-10-24 upstream merge (the user's call) |
+| Z17c | EC-UPSTREAM3 (G, FS, live) | The server's 2026-11-02 upstream merge (the user's call) |
 | Z18 | EC-CORE-FIX13 (G, FS) · EC-PET-FIX11 (live) · EC-CLASS-FIX12 (live) · EC-TOOLS6 | Z15's follow-ups |
 
 U is taken (the UI wave). Versus the INVESTIGATION's order, B7, A3 and A4 moved forward (cheap, independent) and
@@ -5896,6 +5897,129 @@ Cross-review (2026-10-25; report `.wave-loop\z17b-run1\xreview.md`):
   in the sim, at the explosion (49065) on the server, which may also go a map update later; Lock and Load rank 1
   always procs on the server (no check on its third effect); `TestSimvalFight` falls back to the biggest log when
   mod-chronicle deletes one; `StopMeleeUntil`'s `desyncOH` is never true.
+
+### EC-UPSTREAM3 (Z17c, done; changes goldens, full suite; stages: capture, combat, live)
+
+- The live server moved from [ac] `ea83cc94b` to `b116692d3` (upstream merges `2780c942b`, `b116692d3`; image rebuilt
+  2026-11-02 17:31 UTC; `acore_world.updates` lists `2026_10_31_01`). Every committed record, spelldump line and fight
+  log predates it. Fix each change below in the sim, with a unit test per rule from [ac] source, or name the follow-up.
+- This item may change `tools/simval/check.go` and recapture `simval.jsonl`: the combat table changed under every
+  record.
+- **Combat table** (727721cf8, `Unit.cpp`), against creature victims; player victims keep the old rules:
+  - Melee and ranged crit (`GetCritChanceFromSkillDiff`, white and melee/ranged-class spells): defense skill over the
+    attacker's max skill costs 0.12% a point, +3% at 15 or more: 4.8% vs a +3 boss (was 0.04% a point, 0.6%).
+  - Spell crit (`SpellTakenCritChance`, magic class, harmful spells, inside `if (caster)`, after the early 100%
+    returns such as Lava Burst on Flame Shock): -0.3% at +2 levels, -2.1% at +3, -0.7% per level past it
+    (`getLevelForTarget(caster)` − caster level). The sim has none.
+  - Glancing (`RollMeleeOutcomeAgainst`): now against same- or higher-level targets; 600 + (defense − min(skill, max
+    skill)) × 120 bp, capped 4000, only if positive: 24% vs +3 (was 25%, higher level only). Damage
+    (`CalculateMeleeDamage`): each part × (1 − irand(max(1, 10d − 10), 10d) / 100), d = clamp(level diff, 1, 3):
+    20–30% off vs +3 (was a fixed 30%). Roll it as the server does.
+  - Fix `combat_table.go`, the attack tables (`target.go`), the hit paths, simval's checkers (`check.go`,
+    `whitedamage.go`), the Caps tab's crit caps (`sim/statcaps`) and `docs/guide/server-parity.md`'s combat table.
+    Moves every DPS suite.
+- **ICC buff** (445201df9, the user's): `ICC.Buff.Progressive` (default on) gives 5% to 30%, +5% per Lich King kill per
+  lockout (world state 20009, live 0 = 5%). No sim change: the sim keeps 30% (the user's call, 2026-11-02). Say so in
+  server-parity.md and tank-modeling.md's `icecrownBuff` line.
+- **Spell groups** (211178758, `2026_10_26_00`): Intellect Buffs 1124 and Spirit Buffs 1125 swapped their single-buff
+  subgroups; a stronger same-effect stat buff applied after a weaker one now counts (`HandleAuraModStat`). Likely
+  already matches (`applyBuffEffects` takes the max): re-export `sim/core/testdata/simval/spell_groups.json` (query in
+  `sim/spell_groups_test.go`) and keep `TestSimSpellGroups` passing.
+- Spelldump: recapture live and rerun `gen_serverdata`; each moved row is a finding (-29723's script at least,
+  `2026_10_28_01`).
+- **Read, likely moot:** 15ad2d4bd (immune weapon damage), 4ad75f467 (CalculateThreat hook, only Mandokir),
+  9f66f29d9 (pre-death auras skip combat), 2cbedc560 (Spellsteal), b154239f0 (traps see stealth), 730ec98ed (pushback),
+  6d843ca92, b0b2c5dd7 (gt DBCs: the tables still override), f57777d50 / a0e58f115 / 460e24980 (dead hook, proc
+  chance, `spell_proc_event` dropped), 5cb5a3dfb and `2026_10_25_03` (boss spells); mod-playerbots' merge `1f679ce9a`
+  (blessing rewrite; SimWeights gains `THREAT_REDUCTION` and `RESISTANCE`, which statweights doesn't publish).
+- Live: recapture `simval.jsonl` and the fixtures and fight logs whose replays the combat stage dropped, one run at a
+  time under the lock; under about 30 minutes, the rest a follow-up.
+- **Owns:** `sim/core/combat_table.go`, the attack-table and hit-path code for crit suppression and glancing,
+  `sim/statcaps`' crit caps, `tools/simval/check.go` and `whitedamage.go`, their tests, the spelldump and serverdata,
+  `spell_groups.json`, the recaptured records and logs with their drop lists and README rows, the guide facts its
+  changes make wrong, a new `#### As built` at the end of this section.
+
+#### As built
+
+Stage capture (live server `b116692d3`, `updates` lists `2026_10_31_01`; notes in `tmp/ec-upstream3-capture.md`):
+- Spelldump recaptured, still 10856 spells; only the `scripts` field of Sudden Death 29723 to 29725 moved (they lose
+  `spell_war_sudden_death_aura`, `2026_10_28_01`): already matches. gen_serverdata found no DB disagreement and no
+  serverdata row moved. Six ids keep their committed lines (11350, 11351, 50689, 65861, 67485, 69734). `spellids`
+  reports nothing missing but 26545 and 53258.
+- Spell groups (211178758): Intellect Buffs 1124 and Spirit Buffs 1125 swapped their single-buff subgroups;
+  `spell_groups.json` re-exported, `TestSimSpellGroups` passes, `applyBuffEffects` already takes the max: already matches.
+
+Stage combat (offline; notes in `tmp/ec-upstream3-combat.md`, verdicts and the live plan in `tmp/ec-upstream3-audit.md`):
+- Combat table (727721cf8): fixed. `MeleeCritSuppressionPct` gives 0.12% a defense point over the attacker's max skill
+  against a creature, +3% from 15 points (4.8% vs a +3 boss); a player victim keeps 0.04%, so the boss's crit against
+  a player and the Caps tab's crit immunity (`sim/statcaps`) are unchanged. `SpellCritSuppressionPct` cuts harmful
+  magic class spells on a creature by 0.3% at +2 levels, 2.1% at +3, 0.7% a level more (`Spell.SpellCritChance`,
+  the caster's own level; positive spells (the cast and the spell its damage is read from) and player targets are
+  exempt; the chance can go below 0 as the server's).
+  Glancing is rolled at the attacker's level or above (`GlanceBP`: 6% + 1.2% a skill point, 24% vs +3), each glance
+  rolling its own percent off (`GlanceReductionRange`, `rollGlancingMultiplier`): 1 to 10% at the same level or +1, 20 to
+  30% at +3. Same attackers as before glance (players, `SummonedAsPet` pets); crit applies to players, pets, guardians
+  and totems alike. Tests failing on the old rules: `sim/core/crit_suppression_test.go`, `TestMeleeCritSuppression`,
+  `TestSpellCritSuppression`, `TestGlancing`, `TestWhiteSwingRates`, `TestOnlyPlayersAndPetsGlance`.
+- simval: `check.go` and `whitedamage.go` follow the new rules; records from before 727721cf8 pass under the old rule
+  with a detail that says so (`acceptOldRule`; `simval.jsonl`, `pets.jsonl`), and `droppedMobs` (Giant dummy `crit taken`,
+  24 checks) and `droppedFightChecks` (DeathknightBlood Bloodworm crits, ShamanEnhancement glance mean) have README rows
+  naming 727721cf8. They come out when the live stage re-records. `mobs.go` no longer floors the expected crit at 0.
+- ICC buff (445201df9): out of the sim's scope; the sim keeps the fixed 30% (the user's call), said in server-parity.md and
+  tank-modeling.md.
+- Read, likely moot: 15ad2d4bd, 4ad75f467, 9f66f29d9, 2cbedc560, b154239f0, 730ec98ed, 6d843ca92, b0b2c5dd7, f57777d50,
+  a0e58f115, 460e24980, 5cb5a3dfb, `2026_10_25_03` and mod-playerbots `1f679ce9a`: out of the sim's scope; b0b2c5dd7
+  already matches (the tables override). The other 20 commits and 23 SQL files are server operation, quests, locale and
+  boss scripts: out of scope. No SQL names a dummy.
+- Goldens (one full run; 33 of 37 suites move, only the healing suites stay): every DPS suite loses crit. Average-Default
+  DPS: Blood -2.481%, Frost DK -2.506, FrostUH -2.641, Unholy -2.781, BloodTank -2.584, Balance -1.864, BalancePhase3
+  -1.622, Feral -2.851, FeralApl -2.065, FeralTank -3.432, BM -2.577, MM -3.305, SV -2.772, Arcane -1.199, Fire -1.825,
+  mage Frost -1.330, FrostFire -1.897, Holy paladin -3.207, Protection -2.400, Retribution -2.550, Shadow -1.758, Smite
+  -0.999, Assassination -3.346, Combat -2.618, Subtlety -1.953, Elemental -2.314, Enhancement -2.194, Affliction -1.260,
+  Demonology -1.379, Destruction -1.682, Arms -3.570, Fury -3.750, ProtectionWarrior -4.578. Taken apart: physical crit
+  alone moves the melee, ranged and pet suites by 0.0 to 4.1%, the spell cut the casters by 1.0 to 1.9%, and glancing
+  gives back 0.3 to 0.5% on white-heavy suites (24% of whites at 0.75 against 25% at 0.70). Per-suite columns and rates
+  in `tmp/ec-upstream3-combat.md`.
+- Live plan (about 25 min): `e2e/run.sh` for `simval.jsonl`, `TestSimvalMobs`, `TestPetfixRecords`, and
+  `TestSimvalFight` for DeathknightBlood and ShamanEnhancement; commands, numbers and drop removals in the audit notes.
+
+Stage live (server `b116692d3`, about 14 min; notes in `tmp/ec-upstream3-live.md`):
+- Re-recorded and replaced: `simval.jsonl` (with `damage.jsonl`), `mobs.jsonl`, `pets.jsonl` and the DeathknightBlood and
+  ShamanEnhancement fight logs. Server numbers match the sim: crit suppression 4.8% vs a +3 boss, spell cut 2.1%, glancing
+  24% with a 0.75 mean, Lava Burst and Exorcism `critTaken` included. The old-rule fallbacks (`acceptOldRule`, the inline
+  crit and glance ones), `droppedMobs` and `droppedFightChecks` entries and their README rows are gone.
+- Module follow-up (C++/e2e, read-only here): `SimValidationSnapshot.cpp:360` derives `glancingBp` as
+  `min((10 + defenseSkill - skill) * 100, 4000)`; the server now rolls `600 + (defense - skill) * 120` from the
+  creature's level, 0 when below 0. Until then `white glancing` passes on the old value with a detail saying so. Update the
+  module's e2e assertions too: `simval_test.go:264,268,327,342` (`boss glancingBp` 2500, crit suppression `-0.6`) and the
+  white-damage and `TestSimvalMobs` melee table checks (25% glancing), which fail on the live server. `TestSimvalP7TankDruid`
+  can fail once on a talent save race; rerun it. Fixed after landing: the module derives the server's glancing
+  chance, its assertions hold 2400, 4.8% and 600; on the rebuilt server they pass, `simval.jsonl`, `damage.jsonl`
+  and `mobs.jsonl` were re-recorded, and `oldGlanceBP`/`predatesGlancing` are gone. Four tests failed on flakes
+  (`TestSimvalDruidOmen`, `TestSimvalP7TankWarrior`, `TestSimvalP7TankDruid`, `TestSimvalPfu1ShamanFlameShockPassive`),
+  so `simval.jsonl` takes their records from a rerun on the same server uptime.
+- Verification: 33 suites move on goldens as in stage combat (deltas unchanged), the rest pass; `tools/simval`, `simval.jsonl`
+  (1135 of 1135), `spellids` (only 26545 and 53258 unknown), vet and gofmt are clean.
+
+Cross-review (2026-11-02; report `.wave-loop\z17c-run1\xreview.md`):
+- The spell crit cut skipped every spell whose own server data is positive. Explosive Trap's cast (49067, explosion
+  49065) and Penance's (53007, bolt 53000) are positive casts of harmful magic damage, so they take the 2.1% now
+  (`Spell.damageSpell`, read from `Direct` or the dot tick's `FromSpellID`; a harmful cast stays cut whatever it
+  reads, Death Coil's 47632 reads 49895). Golden: TestBM, TestMM, TestSV Average-Default dps -0.008%, -0.009%,
+  -0.011% (the trap's crit_pct 3.45 to 3.24 on SV); nothing else moves, Penance is in no golden rotation.
+- simval: a glance rolled against a sim chance of 0 now fails. At the creature's own level the module derives
+  glancingBp 0 too, so a sim that never glanced there passed `white glancing` and had no rolled check. Mutations
+  of the +3 cut, the 15-point step, the slope, the 1.2% a point, the 6% base, the same-level rule and the glance
+  range fail the replays; the +2 level cut (0.3%) has no live record (unit test only).
+- Expected-value snapshot dots clamp a negative crit chance at 0, as the magic hit outcomes do. The UI's melee crit
+  cap block (`getMeleeCritCapInfo`) read the old 0.6% and 25%: now 4.8% and 24%. The fights README lists the
+  2026-11-02 DeathknightBlood and ShamanEnhancement recordings. The audit's `2026_10_25_03` row: 64596 is
+  Algalon's Cosmic Smash, in the sim as an always-hit spell, so the binary flag changes nothing.
+- Follow-ups: Lava Burst on Flame Shock reads 100% plus the sheet crit less the cut in the sim (over 100% in the
+  expected-damage outcomes); it is exactly 100% before the cut on the server. Druid Rake and Shred's expected
+  damage don't clamp a negative physical crit chance. A glance's float32 product isn't emulated (a point off now
+  and then, where the damage times the percent lands on a whole number).
+
 
 ### EC-CORE-FIX13 (Z18; changes goldens, full suite; stages: code)
 
