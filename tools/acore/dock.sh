@@ -29,9 +29,15 @@ usage: tools/acore/dock.sh <command> [args]
                     plain diff of the two files
   promote <dir>     copy that dir's .results.tmp over its .results
 
-Mounts: the checkout at /wotlk, DBCs at /dbc, the AzerothCore checkout at /ac.
-Override with DBC_DIR and AC_DIR; both are skipped when missing. The host is
-reachable as host.docker.internal, so tools can talk to the live MySQL.
+The checkout is at /wotlk. test and tsc copy it into the container and copy
+back the files the run created or changed when it ends (a file it deleted
+stays); a suite that matches its golden leaves no .results.tmp. run and exec
+mount it. DBCs are at /dbc. The AzerothCore checkout is at /ac: run and exec
+mount it, test copies in its sources and configs (*.cpp, *.h, *.hpp, *.conf,
+*.conf.dist, *.env under src, modules, configurationOverrides and
+env/dist/etc/modules), tsc gets none. Override with DBC_DIR and AC_DIR, both
+skipped when missing. The host is reachable as host.docker.internal, so tools
+can talk to the live MySQL.
 EOF
 }
 
@@ -63,31 +69,179 @@ ensure_image() {
 	fi
 }
 
-dock() {
-	ensure_image
-	local args=(
+# Fills the caller's `args` with what every container gets except the checkout itself.
+base_args() {
+	args=(
 		--rm
 		-w /wotlk
-		-v "$(hostpath "$root"):/wotlk"
 		-v "$GOMOD_VOLUME:/go/pkg/mod"
 		-v "$GOCACHE_VOLUME:/root/.cache/go-build"
 		--add-host=host.docker.internal:host-gateway
+		-e NPM_CONFIG_UPDATE_NOTIFIER=false
 	)
 	if [ -d "$DBC_DIR" ]; then
 		args+=(-v "$(hostpath "$DBC_DIR"):/dbc:ro")
 	fi
-	if [ -d "$AC_DIR" ]; then
-		args+=(-v "$(hostpath "$AC_DIR"):/ac:ro")
-	fi
 	if [ -n "${AC_DSN:-}" ]; then
 		args+=(-e "AC_DSN=$AC_DSN")
 	fi
-	MSYS_NO_PATHCONV=1 docker run "${args[@]}" "$IMAGE" bash -c "$1"
 }
 
-# sim/web embeds the built client, so ./sim/... won't even compile without it.
-ensure_go_deps() {
-	dock 'set -e; test -f sim/core/proto/api.pb.go || make sim/core/proto/api.pb.go; make -s binary_dist/dist.go'
+dock() {
+	ensure_image
+	local args
+	base_args
+	if [ -d "$AC_DIR" ]; then
+		args+=(-v "$(hostpath "$AC_DIR"):/ac:ro")
+	fi
+	MSYS_NO_PATHCONV=1 docker run "${args[@]}" -v "$(hostpath "$root"):/wotlk" "$IMAGE" bash -c "$1"
+}
+
+# sim/web embeds the built client, so ./sim/... won't even compile without binary_dist/dist.go.
+go_deps='make -s sim/core/proto/api.pb.go binary_dist/dist.go'
+
+# Host side of /out for streamed runs.
+out="$root/tmp/dock-$$"
+
+# Container side of stream; with "ac" as $1, [ac]'s files come in on stdin. A file's mtime comes from
+# the host, so anything newer than the stamp was written by the run. Dirs get a fixed mtime: go's test
+# cache hashes each opened dir's (the sim package opens all of sim/), and a host dir's moves with every
+# ignored file made or deleted in it, like a .results.tmp. node_modules keeps the host's: make reads it.
+unpack='set -e
+pids=()
+if [ -f /out/node.tar ]; then
+	tar -x --no-same-owner -b 2048 -f /out/node.tar -C /wotlk &
+	pids+=($!)
+fi
+tar -x --no-same-owner -b 2048 -f /out/in.tar -C /wotlk &
+pids+=($!)
+# foreground: a background job would read /dev/null, not stdin
+if [ "${1:-}" = ac ]; then tar -xz --no-same-owner -f - -C /ac; fi
+for pid in "${pids[@]}"; do wait "$pid"; done
+# a killed host never runs its EXIT trap, so the big archives go now
+rm -f /out/in.tar /out/node.tar
+find . -path ./node_modules -prune -o -type d -print0 | xargs -0 touch -d @0
+touch /tmp/stamp
+rc=0
+bash /out/run.sh </dev/null || rc=$?
+find . -path ./node_modules -prune -o -type f -newer /tmp/stamp -print0 |
+	tar -c --null --no-recursion -T - -f /out/back.tar
+exit $rc'
+
+# $out/files, NUL-separated, for stream: what git sees, minus deletions, plus the generated files the
+# build needs.
+stream_list() {
+	(
+		cd "$root" || exit
+		{
+			git ls-files -z -d
+			printf '\n\0'
+			git ls-files -z -co --exclude-standard
+		} | awk 'BEGIN { RS = ORS = "\0" } $0 == "\n" { past = 1; next } !past { gone[$0]; next } !($0 in gone)' &&
+			for f in sim/core/proto/*.pb.go ui/core/proto/*.ts ui/core/index.ts ui/*/index.html; do
+				if [ -f "$f" ]; then printf '%s\0' "$f"; fi
+			done
+	) >"$out/files"
+}
+
+# The [ac] dirs tests read, as a gzipped tar of their sources and configs.
+ac_tar() {
+	(
+		cd "$AC_DIR" || exit
+		find "$@" \( -name .git -o -name build -o -name node_modules -o -name deps \) -prune -o -type f \
+			\( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' -o -name '*.conf.dist' -o -name '*.conf' -o -name '*.env' \) \
+			-print0 | tar -cf - --null --verbatim-files-from -T - | gzip -1
+	)
+}
+
+# stream [-n] [-a] <script>: runs <script> with bash in a container whose /wotlk is a tmpfs copy of the
+# checkout, since over the Windows bind mount go takes 46 s just to load the packages. -n adds
+# node_modules, -a [ac]'s subset (ac_tar) at /ac. $out is mounted at /out. Returns the script's exit
+# code and leaves every file it created or changed under /wotlk, outside node_modules, in
+# $out/back.tar for stream_land.
+# Called from a `||` list, so bash ignores set -e in here: every step checks its own status.
+stream() {
+	local node= ac= dir acdirs=()
+	while :; do
+		case "${1:-}" in
+		-n) node=1 ;;
+		-a) ac=1 ;;
+		*) break ;;
+		esac
+		shift
+	done
+	ensure_image || return
+	rm -rf "$out" && mkdir -p "$out" || return
+	trap 'rm -rf "$out"' EXIT
+	stream_list || return
+	printf '%s\n' "$1" >"$out/run.sh" || return
+	local args trees=()
+	base_args
+	if [ -d "$root/binary_dist" ]; then trees+=(binary_dist); fi
+	# through /out, not docker run -i: stdin moves ~18 MB/s, a file there read in 1 MB records ~200.
+	# tar's status goes unchecked: a file changing mid-read only warns, a broken archive fails the unpack.
+	if [ -n "$node" ]; then
+		tar --force-local -C "$root" -b 2048 -cf "$out/node.tar" node_modules &
+	fi
+	tar --force-local -C "$root" -b 2048 -cf "$out/in.tar" --null --verbatim-files-from \
+		--no-recursion -T "$out/files" --recursion "${trees[@]}"
+	wait
+	if [ -n "$ac" ] && [ -d "$AC_DIR" ]; then
+		for dir in src modules configurationOverrides env/dist/etc/modules; do
+			if [ -d "$AC_DIR/$dir" ]; then acdirs+=("$dir"); fi
+		done
+	fi
+	if [ ${#acdirs[@]} = 0 ]; then
+		MSYS_NO_PATHCONV=1 docker run "${args[@]}" --tmpfs /wotlk:exec,size=8g \
+			-v "$(hostpath "$out"):/out" "$IMAGE" bash -c "$unpack"
+		return
+	fi
+	# go's test cache runs EvalSymlinks on every file a test opened outside the module: ~43 s for
+	# spellmods' 3,900 over the mount. Through stdin (12 MB gzipped), so [ac]'s .env credentials never
+	# land in tmp/. A find warning only drops files, so its status is ignored too.
+	{ ac_tar "${acdirs[@]}" || true; } | MSYS_NO_PATHCONV=1 docker run -i "${args[@]}" \
+		--tmpfs /wotlk:exec,size=8g --tmpfs /ac -v "$(hostpath "$out"):/out" "$IMAGE" bash -c "$unpack" unpack ac
+}
+
+stream_land() {
+	if [ -f "$out/back.tar" ]; then
+		tar --force-local -xf "$out/back.tar" -C "$root"
+	fi
+}
+
+# streamed [-n] <script>: stream, then land what it wrote.
+streamed() {
+	local rc=0
+	stream "$@" || rc=$?
+	stream_land
+	return "$rc"
+}
+
+# A streamed run never writes node_modules back, so install it over the mount.
+ensure_node_modules() {
+	if [ ! -d "$root/node_modules" ] || [ "$root/package-lock.json" -nt "$root/node_modules" ]; then
+		dock 'make node_modules'
+	fi
+}
+
+cmd_test() {
+	local rc=0 mod dir
+	stream -a "set -eo pipefail
+$go_deps
+go test --tags=with_db $(quote "${@:-./sim/...}") | tee /out/test.log" || rc=$?
+	# A suite only writes .results.tmp when it fails, so an old one where this run tested is stale.
+	# Packages that didn't build or ran no tests keep theirs.
+	if [ -f "$out/test.log" ]; then
+		mod=$(awk '$1 == "module" { sub(/\r$/, "", $2); print $2; exit }' "$root/go.mod")
+		while IFS= read -r dir; do
+			rm -f "$root/$dir"/*.results.tmp
+		done < <(awk -F'\t' -v m="$mod" '
+			($1 == "ok  " || $1 == "FAIL") && $2 !~ / / && !/\[no tests to run\]/ && ($2 == m || index($2, m "/") == 1) {
+				print substr($2, length(m) + 2)
+			}' "$out/test.log")
+	fi
+	stream_land
+	return "$rc"
 }
 
 # Pulls "<test name><tab><metric><tab><value>" out of a .results prototext file, for each of dps,
@@ -248,8 +402,8 @@ cmd_delta() {
 		fi
 	done < <(find "$root/$dir" -name '*.results.tmp' | sort)
 	if [ "$suites" = 0 ]; then
-		echo "no .results.tmp under $dir; run a test first" >&2
-		return 1
+		echo "no .results.tmp under $dir: every suite that ran matches its golden"
+		return 0
 	fi
 	echo "$unchanged of $suites suites unchanged"
 }
@@ -280,15 +434,14 @@ cmd=${1:-}
 case "$cmd" in
 build) build_image ;;
 proto) dock 'make proto' ;;
-test)
-	ensure_go_deps
-	dock "go test --tags=with_db $(quote "${@:-./sim/...}")"
+test) cmd_test "$@" ;;
+tsc)
+	ensure_node_modules
+	streamed -n 'set -e; make -s ui/core/proto/api.ts ui/core/index.ts; npx tsc --noEmit'
 	;;
-tsc) dock 'set -e; make node_modules ui/core/proto/api.ts ui/core/index.ts; npx tsc --noEmit' ;;
 run)
 	[ $# -gt 0 ] || { usage; exit 1; }
-	ensure_go_deps
-	dock "go run $(quote "$@")"
+	dock "set -e; $go_deps; go run $(quote "$@")"
 	;;
 exec)
 	[ $# -gt 0 ] || { usage; exit 1; }

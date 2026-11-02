@@ -6,7 +6,11 @@ How to verify a change. Run every command in the toolchain container ([dev-envir
 
 - Tests: `go test --tags=with_db $(go list ./sim/... | grep -v /sim/web$) ./tools/... ./cmd/...`
   - `sim/web` needs `binary_dist/dist.go`.
-  - Add `-count=1` when results come back `(cached)`.
+  - `(cached)` means it passed on the same binary, env vars read and files read inside the module,
+    golden suites included. Files outside it (`/ac`, `/dbc`) and the live DB aren't tracked: after
+    those change, `-count=1` reruns. Files are matched by size and mtime: touching a `sim/` `.go` file,
+    even back to the same bytes, reruns `sim`, `sim/optimizer` and `tools/simval` (~3 min), which read
+    the sources.
   - On a loaded machine `./tools/simval` can pass go's 10 min default: add `-timeout 45m`.
   - Ready to paste from Git Bash:
     `MSYS_NO_PATHCONV=1 docker compose run --rm toolchain sh -c 'go test --tags=with_db $(go list ./sim/... | grep -v /sim/web$) ./tools/... ./cmd/...'`
@@ -62,7 +66,11 @@ How to verify a change. Run every command in the toolchain container ([dev-envir
 
 ## Goldens
 
-- There are 37 `sim/**/*.results` files. Each test run writes a `.results.tmp` next to its golden.
+- There are 37 `sim/**/*.results` files. A suite that differs from its golden writes a `.results.tmp`
+  next to it; one that matches deletes its stale one. `dock.sh test` also deletes the old ones in every
+  package where tests ran, even ones `-run` left out. No `.results.tmp` means every suite that ran matches.
+- A suite run whole (no `/` in `-run`, no `-skip`, `-short` or `-failfast` stop) fails on each golden
+  test it no longer produces; `delta` lists those as `gone` (dps rows only: diff the files for stats rows).
 - Never `make update-tests`: it deletes every golden before copying.
   - Instead, check each suite's delta for sign and size, then promote only that directory
     (`dock.sh delta`, then `dock.sh promote <dir>`).
