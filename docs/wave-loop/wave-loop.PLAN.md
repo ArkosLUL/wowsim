@@ -203,8 +203,8 @@ healer haste caps. Z17c (the user, 2026-11-02), before Z18 too, syncs the server
   Z17c landed (EC-UPSTREAM3, the e2e-coverage PLAN: the server's upstream merge `b116692d3`; base `1162bd159`, args
   `waveZ17c-build.py`, run `wf_e3e21d17-1e0`; master merged at start and before landing, `810ac7807`). Cross-review
   `.wave-loop\z17c-run1\xreview.md` (brief `waveZ17c-xreview-brief.md`); item notes `.wave-loop\z17c-run1\ec-upstream3-tmp`.
-  Prod and the BiS chain not rerun after it (the user's call). Follow-up: mod-sim-validation still derives the old
-  `glancingBp`, and its e2e asserts the old crit and glancing numbers (EC-UPSTREAM3's As built, stage live).
+  After it, on the user's call: mod-sim-validation derives the new glancing chance (its e2e passes on the rebuilt
+  server, records re-recorded) and prod was rebuilt. The BiS chain hasn't been rerun.
   HL4 landed ([healer-sims PLAN](../healer-sims/healer-sims.PLAN.md): HEAL-CAPS, HEAL-EFFECTIVE; base `e37b39df1`,
   args `waveHL4-build.py`, run `wf_126541ca-02f`; master merged mid-wave, `1d365b5df`). Cross-review
   `.wave-loop\hl4-run1\xreview.md` (brief `waveHL4-xreview-brief.md`); item notes `.wave-loop\hl4-run1\heal-*-tmp`.
@@ -228,7 +228,7 @@ healer haste caps. Z17c (the user, 2026-11-02), before Z18 too, syncs the server
   spec-balance is closed (2026-10-22). Its `Player.playerbot` switch (`docs/guide/playerbot-rules.md`) stays on in
   presetgen, statweights' capture and the rankings, so the BiS chain optimizes under bot rules.
   Live stages stay short: the user finds hours of recordings not worth it (2026-10-16).
-  The server runs [ac] `b116692d3` (image rebuilt 2026-11-02 17:31 UTC), an upstream merge over `ea83cc94b` that
+  The server runs [ac] `b116692d3` with mod-sim-validation `f362dfb` (image rebuilt 2026-11-02 21:29 UTC), an upstream merge over `ea83cc94b` that
   Z17c synced (DB import ran); `ea83cc94b` (Z17b) merged over `62fb09c68`, the merge of 338 commits over `3d89793c7`.
   Other sessions rebuild its image for mod-playerbots; a rebuild compiles every module's working tree as it stands,
   so a wave's uncommitted module C++ goes live with it.

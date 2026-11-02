@@ -5993,7 +5993,11 @@ Stage live (server `b116692d3`, about 14 min; notes in `tmp/ec-upstream3-live.md
   creature's level, 0 when below 0. Until then `white glancing` passes on the old value with a detail saying so. Update the
   module's e2e assertions too: `simval_test.go:264,268,327,342` (`boss glancingBp` 2500, crit suppression `-0.6`) and the
   white-damage and `TestSimvalMobs` melee table checks (25% glancing), which fail on the live server. `TestSimvalP7TankDruid`
-  can fail once on a talent save race; rerun it.
+  can fail once on a talent save race; rerun it. Fixed after landing: the module derives the server's glancing
+  chance, its assertions hold 2400, 4.8% and 600; on the rebuilt server they pass, `simval.jsonl`, `damage.jsonl`
+  and `mobs.jsonl` were re-recorded, and `oldGlanceBP`/`predatesGlancing` are gone. Four tests failed on flakes
+  (`TestSimvalDruidOmen`, `TestSimvalP7TankWarrior`, `TestSimvalP7TankDruid`, `TestSimvalPfu1ShamanFlameShockPassive`),
+  so `simval.jsonl` takes their records from a rerun on the same server uptime.
 - Verification: 33 suites move on goldens as in stage combat (deltas unchanged), the rest pass; `tools/simval`, `simval.jsonl`
   (1135 of 1135), `spellids` (only 26545 and 53258 unknown), vet and gofmt are clean.
 

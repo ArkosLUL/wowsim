@@ -143,22 +143,13 @@ func checkWhite(rec record) []Check {
 	in := meleeInput(rec, rec.Attacker.attack(rec.attackType()))
 	table := core.WhiteMeleeTableBP(in)
 
-	// The module still derives glancingBp with the pre-727721cf8 formula, so the rolled rate is what
-	// speaks for the server's real chance.
-	glance := table.Glance
-	glanceCheck := checkBP("white glancing", table.Glance, server.GlancingBp)
-	if predatesGlancing(in, server.GlancingBp) {
-		glanceCheck = pass("white glancing", fmt.Sprintf("%d bp, server derives %d with the old formula (the rolled rate checks it)",
-			table.Glance, server.GlancingBp))
-	}
-
 	checks := []Check{
 		checkBP("skill bonus", in.SkillBonusBP(), server.SkillBonus),
 		checkBP("white miss", table.Miss, server.MissBp),
 		checkBP("white dodge", table.Dodge, server.DodgeBp),
 		checkBP("white parry", table.Parry, server.ParryBp),
 		checkBP("white block", table.Block, server.BlockBp),
-		glanceCheck,
+		checkBP("white glancing", table.Glance, server.GlancingBp),
 		checkBP("white crushing", table.Crush, server.CrushingBp),
 		checkBP("white crit", table.Crit, server.CritBp),
 	}
@@ -171,7 +162,7 @@ func checkWhite(rec record) []Check {
 		{"dodge", table.Dodge},
 		{"parry", table.Parry},
 		{"block", table.Block},
-		{"glancing", glance},
+		{"glancing", table.Glance},
 		{"crushing", table.Crush},
 		{"crit", table.Crit},
 	} {
@@ -179,8 +170,7 @@ func checkWhite(rec record) []Check {
 		if !ok {
 			continue
 		}
-		// the derived glancing check can't see a sim that never glances (the module derives 0 at the
-		// creature's level too), so any glance the server rolled is held against the sim's chance
+		// a glance the server rolled still counts against a sim chance of 0
 		if rolled.chanceBP <= 0 && (rolled.outcome != "glancing" || counts.Count == 0) {
 			continue
 		}
@@ -188,21 +178,6 @@ func checkWhite(rec record) []Check {
 	}
 
 	return checks
-}
-
-// oldGlanceBP is the glancing chance the module's snapshot still derives (SimValidationSnapshot.cpp): only
-// against a higher level creature, 10% plus 1% a skill point. The server rolls the 727721cf8 table.
-func oldGlanceBP(in core.MeleeTableInput) int32 {
-	if !in.AttackerIsPlayerOrPet || in.DefenderIsPlayerOrPet || in.AttackerLevel >= in.DefenderLevel {
-		return 0
-	}
-	return min((10+in.DefenderSkill-min(in.AttackerSkill, in.AttackerMaxSkill))*100, 4000)
-}
-
-// predatesGlancing says whether a record's derived glancing chance is the module's old formula, not the sim's.
-func predatesGlancing(in core.MeleeTableInput, serverBP int32) bool {
-	table := core.WhiteMeleeTableBP(in).Glance
-	return table != serverBP && oldGlanceBP(in) == serverBP
 }
 
 func checkSpell(rec record) []Check {

@@ -140,7 +140,7 @@ func TestPetsReplayCatchesAWrongRecord(t *testing.T) {
 			r.Outcomes = map[string]petHits{"normal": normal, "crit": r.Outcomes["crit"]}
 		}},
 		{"a glancing guardian", petsKey{"melee", 0, 15438, 0}, "white glancing", func(r *petsRecord) {
-			r.Derived = derived(*r, "glancingBp", 2500)
+			r.Derived = derived(*r, "glancingBp", 2400)
 		}},
 		{"a fiend swinging the sheet's range", petsKey{"melee", 0, 19668, 0}, "mean swing", func(r *petsRecord) {
 			// 332-492 a swing where the server rolls 391-631

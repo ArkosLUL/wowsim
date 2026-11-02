@@ -418,25 +418,32 @@ func TestCheckSpellExpectsNoCritSuppressionOnASpellThatCannotCrit(t *testing.T) 
 	}
 }
 
-// The module derives no glancing at the creature's own level, so a sim that never glanced there would match
-// the derived value; the glances the server rolled are what catch it.
-func TestRolledGlancesCatchASimThatNeverGlancesAtTheCreaturesLevel(t *testing.T) {
+// The server glances 6% at the creature's own level, so a sim that never glances there fails both the
+// derived chance and the rolled one.
+func TestGlanceChecksCatchASimThatNeverGlancesAtTheCreaturesLevel(t *testing.T) {
 	records, err := readRecords(filepath.Join("..", "..", fixtureDir, "simval.jsonl"))
 	if err != nil {
 		t.Fatal(err)
 	}
+	glanceChecks := []string{"white glancing", "rolled glancing"}
 	for _, rec := range records {
 		if rec.Command != "melee" || rec.Target.LevelForOther != rec.Attacker.Level || rec.Outcomes["glancing"].Count == 0 {
 			continue
 		}
-		if check := namedCheck(t, CheckRecord(rec), "rolled glancing"); !check.Passed {
-			t.Errorf("rolled glancing: %s", check.Detail)
+		checks := CheckRecord(rec)
+		for _, name := range glanceChecks {
+			if check := namedCheck(t, checks, name); !check.Passed {
+				t.Errorf("%s: %s", name, check.Detail)
+			}
 		}
 
-		// a creature below the attacker is one the sim never glances
+		// the sim never glances a creature below the attacker
 		rec.Target.LevelForOther = rec.Attacker.Level - 1
-		if check := namedCheck(t, CheckRecord(rec), "rolled glancing"); check.Passed {
-			t.Errorf("a sim that never glances passed: %s", check.Detail)
+		checks = CheckRecord(rec)
+		for _, name := range glanceChecks {
+			if check := namedCheck(t, checks, name); check.Passed {
+				t.Errorf("%s passed for a sim that never glances: %s", name, check.Detail)
+			}
 		}
 		return
 	}
