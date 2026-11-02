@@ -5898,7 +5898,7 @@ Cross-review (2026-10-25; report `.wave-loop\z17b-run1\xreview.md`):
   always procs on the server (no check on its third effect); `TestSimvalFight` falls back to the biggest log when
   mod-chronicle deletes one; `StopMeleeUntil`'s `desyncOH` is never true.
 
-### EC-UPSTREAM3 (Z17c; changes goldens, full suite; stages: capture, combat, live)
+### EC-UPSTREAM3 (Z17c, done; changes goldens, full suite; stages: capture, combat, live)
 
 - The live server moved from [ac] `ea83cc94b` to `b116692d3` (upstream merges `2780c942b`, `b116692d3`; image rebuilt
   2026-11-02 17:31 UTC; `acore_world.updates` lists `2026_10_31_01`). Every committed record, spelldump line and fight

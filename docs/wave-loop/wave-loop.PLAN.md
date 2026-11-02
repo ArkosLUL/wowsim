@@ -938,6 +938,7 @@ crashed before F2, so its column starts there.
 | wave Z17b cross-review | direct | `dc9cb2af1` | Borrowed Time's charge before the effects (Hymn of Hope unhasted, Inner Focus takes it), Meteorite on casts outside `OnCastComplete`, the trap arming at its first update; TestDisc one row (`1269d7464`) |
 | BIS-TANK-ICC | direct | `37677896d`, presets on `e7aca8432` | Icecrown's +30% buff in the P4 tank fight (`TankBoss.icecrownBuff`, heals ×1.3), the three two-hand runes gated; the five tanks' presets P1 to P5 (Blood on a two-hander, Frost on Nerubian Carapace); every P4 pick still dies mostly (Blood 72%); no golden moves |
 | BIS-TANK-RESCALE | direct | `d9e44f7dd`, presets `259fd5feb` | a tank run measures its objective again at the first search's pick and searches again, scored on the pick's scale, when death chance comes back or the balance between terms moves over 15% (`scaleShift`); DPS, HPS and raid runs unchanged; downstream the five tanks' presets and stat values, Bulwark's and Felesta's tooltip data; no golden moves |
+| EC-UPSTREAM3 | merged | `4e325b36d` | the server's upstream merge `b116692d3` (727721cf8): boss crit suppression 4.8% (0.12% a defense point, +3% from 15), 2.1% off harmful spells' crit at +3, glancing 24% from the creature's level with its own 20 to 30% roll per glance; spelldump, spell groups, the simval records and two fight logs recaptured live; 33 of 37 suites lose 1.0 to 4.6% (ProtectionWarrior -4.58%, Fury -3.75%, Smite -1.00%), healing suites unchanged (`6409aab80`) |
 
 
 Later WIs are added as their wave starts.
