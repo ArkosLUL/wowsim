@@ -1,7 +1,7 @@
 # fast-checks: one fast check call for wowsim agents
 
-**Status:** P1 and P2 landed; P3 next. Timings wait for an idle machine (the AC server was in use by
-another work item); the baseline is then timed with master's `dock.sh`. Branch `fast-checks`, worktree
+**Status:** P1, P2 and P3 landed; idle-machine timings next, timing the baseline with the pre-P1
+`dock.sh` (`d511cb999`). Branch `fast-checks`, worktree
 `G:\DevStuff\GitHub\wowsimwotlk-checks`.
 
 ## Notes from P1 and P2

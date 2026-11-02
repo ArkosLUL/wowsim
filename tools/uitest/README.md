@@ -16,8 +16,8 @@ npx playwright test tests/results                               # one area
 npx playwright show-trace test-results/<test>/trace.zip         # a failure's trace
 ```
 
-- The dev server reads `./dist` from disk: after a UI change, `tools/acore/dock.sh exec make dist/wotlk/.dirstamp`
-  is enough. A Go change needs a restart.
+- Start or refresh the dev server with `tools/acore/dock.sh dev-up`: it rebuilds, recreates the container
+  and waits until it answers. A UI change and a Go change both need it.
 - `UITEST_BROWSER=chromium` uses Playwright's pinned Chromium instead, after `npx playwright install chromium`.
 - Each test gets a fresh browser context, so localStorage never leaks between tests.
 

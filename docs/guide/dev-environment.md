@@ -31,11 +31,11 @@ docker compose build toolchain   # after a Dockerfile change
   ([azerothcore-server.md](azerothcore-server.md#dbcs)).
 - `tools/acore/dock.sh` wraps all of this. It uses image `wowsim-toolchain`,
   volumes `wowsim-gomod`/`wowsim-gocache`, and mounts DBCs at `/dbc`. Subcommands:
-  `build`, `proto`, `test [args]`, `tsc`, `run <pkg> [args]`, `exec <cmd>`, `dps`, `delta`,
+  `build`, `proto`, `test [args]`, `tsc`, `dist`, `dev-up`, `run <pkg> [args]`, `exec <cmd>`, `dps`, `delta`,
   `promote <dir>`. `exec` quotes its arguments, so compound commands need `exec bash -c '…'`.
-  - `test` and `tsc` stream the checkout (git's files plus the generated protos, `binary_dist/`, and
-    `node_modules`) into a tmpfs, and copy back what the run created or changed when it ends; a file it
-    deletes stays. `run` and `exec` mount it, so writes land as they happen.
+  - `test`, `tsc` and `dist` stream the checkout (git's files plus the generated protos, `binary_dist/`,
+    `node_modules`, and for `dist` also `dist/`) into a tmpfs, and copy back what the run created or
+    changed when it ends; a file it deletes stays. `run` and `exec` mount it, so writes land as they happen.
   - `test` streams `node_modules` whenever there is one: `sim`, `tools/simval` and `spellset` list the
     checkout's root through `go/build`, so its entries are part of their test cache key, which
     [tools/check](../../tools/check/README.md) shares. The check streams too, running all its container
@@ -43,9 +43,18 @@ docker compose build toolchain   # after a Dockerfile change
   - Every container gets `GOFLAGS=-timeout=40m` ([why](testing.md#go)).
   - Files keep their host mtimes; dirs (except `node_modules`) get a fixed one, since go's test cache
     hashes each opened dir's mtime and a host dir's moves with every ignored file made or deleted in it.
-  - Streamed runs never write `node_modules` back: `tsc` reinstalls a stale one over the mount first.
+  - `dist` runs `make dist/wotlk/.dirstamp devserver` with `SIM_COMMIT` (default: the host's HEAD) and
+    copies back what it wrote to `dist/` and the `wowsimwotlk` binary. Make stays incremental: file
+    mtimes and `node_modules`' survive the copy. ~85 s cold or after a UI edit (`tsc` + `vite`), ~6 s
+    unchanged; over the mount, ~237 s (agents' median).
+  - The host's tar drops the exec bit of `node_modules`' ELF binaries (vite's esbuild gets EACCES), so
+    `dist` makes every file there executable, as the mount shows them.
+  - Vite leaves an outDir outside its root alone: after a vite rebuild, `dist` deletes the `bundle/`
+    files it didn't write, on the host too.
+  - Streamed runs never write `node_modules` back: `tsc` and `dist` reinstall a stale one over the mount
+    first.
   - [ac] is at `/ac`: `run` and `exec` mount it read-only, `test` copies in a subset over stdin (so its
-    `.env` credentials never touch disk), `tsc` gets none. The subset: `*.cpp`, `*.h`, `*.hpp`, `*.conf`,
+    `.env` credentials never touch disk), `tsc` and `dist` get none. The subset: `*.cpp`, `*.h`, `*.hpp`, `*.conf`,
     `*.conf.dist` and `*.env` under `src`, `modules`, `configurationOverrides` and `env/dist/etc/modules`,
     skipping `.git`, `build`, `node_modules` and `deps` dirs (`ac_tar` in `dock.sh`). A test reading
     another [ac] file needs it extended. Why: go's test cache runs `EvalSymlinks` on every file a test
@@ -110,18 +119,23 @@ npx protoc --ts_out ui/core/proto --proto_path proto proto/ui.proto
   - `/acoreReforge` also reads `AC_SOAP_USER` and `AC_SOAP_PASSWORD` from `prod.env`, two more lines of
     the same format; `AC_SOAP_URL` is set in `compose.yaml`. Without them, only `/acoreReforge` fails (503).
   - The mounted volume blocks `docker compose down -v` in [ac] until the sim containers are removed.
-- **Dev server**: the `dev` service, container `wotlk-dev`, on :3334 since prod holds :3333. It builds
-  the UI and server in the mounted checkout, then `--usefs` serves `./dist`; the first start takes
-  minutes. No hot reload: `docker compose restart dev` after changes.
+- **Dev server**: the `dev` service, container `wotlk-dev`, on :3334 since prod holds :3333. `--usefs`
+  serves `./dist` from the mounted checkout. No hot reload: `dev-up` again after changes.
+  **Agents start it only with `dock.sh dev-up`**: it runs `dist`, recreates the container with
+  `WOTLK_DEV_PREBUILT=1` (so the container skips its own over-the-mount `make`, ~183 s) and `SIM_COMMIT`,
+  and blocks until `GET /wotlk/` answers 200, or the container exits or 5 min pass (then prints its last
+  40 log lines). No curl loops. A failed `dist` removes the container, which would serve a half-landed
+  build.
 
   ```sh
-  docker compose up -d dev
+  tools/acore/dock.sh dev-up
+  docker compose up -d dev    # by hand: builds over the mount, minutes
   docker compose rm -sf dev   # stop it; plain `down` in [sim] removes prod and leaves dev
   ```
 
-  - From a worktree, pass `SIM_COMMIT=$(git rev-parse HEAD)`: its `.git` points outside the mount, so
-    the container can't read the commit. `restart` keeps the commit it was created with: after a
-    commit, `up -d dev` again with the new one.
+  - `dev-up` passes `SIM_COMMIT` (the host's HEAD) itself. By hand from a worktree, pass
+    `SIM_COMMIT=$(git rev-parse HEAD)`: its `.git` points outside the mount, so the container can't read
+    the commit. `restart` keeps the commit it was created with: after a commit, `up -d dev` again.
   - Another dev server (e.g. the wave loop's `wotlk-dev-<id>`): run it from its own worktree with
     `WOTLK_DEV_NAME` and `WOTLK_DEV_PORT` set.
   - Dev servers send no GM commands: their `AC_SOAP_URL` is `WOTLK_DEV_SOAP_URL`, empty unless set, so

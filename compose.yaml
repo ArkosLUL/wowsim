@@ -76,11 +76,13 @@ services:
       <<: *acore-env
       # prod.env's SOAP login runs GM commands: a dev server sends them only when WOTLK_DEV_SOAP_URL is set
       AC_SOAP_URL: ${WOTLK_DEV_SOAP_URL:-}
+      # dock.sh dev-up builds first and sets this, so the container only serves
+      WOTLK_DEV_PREBUILT: ${WOTLK_DEV_PREBUILT:-}
     volumes: *acore-volumes
     command:
       - sh
       - -c
-      - make dist/wotlk/.dirstamp devserver && exec ./wowsimwotlk --usefs=true --launch=false --host=:3333
+      - '[ "$$WOTLK_DEV_PREBUILT" = 1 ] || make dist/wotlk/.dirstamp devserver && exec ./wowsimwotlk --usefs=true --launch=false --host=:3333'
     # the server only exits on SIGINT
     stop_signal: SIGINT
 

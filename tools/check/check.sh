@@ -16,7 +16,7 @@ PYTHON=${PYTHON:-python}
 all_checks=(go-test go-vet gofmt simval tsc eslint scripts)
 go_pkgs='./sim/... ./tools/... ./cmd/...'
 simval_records=sim/core/testdata/simval/simval.jsonl
-uitest_hint='uitest: not run; check UI behaviour with the Playwright suite against a dev server (tools/uitest/README.md)'
+uitest_hint='uitest: not run; start a dev server with tools/acore/dock.sh dev-up, then run the Playwright suite against it (tools/uitest/README.md)'
 
 fresh= dry= base= logdir= busy=
 skipped_paths=0

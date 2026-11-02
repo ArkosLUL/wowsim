@@ -21,6 +21,11 @@ usage: tools/acore/dock.sh <command> [args]
   test [args]       go test --tags=with_db, default ./sim/... ; args go to `go test`,
                     whose -timeout defaults to 40m in every container
   tsc               type-check the UI
+  dist              build the UI and the server binary (make dist/wotlk/.dirstamp devserver)
+                    with SIM_COMMIT (HEAD), incrementally over the existing dist/; a vite
+                    rebuild also deletes the bundle/ files it didn't write
+  dev-up            dist, then (re)start the dev server and wait until it answers; honours
+                    WOTLK_DEV_NAME (wotlk-dev) and WOTLK_DEV_PORT (3334)
   run <pkg> [args]  go run a tool package, e.g. run ./tools/database/acdiff
   exec <cmd> [args] anything else inside the container
   dps [dir]         print DPS per test from the .results goldens under dir
@@ -30,13 +35,13 @@ usage: tools/acore/dock.sh <command> [args]
                     plain diff of the two files
   promote <dir>     copy that dir's .results.tmp over its .results
 
-The checkout is at /wotlk. test and tsc copy it into the container and copy
+The checkout is at /wotlk. test, tsc and dist copy it into the container and copy
 back the files the run created or changed when it ends (a file it deleted
 stays); a suite that matches its golden leaves no .results.tmp. run and exec
 mount it. DBCs are at /dbc. The AzerothCore checkout is at /ac: run and exec
 mount it, test copies in its sources and configs (*.cpp, *.h, *.hpp, *.conf,
 *.conf.dist, *.env under src, modules, configurationOverrides and
-env/dist/etc/modules), tsc gets none. Override with DBC_DIR and AC_DIR, both
+env/dist/etc/modules), tsc and dist get none. Override with DBC_DIR and AC_DIR, both
 skipped when missing. The host is reachable as host.docker.internal, so tools
 can talk to the live MySQL.
 EOF
@@ -165,17 +170,18 @@ ac_tar() {
 	)
 }
 
-# stream [-n] [-a] <script>: runs <script> with bash in a container whose /wotlk is a tmpfs copy of the
-# checkout, since over the Windows bind mount go takes 46 s just to load the packages. -n adds
-# node_modules, -a [ac]'s subset (ac_tar) at /ac. $out is mounted at /out. Returns the script's exit
-# code and leaves every file it created or changed under /wotlk, outside node_modules, in
+# stream [-n] [-d] [-a] <script>: runs <script> with bash in a container whose /wotlk is a tmpfs copy of
+# the checkout, since over the Windows bind mount go takes 46 s just to load the packages. -n adds
+# node_modules, -d dist/, -a [ac]'s subset (ac_tar) at /ac. $out is mounted at /out. Returns the
+# script's exit code and leaves every file it created or changed under /wotlk, outside node_modules, in
 # $out/back.tar for stream_land.
 # Called from a `||` list, so bash ignores set -e in here: every step checks its own status.
 stream() {
-	local node= ac= dir acdirs=()
+	local node= ac= dist= dir acdirs=()
 	while :; do
 		case "${1:-}" in
 		-n) node=1 ;;
+		-d) dist=1 ;;
 		-a) ac=1 ;;
 		*) break ;;
 		esac
@@ -189,6 +195,7 @@ stream() {
 	local args trees=()
 	base_args
 	if [ -d "$root/binary_dist" ]; then trees+=(binary_dist); fi
+	if [ -n "$dist" ] && [ -d "$root/dist" ]; then trees+=(dist); fi
 	# through /out, not docker run -i: stdin moves ~18 MB/s, a file there read in 1 MB records ~200.
 	# tar's status goes unchecked: a file changing mid-read only warns, a broken archive fails the unpack.
 	local node_tar=
@@ -247,6 +254,67 @@ ensure_node_modules() {
 	if [ ! -d "$root/node_modules" ] || [ "$root/package-lock.json" -nt "$root/node_modules" ]; then
 		dock 'make node_modules'
 	fi
+}
+
+# the host's tar drops the exec bit of node_modules' ELF binaries (vite's esbuild gets EACCES), while a
+# bind mount shows every file as executable
+dist_script='set -e
+chmod -R +x node_modules
+rc=0
+make dist/wotlk/.dirstamp devserver || rc=$?
+# vite leaves an outDir outside its root alone, so a rebuild keeps the old hashes next to the new ones.
+# Even when devserver failed after it: the rebuild still lands.
+if [ dist/wotlk/bundle/.dirstamp -nt /tmp/stamp ]; then
+	find dist/wotlk/bundle -type f ! -newer /tmp/stamp -delete
+	find dist/wotlk/bundle -type f >/out/bundle.list
+fi
+exit $rc'
+
+cmd_dist() {
+	local rc=0 commit
+	ensure_node_modules || return
+	commit=${SIM_COMMIT:-$(git -C "$root" rev-parse HEAD)}
+	stream -n -d "export SIM_COMMIT=$(quote "$commit")
+$dist_script" || rc=$?
+	stream_land || return 1
+	# only a vite rebuild writes the list; a host bundle/ file missing from it is an old hash
+	if [ -f "$out/bundle.list" ]; then
+		(cd "$root" && find dist/wotlk/bundle -type f) |
+			awk 'FILENAME == ARGV[1] { keep[$0]; next } !($0 in keep)' "$out/bundle.list" - |
+			(cd "$root" && xargs -r -d '\n' rm -f --) || return 1
+	fi
+	return "$rc"
+}
+
+# Rebuilds, recreates the dev container on the fresh build and waits for the UI to answer.
+cmd_dev_up() {
+	local name=${WOTLK_DEV_NAME:-wotlk-dev} port=${WOTLK_DEV_PORT:-3334} rc=0 t0 code
+	local -x SIM_COMMIT=${SIM_COMMIT:-$(git -C "$root" rev-parse HEAD)}
+	cmd_dist || rc=$?
+	if [ "$rc" != 0 ]; then
+		# the old server would serve whatever part of the build landed
+		echo "dist failed; removing dev server $name" >&2
+		(cd "$root" && MSYS_NO_PATHCONV=1 docker compose rm -sf dev) >&2 || true
+		return "$rc"
+	fi
+	(cd "$root" && WOTLK_DEV_PREBUILT=1 MSYS_NO_PATHCONV=1 docker compose up -d --force-recreate dev) || return
+	t0=$SECONDS
+	while [ $((SECONDS - t0)) -lt 300 ]; do
+		if [ "$(docker inspect -f '{{.State.Running}}' "$name" 2>/dev/null)" != true ]; then
+			echo "dev server $name exited" >&2
+			docker logs --tail 40 "$name" >&2
+			return 1
+		fi
+		code=$(curl -s -m 5 -o /dev/null -w '%{http_code}' "http://localhost:$port/wotlk/" || true)
+		if [ "$code" = 200 ]; then
+			echo "dev server $name ready on :$port"
+			return 0
+		fi
+		sleep 2
+	done
+	echo "dev server $name not ready after 300 s" >&2
+	docker logs --tail 40 "$name" >&2
+	return 1
 }
 
 cmd_test() {
@@ -468,6 +536,8 @@ main() {
 		ensure_node_modules
 		streamed -n 'set -e; make -s ui/core/proto/api.ts ui/core/index.ts; npx tsc --noEmit'
 		;;
+	dist) cmd_dist ;;
+	dev-up) cmd_dev_up ;;
 	run)
 		[ $# -gt 0 ] || { usage; exit 1; }
 		dock "set -e; $go_deps; go run $(quote "$@")"

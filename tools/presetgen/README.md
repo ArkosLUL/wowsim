@@ -69,8 +69,7 @@ Without `--no-write`, each phase also writes into `ui/<spec>/gear_sets/`:
 `presets.ts` registers each file with its talent-tree gating, and `sim.ts` lists them in `presets.gear`,
 with the default tree's P5 as `defaults.gear`.
 
-`make`'s bundle rule doesn't watch `.json` files, so a dev server only shows a run's files after
-`tools/acore/dock.sh exec sh -c 'rm -f dist/wotlk/bundle/.dirstamp && make dist/wotlk/.dirstamp'`.
+A dev server shows a run's files after `tools/acore/dock.sh dev-up`.
 
 ## Mechanism
 
