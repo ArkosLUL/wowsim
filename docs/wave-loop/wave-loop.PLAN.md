@@ -200,8 +200,8 @@ healer haste caps. Z17c (the user, 2026-11-02), before Z18 too, syncs the server
 ## Current wave
 
 - Wave: Z17c running (EC-UPSTREAM3, the e2e-coverage PLAN): the server's upstream merge `b116692d3` (image rebuilt
-  2026-11-02 17:31 UTC). Master merged at start (fast-forward to `d511cb999`). Then Z18 (Z15's follow-ups), on the
-  user's go.
+  2026-11-02 17:31 UTC). Master merged at start (fast-forward to `d511cb999`); base `1162bd159`, args
+  `waveZ17c-build.py`, run `wf_e3e21d17-1e0`. Then Z18 (Z15's follow-ups), on the user's go.
   HL4 landed ([healer-sims PLAN](../healer-sims/healer-sims.PLAN.md): HEAL-CAPS, HEAL-EFFECTIVE; base `e37b39df1`,
   args `waveHL4-build.py`, run `wf_126541ca-02f`; master merged mid-wave, `1d365b5df`). Cross-review
   `.wave-loop\hl4-run1\xreview.md` (brief `waveHL4-xreview-brief.md`); item notes `.wave-loop\hl4-run1\heal-*-tmp`.
