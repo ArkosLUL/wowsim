@@ -186,7 +186,9 @@ type Spell struct {
 	// Per-target auras that are related to this spell, usually buffs or debuffs applied by the spell.
 	RelatedAuras []AuraArray
 
-	serverSpell     *serverdata.Spell
+	serverSpell *serverdata.Spell
+	// the other server spell a damage effect is read from (a trap's explosion, a channel's bolt, a cast's dummy)
+	damageSpell     *serverdata.Spell
 	serverDerived   serverDerived
 	serverConflicts []ServerConflict
 	timing          castTiming
@@ -943,6 +945,12 @@ func (spell *Spell) applyServerData(config *SpellConfig) {
 		return
 	}
 	spell.serverSpell = s
+	for _, id := range [...]int32{spell.Direct.FromSpellID, config.Dot.Tick.FromSpellID} {
+		if id != 0 && id != s.ID {
+			spell.damageSpell = serverdata.SpellByID(id)
+			break
+		}
+	}
 	spell.syncServerSchool(s)
 	spell.syncServerMissileSpeed(s)
 

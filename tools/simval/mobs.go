@@ -472,7 +472,7 @@ func (m *mobReplay) compareEffects(r *spellModResult, l, ref mobLine, rec, refRe
 const mobCritTolerance = 0.02
 
 // compareCrits holds each `yellow` and `spell` probe's crit chance taken to the server's on the reference line
-// moved by the sim's change. Both stop at 100 (the server's can fall below 0), so Exorcism's certain crit on undead reads 100 on both.
+// moved by the sim's change. Both stop at 100 and can fall below 0, so Exorcism's certain crit on undead reads 100 on both.
 func (m *mobReplay) compareCrits(r *spellModResult, l mobLine) {
 	for _, list := range []struct {
 		suffix string

@@ -5954,7 +5954,8 @@ Stage combat (offline; notes in `tmp/ec-upstream3-combat.md`, verdicts and the l
   against a creature, +3% from 15 points (4.8% vs a +3 boss); a player victim keeps 0.04%, so the boss's crit against
   a player and the Caps tab's crit immunity (`sim/statcaps`) are unchanged. `SpellCritSuppressionPct` cuts harmful
   magic class spells on a creature by 0.3% at +2 levels, 2.1% at +3, 0.7% a level more (`Spell.SpellCritChance`,
-  the caster's own level; positive spells and player targets are exempt; the chance can go below 0 as the server's).
+  the caster's own level; positive spells (the cast and the spell its damage is read from) and player targets are
+  exempt; the chance can go below 0 as the server's).
   Glancing is rolled at the attacker's level or above (`GlanceBP`: 6% + 1.2% a skill point, 24% vs +3), each glance
   rolling its own percent off (`GlanceReductionRange`, `rollGlancingMultiplier`): 1 to 10% at the same level or +1, 20 to
   30% at +3. Same attackers as before glance (players, `SummonedAsPet` pets); crit applies to players, pets, guardians
@@ -5995,6 +5996,25 @@ Stage live (server `b116692d3`, about 14 min; notes in `tmp/ec-upstream3-live.md
   can fail once on a talent save race; rerun it.
 - Verification: 33 suites move on goldens as in stage combat (deltas unchanged), the rest pass; `tools/simval`, `simval.jsonl`
   (1135 of 1135), `spellids` (only 26545 and 53258 unknown), vet and gofmt are clean.
+
+Cross-review (2026-11-02; report `.wave-loop\z17c-run1\xreview.md`):
+- The spell crit cut skipped every spell whose own server data is positive. Explosive Trap's cast (49067, explosion
+  49065) and Penance's (53007, bolt 53000) are positive casts of harmful magic damage, so they take the 2.1% now
+  (`Spell.damageSpell`, read from `Direct` or the dot tick's `FromSpellID`; a harmful cast stays cut whatever it
+  reads, Death Coil's 47632 reads 49895). Golden: TestBM, TestMM, TestSV Average-Default dps -0.008%, -0.009%,
+  -0.011% (the trap's crit_pct 3.45 to 3.24 on SV); nothing else moves, Penance is in no golden rotation.
+- simval: a glance rolled against a sim chance of 0 now fails. At the creature's own level the module derives
+  glancingBp 0 too, so a sim that never glanced there passed `white glancing` and had no rolled check. Mutations
+  of the +3 cut, the 15-point step, the slope, the 1.2% a point, the 6% base, the same-level rule and the glance
+  range fail the replays; the +2 level cut (0.3%) has no live record (unit test only).
+- Expected-value snapshot dots clamp a negative crit chance at 0, as the magic hit outcomes do. The UI's melee crit
+  cap block (`getMeleeCritCapInfo`) read the old 0.6% and 25%: now 4.8% and 24%. The fights README lists the
+  2026-11-02 DeathknightBlood and ShamanEnhancement recordings. The audit's `2026_10_25_03` row: 64596 is
+  Algalon's Cosmic Smash, in the sim as an always-hit spell, so the binary flag changes nothing.
+- Follow-ups: Lava Burst on Flame Shock reads 100% plus the sheet crit less the cut in the sim (over 100% in the
+  expected-damage outcomes); it is exactly 100% before the cut on the server. Druid Rake and Shred's expected
+  damage don't clamp a negative physical crit chance. A glance's float32 product isn't emulated (a point off now
+  and then, where the damage times the percent lands on a whole number).
 
 
 ### EC-CORE-FIX13 (Z18; changes goldens, full suite; stages: code)

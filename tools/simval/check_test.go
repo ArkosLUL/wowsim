@@ -417,3 +417,28 @@ func TestCheckSpellExpectsNoCritSuppressionOnASpellThatCannotCrit(t *testing.T) 
 		t.Errorf("crit suppression: %s", check.Detail)
 	}
 }
+
+// The module derives no glancing at the creature's own level, so a sim that never glanced there would match
+// the derived value; the glances the server rolled are what catch it.
+func TestRolledGlancesCatchASimThatNeverGlancesAtTheCreaturesLevel(t *testing.T) {
+	records, err := readRecords(filepath.Join("..", "..", fixtureDir, "simval.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, rec := range records {
+		if rec.Command != "melee" || rec.Target.LevelForOther != rec.Attacker.Level || rec.Outcomes["glancing"].Count == 0 {
+			continue
+		}
+		if check := namedCheck(t, CheckRecord(rec), "rolled glancing"); !check.Passed {
+			t.Errorf("rolled glancing: %s", check.Detail)
+		}
+
+		// a creature below the attacker is one the sim never glances
+		rec.Target.LevelForOther = rec.Attacker.Level - 1
+		if check := namedCheck(t, CheckRecord(rec), "rolled glancing"); check.Passed {
+			t.Errorf("a sim that never glances passed: %s", check.Detail)
+		}
+		return
+	}
+	t.Skip("no same-level melee record with glances in the fixture")
+}

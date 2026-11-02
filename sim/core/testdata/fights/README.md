@@ -58,7 +58,8 @@ first; DruidBalance re-trimmed on 2026-10-14, losing two critters' deaths. Druid
 PaladinRetribution and WarriorArms again on 2026-10-22 against the image of 2026-10-21 with mod-spell-tweaks b957aa5
 (spec-balance's SQL). The eight dual-wield setups (DeathknightFrost, DeathknightFrostUH, DeathknightUnholy, the three
 rogues, ShamanEnhancement, WarriorFury) again on 2026-10-24 against that day's image (rev ea83cc94b, module 9807c45,
-mod-spell-tweaks 8d49040).
+mod-spell-tweaks 8d49040). DeathknightBlood and ShamanEnhancement again on 2026-11-02 against that day's image (rev
+b116692d3, same modules).
 
 ## Left out
 

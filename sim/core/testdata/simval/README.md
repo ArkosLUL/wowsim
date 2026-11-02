@@ -133,7 +133,7 @@ None now.
 `simval.jsonl` has no drop list for the module's `glancingBp`: `SimValidationSnapshot.cpp` still derives it with the
 pre-727721cf8 formula (10% plus 1% a point, only below the creature's level), so `white glancing` passes when the
 record holds that value and the rolled rate and glance damage carry the check (the server rolls 6% plus 1.2% a
-point from the creature's level). The module's own `TestSimvalWarrior` and `TestSimvalWhiteDamage` assertions hold
+point from the creature's level); any glance rolled against a sim chance of 0 fails. The module's own `TestSimvalWarrior` and `TestSimvalWhiteDamage` assertions hold
 the same old glancing and crit numbers and fail on the live server.
 
 `strikes.jsonl`: dropped records in `droppedStrikesRecords`, known mismatches in `knownStrikesMismatches` (both

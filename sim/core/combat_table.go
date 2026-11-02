@@ -55,7 +55,7 @@ func MaxSkill(level int32) int32 {
 // MeleeTableInput is everything RollMeleeOutcomeAgainst and MeleeSpellHitResult
 // read, with the chances as percentages the way the server holds them.
 type MeleeTableInput struct {
-	AttackerLevel    int32 // raw level, for glancing damage
+	AttackerLevel    int32 // getLevelForTarget(defender)
 	AttackerSkill    int32 // GetWeaponSkillValue(attType, defender)
 	AttackerMaxSkill int32 // GetMaxSkillValueForLevel(defender)
 	DefenderLevel    int32 // getLevelForTarget(attacker)

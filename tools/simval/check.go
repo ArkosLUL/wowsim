@@ -175,12 +175,16 @@ func checkWhite(rec record) []Check {
 		{"crushing", table.Crush},
 		{"crit", table.Crit},
 	} {
-		if rolled.chanceBP <= 0 {
+		counts, ok := rec.Outcomes[rolled.outcome]
+		if !ok {
 			continue
 		}
-		if counts, ok := rec.Outcomes[rolled.outcome]; ok {
-			checks = append(checks, checkRate("rolled "+rolled.outcome, counts.Count, rec.Iterations, rolled.chanceBP))
+		// the derived glancing check can't see a sim that never glances (the module derives 0 at the
+		// creature's level too), so any glance the server rolled is held against the sim's chance
+		if rolled.chanceBP <= 0 && (rolled.outcome != "glancing" || counts.Count == 0) {
+			continue
 		}
+		checks = append(checks, checkRate("rolled "+rolled.outcome, counts.Count, rec.Iterations, rolled.chanceBP))
 	}
 
 	return checks

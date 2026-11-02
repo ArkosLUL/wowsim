@@ -3,6 +3,7 @@ package core
 import (
 	"math"
 	"testing"
+	"time"
 
 	"github.com/wowsims/wotlk/sim/core/serverdata"
 	"github.com/wowsims/wotlk/sim/core/stats"
@@ -167,14 +168,88 @@ func TestGlancingAgainstASameLevelCreature(t *testing.T) {
 	}
 }
 
-// A +1 creature glances 12% of the time, and a lower
-// one never does.
-func TestGlancingStopsAboveTheAttackersLevel(t *testing.T) {
+// A creature below the attacker never gets glanced, a +1 one 12% of the time, and the chance stops at 40%.
+func TestGlancingNeedsACreatureAtOrAboveTheAttackersLevel(t *testing.T) {
 	player := newSuppressionCaster(PlayerUnit, false)
-	if got := GlanceBP(NewAttackTable(player, newSuppressionTarget(79, false)).meleeTableInput()); got != 0 {
-		t.Errorf("glance vs a lower level creature = %d, want 0", got)
+	for _, tc := range []struct {
+		level int32
+		want  int32
+	}{
+		{79, 0},
+		{81, 1200},
+		{86, 4000},
+	} {
+		if got := GlanceBP(NewAttackTable(player, newSuppressionTarget(tc.level, false)).meleeTableInput()); got != tc.want {
+			t.Errorf("glance vs a level %d creature = %d, want %d", tc.level, got, tc.want)
+		}
 	}
-	if got := GlanceBP(NewAttackTable(player, newSuppressionTarget(81, false)).meleeTableInput()); got != 1200 {
-		t.Errorf("glance vs a +1 creature = %d, want 1200", got)
+}
+
+// A cast that is positive on the server can deal the damage as a harmful spell (the trap's 49067 lays 49065,
+// Penance's 53007 casts 53000), and the cut follows the damage. A harmful damage spell stays cut when its
+// values come from the positive cast (Death Coil's 47632 reads 49895).
+func TestSpellCritCutFollowsTheSpellThatDealsTheDamage(t *testing.T) {
+	var trap, penance, cast, coil *Spell
+	_, a := newTickTestSim(t, 0, 0, func(a *timingTestAgent) {
+		trap = a.RegisterSpell(SpellConfig{
+			ActionID:    ActionID{SpellID: 49067},
+			SpellSchool: SpellSchoolFire,
+			ProcMask:    ProcMaskSpellDamage,
+			Direct:      SpellEffect{Effect: 0, FromSpellID: 49065, Min: 532, Max: 680, AP: 0.1},
+		})
+		penance = a.RegisterSpell(SpellConfig{
+			ActionID:    ActionID{SpellID: 53007},
+			SpellSchool: SpellSchoolHoly,
+			ProcMask:    ProcMaskSpellDamage,
+			Flags:       SpellFlagChanneled,
+			Dot: DotConfig{
+				Aura:          Aura{Label: "Penance"},
+				NumberOfTicks: 2,
+				TickLength:    time.Second,
+				TicksCanCrit:  false,
+				Tick:          SpellEffect{FromSpellID: 53000, Effect: 0, Min: 375, Max: 375, SP: 0.1905},
+			},
+		})
+		coil = a.RegisterSpell(SpellConfig{
+			ActionID:    ActionID{SpellID: 47632},
+			SpellSchool: SpellSchoolShadow,
+			ProcMask:    ProcMaskSpellDamage,
+			Direct:      SpellEffect{Effect: 0, FromSpellID: 49895, Min: 443, Max: 443, AP: 0.15},
+		})
+		cast = a.RegisterSpell(SpellConfig{
+			ActionID:    ActionID{SpellID: 49067}.WithTag(1),
+			SpellSchool: SpellSchoolFire,
+			ProcMask:    ProcMaskSpellDamage,
+		})
+	})
+	target := a.CurrentTarget
+
+	for name, spell := range map[string]*Spell{"trap explosion": trap, "Penance bolt": penance, "Death Coil": coil} {
+		if got := spell.spellCritSuppression(target); math.Abs(got-0.021) > 1e-9 {
+			t.Errorf("%s: cut = %.4f, want 0.021", name, got)
+		}
+	}
+	// no damage effect of its own to follow: the cast's own positive data decides
+	if sd := cast.ServerSpell(); sd == nil || sd.Flags&serverdata.FlagPositive == 0 {
+		t.Fatalf("test setup: 49067 should be positive on the server")
+	}
+	if got := cast.spellCritSuppression(target); got != 0 {
+		t.Errorf("positive cast without a damage spell: cut = %.4f, want 0", got)
+	}
+}
+
+// A boss's crit against a player keeps the 0.04% a point, whatever the player's defense: 5% less 35 points of
+// skill over the boss's 415.
+func TestBossCritAgainstAPlayerKeepsTheOldSlope(t *testing.T) {
+	boss := newSuppressionTarget(83, true)
+	boss.Type = EnemyUnit
+	boss.stats = stats.Stats{stats.MeleeCrit: 5 * CritRatingPerCritChance}
+	player := &Unit{Type: PlayerUnit, Level: 80, PseudoStats: newPseudoStats()}
+	player.PseudoStats.BonusDefenseSkill = 50
+
+	spell := &Spell{Unit: boss}
+	got := spell.enemyCritChance(NewAttackTable(boss, player))
+	if want := 0.05 - 35*0.0004; math.Abs(got-want) > 1e-9 {
+		t.Errorf("boss crit vs a defense 450 player = %.4f, want %.4f", got, want)
 	}
 }

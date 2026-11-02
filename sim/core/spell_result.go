@@ -311,12 +311,15 @@ func (spell *Spell) spellCritSuppression(target *Unit) float64 {
 	if target.Type != EnemyUnit {
 		return 0
 	}
-	if sd := spell.ServerSpell(); sd != nil && sd.Flags&serverdata.FlagPositive != 0 {
+	// a positive cast can deal its damage as a harmful spell (a trap's explosion, Penance's bolts)
+	if own := spell.ServerSpell(); own != nil && own.Flags&serverdata.FlagPositive != 0 &&
+		(spell.damageSpell == nil || spell.damageSpell.Flags&serverdata.FlagPositive != 0) {
 		return 0
 	}
 	caster := spell.Unit
 	return SpellCritSuppressionPct(LevelForTarget(target.Level, target.IsWorldBoss, caster.Level)-caster.Level) / 100
 }
+
 func (spell *Spell) MagicCritCheck(sim *Simulation, target *Unit) bool {
 	critChance := spell.SpellCritChance(target)
 	return sim.UnitRandomFloat(spell.Unit, "Magical Crit Roll") < critChance

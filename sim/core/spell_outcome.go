@@ -334,7 +334,7 @@ func (result *SpellResult) applyMeleeTable(sim *Simulation, spell *Spell, attack
 func (at *AttackTable) rollGlancingMultiplier(sim *Simulation, attacker *Unit) float64 {
 	lo, hi := at.GlanceReductionMin, at.GlanceReductionMax
 	reduction := lo + int32(sim.UnitRandomFloat(attacker, "Glancing Damage")*float64(hi-lo+1))
-	return GlancingMultiplier(min(reduction, hi))
+	return GlancingMultiplier(reduction)
 }
 
 // rollPartialBlock is isSpellBlocked, which CalculateSpellDamageTaken rolls on
@@ -502,7 +502,7 @@ func (dot *Dot) OutcomeExpectedMagicSnapshotCrit(_ *Simulation, result *SpellRes
 
 	averageMultiplier := 1.0
 	if dot.CanTickCrit() {
-		averageMultiplier += dot.SnapshotCritChance * (dot.Spell.CritMultiplier - 1)
+		averageMultiplier += max(0, dot.SnapshotCritChance) * (dot.Spell.CritMultiplier - 1)
 	}
 
 	result.Damage *= averageMultiplier
