@@ -96,6 +96,7 @@ G = changes goldens. FS = runs all 37 suites.
 | Z16 | CAP-TAB · CAP-ROSTER | |
 | Z17 | CAP-FLOORS · CAP-SERVER (C++, live) | |
 | Z17b | EC-UPSTREAM2 (G, FS, live) | ✔ |
+| Z17c | EC-UPSTREAM3 (G, FS, live) | ✔ |
 | Z18 | EC-CORE-FIX13 (G, FS) · EC-PET-FIX11 (live) · EC-CLASS-FIX12 (live) · EC-TOOLS6 | ✔ |
 
 F2 is an inserted wave, not a fifth item in F: the core swing and cast fixes of PAR-P7-0c have to land
@@ -179,7 +180,7 @@ HL1 to HL3 are the user's call (2026-10-23), before Z18: the [healer pages](../h
 whose own registry lists their items. HL1 and HL2 move only healer suites and skip the re-baseline; HL3's proc
 type check moves DPS suites too, so it runs it. Z17b (the user, 2026-10-24) syncs the sim with the server's
 upstream merge of that day, before Z18. HL4 (the user, 2026-10-25), before Z18 too: effective healing and the
-healer haste caps.
+healer haste caps. Z17c (the user, 2026-11-02), before Z18 too, syncs the server's upstream merge of that day.
 
 **Where the specs are:**
 
@@ -198,7 +199,9 @@ healer haste caps.
 
 ## Current wave
 
-- Wave: Z18 next (Z15's follow-ups), on the user's go.
+- Wave: Z17c running (EC-UPSTREAM3, the e2e-coverage PLAN): the server's upstream merge `b116692d3` (image rebuilt
+  2026-11-02 17:31 UTC). Master merged at start (fast-forward to `d511cb999`). Then Z18 (Z15's follow-ups), on the
+  user's go.
   HL4 landed ([healer-sims PLAN](../healer-sims/healer-sims.PLAN.md): HEAL-CAPS, HEAL-EFFECTIVE; base `e37b39df1`,
   args `waveHL4-build.py`, run `wf_126541ca-02f`; master merged mid-wave, `1d365b5df`). Cross-review
   `.wave-loop\hl4-run1\xreview.md` (brief `waveHL4-xreview-brief.md`); item notes `.wave-loop\hl4-run1\heal-*-tmp`.

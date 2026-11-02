@@ -60,6 +60,7 @@ The live e2e and the replays leave timing, costs, threat, pets, gear and buffs u
 | Z14 | EC-UPSTREAM (G, FS, live) · EC-CORE-FIX11 (G, FS, live) · EC-PET-FIX9 (G, live) · EC-CLASS-FIX10 (G) | The server's upstream merge, then Z13's follow-ups |
 | Z15 | EC-CORE-FIX12 (G) · EC-PET-FIX10 (live) · EC-CLASS-FIX11 (G, live) · EC-TOOLS5 (C++, live) | Z14's follow-ups, and Z13's UI one |
 | Z17b | EC-UPSTREAM2 (G, FS, live) | The server's 2026-10-24 upstream merge (the user's call) |
+| Z17c | EC-UPSTREAM3 (G, FS, live) | The server's 2026-11-02 upstream merge (the user's call) |
 | Z18 | EC-CORE-FIX13 (G, FS) · EC-PET-FIX11 (live) · EC-CLASS-FIX12 (live) · EC-TOOLS6 | Z15's follow-ups |
 
 U is taken (the UI wave). Versus the INVESTIGATION's order, B7, A3 and A4 moved forward (cheap, independent) and
@@ -5896,6 +5897,47 @@ Cross-review (2026-10-25; report `.wave-loop\z17b-run1\xreview.md`):
   in the sim, at the explosion (49065) on the server, which may also go a map update later; Lock and Load rank 1
   always procs on the server (no check on its third effect); `TestSimvalFight` falls back to the biggest log when
   mod-chronicle deletes one; `StopMeleeUntil`'s `desyncOH` is never true.
+
+### EC-UPSTREAM3 (Z17c; changes goldens, full suite; stages: capture, combat, live)
+
+- The live server moved from [ac] `ea83cc94b` to `b116692d3` (upstream merges `2780c942b`, `b116692d3`; image rebuilt
+  2026-11-02 17:31 UTC; `acore_world.updates` lists `2026_10_31_01`). Every committed record, spelldump line and fight
+  log predates it. Fix each change below in the sim, with a unit test per rule from [ac] source, or name the follow-up.
+- This item may change `tools/simval/check.go` and recapture `simval.jsonl`: the combat table changed under every
+  record.
+- **Combat table** (727721cf8, `Unit.cpp`), against creature victims; player victims keep the old rules:
+  - Melee and ranged crit (`GetCritChanceFromSkillDiff`, white and melee/ranged-class spells): defense skill over the
+    attacker's max skill costs 0.12% a point, +3% at 15 or more: 4.8% vs a +3 boss (was 0.04% a point, 0.6%).
+  - Spell crit (`SpellTakenCritChance`, magic class, harmful spells, inside `if (caster)`, after the early 100%
+    returns such as Lava Burst on Flame Shock): -0.3% at +2 levels, -2.1% at +3, -0.7% per level past it
+    (`getLevelForTarget(caster)` − caster level). The sim has none.
+  - Glancing (`RollMeleeOutcomeAgainst`): now against same- or higher-level targets; 600 + (defense − min(skill, max
+    skill)) × 120 bp, capped 4000, only if positive: 24% vs +3 (was 25%, higher level only). Damage
+    (`CalculateMeleeDamage`): each part × (1 − irand(max(1, 10d − 10), 10d) / 100), d = clamp(level diff, 1, 3):
+    20–30% off vs +3 (was a fixed 30%). Roll it as the server does.
+  - Fix `combat_table.go`, the attack tables (`target.go`), the hit paths, simval's checkers (`check.go`,
+    `whitedamage.go`), the Caps tab's crit caps (`sim/statcaps`) and `docs/guide/server-parity.md`'s combat table.
+    Moves every DPS suite.
+- **ICC buff** (445201df9, the user's): `ICC.Buff.Progressive` (default on) gives 5% to 30%, +5% per Lich King kill per
+  lockout (world state 20009, live 0 = 5%). No sim change: the sim keeps 30% (the user's call, 2026-11-02). Say so in
+  server-parity.md and tank-modeling.md's `icecrownBuff` line.
+- **Spell groups** (211178758, `2026_10_26_00`): Intellect Buffs 1124 and Spirit Buffs 1125 swapped their single-buff
+  subgroups; a stronger same-effect stat buff applied after a weaker one now counts (`HandleAuraModStat`). Likely
+  already matches (`applyBuffEffects` takes the max): re-export `sim/core/testdata/simval/spell_groups.json` (query in
+  `sim/spell_groups_test.go`) and keep `TestSimSpellGroups` passing.
+- Spelldump: recapture live and rerun `gen_serverdata`; each moved row is a finding (-29723's script at least,
+  `2026_10_28_01`).
+- **Read, likely moot:** 15ad2d4bd (immune weapon damage), 4ad75f467 (CalculateThreat hook, only Mandokir),
+  9f66f29d9 (pre-death auras skip combat), 2cbedc560 (Spellsteal), b154239f0 (traps see stealth), 730ec98ed (pushback),
+  6d843ca92, b0b2c5dd7 (gt DBCs: the tables still override), f57777d50 / a0e58f115 / 460e24980 (dead hook, proc
+  chance, `spell_proc_event` dropped), 5cb5a3dfb and `2026_10_25_03` (boss spells); mod-playerbots' merge `1f679ce9a`
+  (blessing rewrite; SimWeights gains `THREAT_REDUCTION` and `RESISTANCE`, which statweights doesn't publish).
+- Live: recapture `simval.jsonl` and the fixtures and fight logs whose replays the combat stage dropped, one run at a
+  time under the lock; under about 30 minutes, the rest a follow-up.
+- **Owns:** `sim/core/combat_table.go`, the attack-table and hit-path code for crit suppression and glancing,
+  `sim/statcaps`' crit caps, `tools/simval/check.go` and `whitedamage.go`, their tests, the spelldump and serverdata,
+  `spell_groups.json`, the recaptured records and logs with their drop lists and README rows, the guide facts its
+  changes make wrong, a new `#### As built` at the end of this section.
 
 ### EC-CORE-FIX13 (Z18; changes goldens, full suite; stages: code)
 
