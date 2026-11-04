@@ -15,6 +15,7 @@ func init() {
 }
 
 func TestAffliction(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.JoinTestGenerators(
 		core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 			Class: proto.Class_ClassWarlock,
@@ -34,6 +35,7 @@ func TestAffliction(t *testing.T) {
 }
 
 func TestDemonology(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.JoinTestGenerators(
 		core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 			Class: proto.Class_ClassWarlock,
@@ -53,6 +55,7 @@ func TestDemonology(t *testing.T) {
 }
 
 func TestDestruction(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.JoinTestGenerators(
 		core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 			Class: proto.Class_ClassWarlock,

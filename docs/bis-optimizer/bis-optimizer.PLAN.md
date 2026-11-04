@@ -205,7 +205,7 @@ Every BiS WI runs fast tests only and changes no goldens. UI WIs also run `dock.
 
 **Tests:**
 - Sharded runs match unsharded within 1 se.
-- The cloned request is unchanged after a run (`GetRaidBuffs` writes in place).
+- The cloned request is unchanged after a run (building agents writes into some options).
 - Recover and cancel work.
 
 ArP breakpoints differ per spell (Blood Gorged adds per-spell ArP), so take the ArP curve from sims, not

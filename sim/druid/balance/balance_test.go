@@ -13,6 +13,7 @@ func init() {
 }
 
 func TestBalance(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.JoinTestGenerators(
 		core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 			Class: proto.Class_ClassDruid,
@@ -88,6 +89,7 @@ const dreamstateTalentsAPL = `{"type":"TypeAPL",
 ]}`
 
 func TestBalancePhase3(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 		Class: proto.Class_ClassDruid,
 		Race:  proto.Race_RaceTauren,

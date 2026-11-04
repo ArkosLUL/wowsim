@@ -14,6 +14,7 @@ func init() {
 }
 
 func TestCombat(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.JoinTestGenerators(
 		core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 			Class:       proto.Class_ClassRogue,
@@ -51,6 +52,7 @@ func TestCombat(t *testing.T) {
 }
 
 func TestAssassination(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.JoinTestGenerators(
 		core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 			Class:       proto.Class_ClassRogue,
@@ -91,6 +93,7 @@ func TestAssassination(t *testing.T) {
 
 // Runs a Combat APL, as there's no Subtlety one, so Subtlety's own abilities never cast.
 func TestSubtlety(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.JoinTestGenerators(
 		core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 			Class:       proto.Class_ClassRogue,

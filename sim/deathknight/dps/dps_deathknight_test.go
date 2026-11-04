@@ -14,17 +14,21 @@ func init() {
 const checkoutRoot = "../../.."
 
 func TestBlood(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.FullCharacterTestSuiteGenerator(BloodSuite(checkoutRoot)))
 }
 
 func TestUnholy(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.FullCharacterTestSuiteGenerator(UnholySuite(checkoutRoot)))
 }
 
 func TestFrost(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.FullCharacterTestSuiteGenerator(FrostSuite(checkoutRoot)))
 }
 
 func TestFrostUH(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.FullCharacterTestSuiteGenerator(FrostUHSuite(checkoutRoot)))
 }

@@ -419,6 +419,7 @@ type pairFinding struct {
 }
 
 func TestSimSpellGroups(t *testing.T) {
+	t.Parallel()
 	names := loadSpellNames(t)
 	groups := loadSpellGroups(t, names)
 	skipped := skippedAuras{}

@@ -27,6 +27,7 @@ var FeralItemFilter = core.ItemFilter{
 }
 
 func TestFeral(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.JoinTestGenerators(
 		core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 			Class: proto.Class_ClassDruid,
@@ -80,6 +81,7 @@ func feralAggressionTalentsRequest() *proto.RaidSimRequest {
 var FeralAggressionTalents = "-553202032322000053100033310511-005503012"
 
 func TestFeralApl(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 		Class: proto.Class_ClassDruid,
 		Race:  proto.Race_RaceTauren,

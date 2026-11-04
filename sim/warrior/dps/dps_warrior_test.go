@@ -15,6 +15,7 @@ func init() {
 }
 
 func TestFury(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.JoinTestGenerators(
 		core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 			Class:      proto.Class_ClassWarrior,
@@ -45,6 +46,7 @@ func TestFury(t *testing.T) {
 }
 
 func TestArms(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 		Class:      proto.Class_ClassWarrior,
 		Race:       proto.Race_RaceOrc,

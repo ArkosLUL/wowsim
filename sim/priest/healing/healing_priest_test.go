@@ -12,6 +12,8 @@ func init() {
 	RegisterHealingPriest()
 }
 
+// not parallel: both StatWeights rows halve core.StatWeightsDefaultSimTestOptions.Iterations in place,
+// and TestHoly's golden needs TestDisc's row to go first
 func TestDisc(t *testing.T) {
 	core.RunTestSuite(t, t.Name(), core.JoinTestGenerators(
 		core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{

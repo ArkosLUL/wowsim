@@ -245,7 +245,8 @@ func (raid *Raid) GetRaidBuffs(baseRaidBuffs *proto.RaidBuffs) *proto.RaidBuffs 
 	// Compute the full raid buffs from the raid.
 	raidBuffs := &proto.RaidBuffs{}
 	if baseRaidBuffs != nil {
-		raidBuffs = baseRaidBuffs
+		// a copy: sims can share a request's buffs, like the golden suites' core.FullRaidBuffs
+		raidBuffs = googleProto.Clone(baseRaidBuffs).(*proto.RaidBuffs)
 	}
 	for _, party := range raid.Parties {
 		for _, player := range party.Players {

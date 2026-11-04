@@ -21,11 +21,24 @@ and eslint for the changed files, in one call. The commands below are for target
     `MSYS_NO_PATHCONV=1 docker compose run --rm toolchain sh -c 'go test --tags=with_db $(go list ./sim/... | grep -v /sim/web$) ./tools/... ./cmd/...'`
   - `dock.sh test [args]` runs `./sim/...` by default and generates `binary_dist` itself.
 - Vet: `go vet ./sim/... ./tools/... ./cmd/...`
-- Race: `go test --tags=with_db -race ./sim/optimizer/... ./sim/web/... ./tools/simval`, plus
+- Race: `go test --tags=with_db -race ./sim/optimizer/... ./sim/web/... ./tools/simval ./sim`, the parallel
+  spec packages (`./sim/mage ./sim/deathknight/dps ./sim/warlock ./sim/rogue ./sim/hunter ./sim/warrior/dps
+  ./sim/druid/feral ./sim/druid/balance`), plus
   `-run TestDatabaseConcurrentAddAndRead ./sim/core/` for the item DB lock and `-run 'Shard|Merge' ./sim/core/`
   for the Simulate button's shards. Item-effect races need sims
   running in parallel on gear that has the effect, which the unit tests' presets lack:
   `-race -run '^$' -bench BenchmarkOptimizerEval -benchtime=1x ./sim/optimizer/`.
+- Parallel tests: the suite funcs of a spec package with 2+ suites (but `sim/priest/healing`), and the root
+  `sim` package's `TestSimAOESpells`, `TestSimSpellGroups` and `TestServerDataConflicts`, call `t.Parallel()`.
+  - `RunTestSuite`'s subtests stay serial: they share the suite's result maps.
+  - Parallel tests start once every serial one is done, so a serial test's leftover package state reaches them.
+  - They share the package's presets and `core.FullRaidBuffs` etc. A sim copies the raid and party buffs it's
+    given (`Raid.GetRaidBuffs`, `Party.GetPartyBuffs`), but building some agents writes to their options
+    (`NewShaman`): `-race` a package whenever its tests go parallel.
+  - `-race` misses writes two suites make in different rows. `calcStatWeight` halves its request's
+    `SimOptions.Iterations` in place, and every StatWeights row (healer suites, or `StatsToWeigh`) shares
+    `core.StatWeightsDefaultSimTestOptions`, so a package's StatWeights suites stay serial: TestHoly's golden
+    holds only after TestDisc's row ran. `-race` passed on them in parallel.
 - Benchmarks, both under `go test --tags=with_db -run '^$' -bench`:
   - `BenchmarkOptimizerEval ./sim/optimizer/`, with its numbers in the
     [BiS INVESTIGATION](../bis-optimizer/bis-optimizer.INVESTIGATION.md#performance).

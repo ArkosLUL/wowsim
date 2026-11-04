@@ -350,6 +350,7 @@ func compareAOEKeys(a, b aoeKey) int {
 // A spell the sim names that needs an entry and lacks one fails, and so does every value the sim and the
 // server disagree on, unless aoeAllowances gives the reason. A stale allowance fails too.
 func TestSimAOESpells(t *testing.T) {
+	t.Parallel()
 	dump, err := spellset.ReadDump(filepath.Join("..", spellset.DefaultDumpPath))
 	if err != nil {
 		t.Fatal(err)

@@ -573,7 +573,7 @@ func (e *SimEvaluator) runSpan(p Point, first, n int) (s shard, err *SimError) {
 	return s, nil
 }
 
-// request clones the base for every sim: core's GetRaidBuffs writes into the raid it's given.
+// request clones the base for every sim: dress writes the target's gear, and NewShaman writes into its options.
 func (e *SimEvaluator) request(p Point, first, n int) *proto.RaidSimRequest {
 	rsr := goproto.Clone(e.base).(*proto.RaidSimRequest)
 	dress(rsr.Raid.Parties[e.targetIndex/5].Players[e.targetIndex%5], p.Loadout, p.Offset)

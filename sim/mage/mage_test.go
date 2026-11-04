@@ -13,6 +13,7 @@ func init() {
 }
 
 func TestArcane(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.JoinTestGenerators(
 		core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 			Class: proto.Class_ClassMage,
@@ -35,6 +36,7 @@ func TestArcane(t *testing.T) {
 }
 
 func TestFire(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.JoinTestGenerators(
 		core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 			Class: proto.Class_ClassMage,
@@ -152,6 +154,7 @@ const firestarterTalentsAPL = `{"type":"TypeAPL",
 ]}`
 
 func TestFrostFire(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 		Class: proto.Class_ClassMage,
 		Race:  proto.Race_RaceTroll,
@@ -168,6 +171,7 @@ func TestFrostFire(t *testing.T) {
 }
 
 func TestFrost(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 		Class: proto.Class_ClassMage,
 		Race:  proto.Race_RaceTroll,

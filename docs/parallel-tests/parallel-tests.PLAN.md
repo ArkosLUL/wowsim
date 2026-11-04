@@ -1,9 +1,9 @@
 # parallel-tests: run independent slow tests in parallel
 
-**Status:** PT1 and PT2 landed; PT3 next. Branch `parallel-tests`, worktree
+**Status:** PT1, PT2 and PT3 landed. Branch `parallel-tests`, worktree
 `G:\DevStuff\GitHub\wowsimwotlk-parallel`.
 
-## Notes from PT1 and PT2
+## Notes from PT1–PT3
 
 - `-race` proof: a scratch test calling `RegisterAll`, `botSpell` and `logAction` from 8 goroutines raced
   on the old code (3 reports, then "concurrent map writes") and is clean now.
@@ -11,9 +11,18 @@
   `sim`, `sim/optimizer` and `tools/simval` together (what a spec edit reruns besides the spec) take
   ~2 min, bound by `sim/optimizer` (~110 s). The state-swapping tests that must stay serial are listed
   in `tools/simval/README.md`.
-- PT3: suites in one spec package share its preset vars. `core/test_generators.go` clones the player
-  and raid, but any preset a generator mutates in place would race: `-race` each touched package. Add
-  those packages to `testing.md`'s race list when PT3 lands.
+- PT3 (loaded machine, package wall): rogue 26 → 13 s, deathknight/dps 27 → 13 s, hunter 16 → 9 s,
+  warlock 14 → 9 s, feral 12 → 10 s, mage 11 → 7 s, root `sim` 11 → 8 s, warrior/dps and balance
+  ~2 s each. Each package now takes about its slowest suite. Full `-count=1` suite: 128 s.
+- PT3 deviated from "test-level only" once: `Raid.GetRaidBuffs` (`sim/core/raid.go`) now copies its
+  input like `GetPartyBuffs`. Each class's `AddRaidBuffs` wrote into the shared `core.FullRaidBuffs`,
+  so in parallel Destruction's Blood Pact leaked into Affliction's results. Production results don't
+  change; the clone costs ~136 ns against ~1 ms to build a sim.
+- `sim/priest/healing` stays serial: `calcStatWeight` halves the shared
+  `StatWeightsDefaultSimTestOptions.Iterations` in place, so TestHoly's golden depends on TestDisc
+  running first. `-race` didn't catch it (the writes fall in different subtests).
+- Correction to the Decisions: a subtest's panic never reaches the parent's `recover`, serial or not;
+  the shared `testResults` maps are the reason the suite subtests stay serial.
 
 ## Context
 

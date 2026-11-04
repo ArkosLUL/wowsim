@@ -48,7 +48,7 @@ func Derive(base *proto.RaidSimRequest, targetIndex int) (derived *proto.RaidSim
 	partyIndex, slot := targetIndex/5, targetIndex%5
 	target := req.Raid.Parties[partyIndex].Players[slot]
 
-	// core's buff APIs write into the raid they get
+	// building the agents writes to some of their options (NewShaman)
 	others := goproto.Clone(base.Raid).(*proto.Raid)
 	others.Parties[partyIndex].Players[slot] = &proto.Player{}
 	others.TargetDummies = 0

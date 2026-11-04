@@ -650,6 +650,7 @@ func (c *declarationCoverage) verify(t *testing.T) {
 
 // The class and shared allowlists are registered by init functions the imports of register_all.go run.
 func TestServerDataConflicts(t *testing.T) {
+	t.Parallel()
 	used := map[*core.ServerConflictAllowance]bool{}
 	registered := map[core.ActionID]bool{}
 	uncovered := map[string]string{} // entry to add, first preset that needs it

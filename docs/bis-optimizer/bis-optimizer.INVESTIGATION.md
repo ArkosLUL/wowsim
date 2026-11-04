@@ -27,7 +27,8 @@ sends a request.
 
 **Raid buffs:**
 - They come from the players (`AddRaidBuffs`/`AddPartyBuffs` in `raid.go`).
-- `GetRaidBuffs` mutates its input.
+- `GetRaidBuffs` and `GetPartyBuffs` copy their input; building agents still writes into some options
+  (`NewShaman`).
 - Nothing provides Demonic Pact SP.
 - Targeted buffs go through spec-option `UnitReference`s.
 

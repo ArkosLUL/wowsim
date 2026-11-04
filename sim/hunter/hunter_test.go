@@ -14,6 +14,7 @@ func init() {
 }
 
 func TestBM(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.JoinTestGenerators(
 		core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 			Class:      proto.Class_ClassHunter,
@@ -34,6 +35,7 @@ func TestBM(t *testing.T) {
 }
 
 func TestMM(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.JoinTestGenerators(
 		core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 			Class:      proto.Class_ClassHunter,
@@ -133,6 +135,7 @@ var TrueshotAuraGlyphs = &proto.Glyphs{
 }
 
 func TestSV(t *testing.T) {
+	t.Parallel()
 	core.RunTestSuite(t, t.Name(), core.FullCharacterTestSuiteGenerator(core.CharacterSuiteConfig{
 		Class:      proto.Class_ClassHunter,
 		Race:       proto.Race_RaceOrc,
