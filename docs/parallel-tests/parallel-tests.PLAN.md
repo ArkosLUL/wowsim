@@ -1,6 +1,7 @@
 # parallel-tests: run independent slow tests in parallel
 
-**Status:** PT1, PT2 and PT3 landed. Branch `parallel-tests`, worktree
+**Status:** landed (PT1, PT2, PT3 on master). One-spec check (a code edit in `sim/rogue/eviscerate.go`),
+loaded machine: ~195 s before, 122 s after, bound by `sim/optimizer`. Branch `parallel-tests`, worktree
 `G:\DevStuff\GitHub\wowsimwotlk-parallel`.
 
 ## Notes from PT1–PT3
