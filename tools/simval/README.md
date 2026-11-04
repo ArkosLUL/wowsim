@@ -669,6 +669,13 @@ Subtlety's Eviscerate);
 `TestFightCatchesMismatches` (Shadow Bolts 40% harder, casts moved into a GCD, an aura never applied, doubled mana,
 swings that never crit); hand-built logs for the window, the tally and the trim.
 
+The three slow ones run in parallel, a subtest per setup or fight (`TestFightCatchesMismatches`: per setup, then
+per edit). A `-run` or `-skip` leaving fights out skips `TestFightReplays`' check that every setup has one.
+They read `fightMinionNames` and `fightSimActions` (behind `fightSimActionsMu`: `botSpell` writes it). Parallel tests
+start once every serial one is done, so a test swapping package state stays serial: `handMinions`' callers
+(`fightMinionNames`), `TestThreatKnownMismatchPasses` (`knownThreatMismatches`),
+`TestThreatFixtureCutLeavesDroppedProbesOut` (`droppedThreatRecords`).
+
 ## chronicle
 
 Reads a mod-chronicle raw log (`<unix_ms>  EVENT,field,…`, gzipped or not) and reports one player's

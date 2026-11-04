@@ -1,21 +1,16 @@
 # parallel-tests: run independent slow tests in parallel
 
-**Status:** PT1 landed; PT2 next. Branch `parallel-tests`, worktree
+**Status:** PT1 and PT2 landed; PT3 next. Branch `parallel-tests`, worktree
 `G:\DevStuff\GitHub\wowsimwotlk-parallel`.
 
-## Notes from PT1
+## Notes from PT1 and PT2
 
 - `-race` proof: a scratch test calling `RegisterAll`, `botSpell` and `logAction` from 8 goroutines raced
-  on the old code (3 reports, then "concurrent map writes") and is clean now. All 64 fight paths PT2 will
-  run (32 bot fights, 32 committed logs) passed as parallel subtests under `-race`.
-- `dock.sh test -race ./tools/simval` takes ~11 min loaded, past the 10 min tool limit: it moves to the
-  background, so wait for its notification.
-- PT2: `fightMinionNames` (swapped in `fight_test.go`'s `handFight` and two more tests),
-  `knownThreatMismatches` (`threat_test.go`) and `droppedThreatRecords` (`threat_fixture_test.go`) are
-  read by the fight paths. They stay safe only while the tests that swap them stay serial: top-level
-  parallel tests start after every serial one finishes.
-- PT2: `TestFightReplays`' after-loop checks on `fought` must run after its subtests: wrap the subtests
-  in a group `t.Run`.
+  on the old code (3 reports, then "concurrent map writes") and is clean now.
+- PT2 (loaded machine): `./tools/simval` 129 s → 28 s, `-race` ~2 min, same 161 top-level passes.
+  `sim`, `sim/optimizer` and `tools/simval` together (what a spec edit reruns besides the spec) take
+  ~2 min, bound by `sim/optimizer` (~110 s). The state-swapping tests that must stay serial are listed
+  in `tools/simval/README.md`.
 - PT3: suites in one spec package share its preset vars. `core/test_generators.go` clones the player
   and raid, but any preset a generator mutates in place would race: `-race` each touched package. Add
   those packages to `testing.md`'s race list when PT3 lands.

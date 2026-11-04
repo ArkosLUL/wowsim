@@ -14,10 +14,9 @@ and eslint for the changed files, in one call. The commands below are for target
     inside the module, golden suites included. Files outside it (`/ac`, `/dbc`) and the live DB aren't
     tracked: after those change, rerun with `-count=1` (the check's `--fresh`). Files are matched by size
     and mtime: touching a `sim/` `.go` file, even back to the same bytes, reruns `sim`, `sim/optimizer`
-    and `tools/simval` (~3 min), which read the sources.
-  - `dock.sh` sets `GOFLAGS=-timeout=40m` in every container: go's 10 min default is too short for
-    `./tools/simval` on a loaded machine, and `dock.sh test` shares cache entries with the check only
-    under the same `-timeout`.
+    and `tools/simval` (~2 min), which read the sources.
+  - `dock.sh` sets `GOFLAGS=-timeout=40m` in every container: `dock.sh test` shares cache entries with
+    the check only under the same `-timeout`.
   - Ready to paste from Git Bash:
     `MSYS_NO_PATHCONV=1 docker compose run --rm toolchain sh -c 'go test --tags=with_db $(go list ./sim/... | grep -v /sim/web$) ./tools/... ./cmd/...'`
   - `dock.sh test [args]` runs `./sim/...` by default and generates `binary_dist` itself.

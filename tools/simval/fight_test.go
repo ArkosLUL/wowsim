@@ -12,6 +12,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -260,10 +261,12 @@ func replayBotFight(t *testing.T, s goldcharSetup, c fightCycle, text string, it
 // The replay agrees with a fight the sim itself fought: every cycle runs, every cast it landed lands again on
 // time, and the rest stays inside the sim's own spread.
 func TestFightReplaysTheBotsOwnFight(t *testing.T) {
+	t.Parallel()
 	needsItemDB(t)
 	cycles := fightCyclesForTest(t)
 	for _, s := range allGoldcharSetups(t) {
 		t.Run(s.Name, func(t *testing.T) {
+			t.Parallel()
 			c, err := fightCycleFor(cycles, s.Name)
 			if err != nil {
 				t.Fatal(err)
@@ -350,6 +353,7 @@ func TestFightMeanCheck(t *testing.T) {
 // Each kind of disagreement fails its own check: a harder hitting spell, a cast the sim can't land then, an
 // aura the server never put on, power the server gave twice, and swings that never crit.
 func TestFightCatchesMismatches(t *testing.T) {
+	t.Parallel()
 	needsItemDB(t)
 	cycles := fightCyclesForTest(t)
 
@@ -357,26 +361,32 @@ func TestFightCatchesMismatches(t *testing.T) {
 		name, subject, check string
 		edit                 func(ms int64, fields []string) (int64, []string)
 	}
-	run := func(setupName string, mismatches func(fl *fightLog, text string) []mismatch) {
-		s := goldcharSetupNamed(t, setupName)
-		c, err := fightCycleFor(cycles, setupName)
-		if err != nil {
-			t.Fatal(err)
-		}
-		text := botFight(t, s, c, 1)
-		base := replayBotFight(t, s, c, text, defaultFightIterations)
-		for _, m := range mismatches(base.fl, text) {
-			if check, failed := failsCheck(base, m.subject, m.check); failed || check.Name == "" {
-				t.Fatalf("%s: %s %s fails or is missing before the edit: %+v", setupName, m.subject, m.check, check)
+	run := func(setupName string, mismatches func(t *testing.T, fl *fightLog, text string) []mismatch) {
+		t.Run(setupName, func(t *testing.T) {
+			t.Parallel()
+			s := goldcharSetupNamed(t, setupName)
+			c, err := fightCycleFor(cycles, setupName)
+			if err != nil {
+				t.Fatal(err)
 			}
-			cmp := replayBotFight(t, s, c, fightLines(text, m.edit), defaultFightIterations)
-			if check, failed := failsCheck(cmp, m.subject, m.check); !failed {
-				t.Errorf("%s, %s: %s %s still passes: %s", setupName, m.name, m.subject, m.check, check.Detail)
+			text := botFight(t, s, c, 1)
+			base := replayBotFight(t, s, c, text, defaultFightIterations)
+			for _, m := range mismatches(t, base.fl, text) {
+				if check, failed := failsCheck(base, m.subject, m.check); failed || check.Name == "" {
+					t.Fatalf("%s: %s %s fails or is missing before the edit: %+v", setupName, m.subject, m.check, check)
+				}
+				t.Run(m.name, func(t *testing.T) {
+					t.Parallel()
+					cmp := replayBotFight(t, s, c, fightLines(text, m.edit), defaultFightIterations)
+					if check, failed := failsCheck(cmp, m.subject, m.check); !failed {
+						t.Errorf("%s, %s: %s %s still passes: %s", setupName, m.name, m.subject, m.check, check.Detail)
+					}
+				})
 			}
-		}
+		})
 	}
 
-	run("WarlockAffliction", func(fl *fightLog, text string) []mismatch {
+	run("WarlockAffliction", func(t *testing.T, fl *fightLog, text string) []mismatch {
 		// Corruption, then Curse of Agony a GCD later
 		corruption, agony := fl.casts[0], fl.casts[1]
 		if corruption.Spell != 47813 || agony.Spell != 47864 || agony.At-corruption.At != 1500*time.Millisecond {
@@ -426,7 +436,7 @@ func TestFightCatchesMismatches(t *testing.T) {
 		}
 	})
 
-	run("WarriorFury", func(fl *fightLog, text string) []mismatch {
+	run("WarriorFury", func(t *testing.T, fl *fightLog, text string) []mismatch {
 		return []mismatch{
 			{"swings that never crit", "melee", "crits", func(ms int64, f []string) (int64, []string) {
 				if f[0] == "SWING_DAMAGE" {
@@ -472,11 +482,18 @@ var handCycle = fightCycle{Setup: "Test", Seconds: 60, Yards: 4, Cycle: []fightS
 	{Spell: 47809, Name: "Shadow Bolt", WaitMs: 3200}, {Spell: 47813, Name: "Corruption", WaitMs: 1500},
 }}
 
-func handFight(t *testing.T, text string) *fightLog {
+// handMinions swaps fightMinionNames to the hand-built log's ghoul. Keep callers serial: the parallel fight
+// tests read it.
+func handMinions(t *testing.T) {
 	t.Helper()
 	saved := fightMinionNames
 	fightMinionNames = map[string]string{"Risen Ghoul": "Ghoul"}
 	t.Cleanup(func() { fightMinionNames = saved })
+}
+
+func handFight(t *testing.T, text string) *fightLog {
+	t.Helper()
+	handMinions(t)
 	fl, err := readFightLog(writeFightFile(t, "Test_Testlock_1.log", text), handCycle, "")
 	if err != nil {
 		t.Fatal(err)
@@ -548,9 +565,7 @@ func TestFightLogTally(t *testing.T) {
 }
 
 func TestTrimFightDropsCritterDeaths(t *testing.T) {
-	saved := fightMinionNames
-	fightMinionNames = map[string]string{"Risen Ghoul": "Ghoul"}
-	t.Cleanup(func() { fightMinionNames = saved })
+	handMinions(t)
 	text := strings.Replace(handFightLog, "13500  SPELL_PERIODIC_DAMAGE",
 		`12500  UNIT_DIED,0x0000000000000001,"Testlock",0x511,0xF130000000000077,"Maggot",0xa28`+"\n"+
 			`13000  UNIT_DIED,0x0000000000000001,"Testlock",0x511,0xF130000000000002,"SimVal Boss Dummy",0xa28`+"\n"+
@@ -570,9 +585,7 @@ func TestTrimFightDropsCritterDeaths(t *testing.T) {
 }
 
 func TestTrimFight(t *testing.T) {
-	saved := fightMinionNames
-	fightMinionNames = map[string]string{"Risen Ghoul": "Ghoul"}
-	t.Cleanup(func() { fightMinionNames = saved })
+	handMinions(t)
 	raw := writeFightFile(t, "Test_Testlock_1.log", handFightLog)
 	dir := t.TempDir()
 	dest, err := trimFight(raw, dir, "", []fightCycle{handCycle})
@@ -870,6 +883,7 @@ func TestFightBossDummyIsGoldcharsDummy(t *testing.T) {
 // TestFightReplays replays every committed fight, one per golden setup, holding each failing check to
 // droppedFightChecks.
 func TestFightReplays(t *testing.T) {
+	t.Parallel()
 	root, err := checkoutRoot()
 	if err != nil {
 		t.Fatal(err)
@@ -884,34 +898,50 @@ func TestFightReplays(t *testing.T) {
 	needsItemDB(t)
 	setups := allGoldcharSetups(t)
 	cycles := fightCyclesForTest(t)
+	var foughtMu sync.Mutex
 	fought := map[string]bool{}
-	for _, path := range paths {
-		s, fl, err := loadFight(path, "", setups, cycles)
-		if err != nil {
-			t.Error(err)
-			continue
+	ran := 0
+	t.Run("fights", func(t *testing.T) {
+		for _, path := range paths {
+			t.Run(fightSetupName(path), func(t *testing.T) {
+				t.Parallel()
+				foughtMu.Lock()
+				ran++
+				foughtMu.Unlock()
+				s, fl, err := loadFight(path, "", setups, cycles)
+				if err != nil {
+					t.Error(err)
+					return
+				}
+				foughtMu.Lock()
+				fought[s.Name] = true
+				foughtMu.Unlock()
+				cmp, err := replayFight(s, fl, defaultFightIterations)
+				if err != nil {
+					t.Errorf("%s: %v", path, err)
+					return
+				}
+				for _, drop := range cmp.applyDrops(droppedFightChecks) {
+					t.Errorf("%s: drop %+v matches no failing check", s.Name, drop)
+				}
+				var dropped int
+				for _, check := range cmp.checks {
+					switch {
+					case check.Dropped:
+						dropped++
+						t.Logf("%s %s %s (dropped): %s", s.Name, check.Label, check.Name, check.Detail)
+					case !check.Passed:
+						t.Errorf("%s %s %s: %s", s.Name, check.Label, check.Name, check.Detail)
+					}
+				}
+				t.Logf("%s: %d checks, %d dropped, %d casts, log %.0f DPS, sim %.0f", s.Name, len(cmp.checks), dropped,
+					len(fl.casts), cmp.logDPS, cmp.simDPS)
+			})
 		}
-		fought[s.Name] = true
-		cmp, err := replayFight(s, fl, defaultFightIterations)
-		if err != nil {
-			t.Errorf("%s: %v", path, err)
-			continue
-		}
-		for _, drop := range cmp.applyDrops(droppedFightChecks) {
-			t.Errorf("%s: drop %+v matches no failing check", s.Name, drop)
-		}
-		var dropped int
-		for _, check := range cmp.checks {
-			switch {
-			case check.Dropped:
-				dropped++
-				t.Logf("%s %s %s (dropped): %s", s.Name, check.Label, check.Name, check.Detail)
-			case !check.Passed:
-				t.Errorf("%s %s %s: %s", s.Name, check.Label, check.Name, check.Detail)
-			}
-		}
-		t.Logf("%s: %d checks, %d dropped, %d casts, log %.0f DPS, sim %.0f", s.Name, len(cmp.checks), dropped,
-			len(fl.casts), cmp.logDPS, cmp.simDPS)
+	})
+	if ran < len(paths) {
+		t.Logf("only %d of %d fights ran, so every setup having one isn't checked", ran, len(paths))
+		return
 	}
 	for _, s := range setups {
 		if !fought[s.Name] {
