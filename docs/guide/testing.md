@@ -22,7 +22,7 @@ and eslint for the changed files, in one call. The commands below are for target
     `MSYS_NO_PATHCONV=1 docker compose run --rm toolchain sh -c 'go test --tags=with_db $(go list ./sim/... | grep -v /sim/web$) ./tools/... ./cmd/...'`
   - `dock.sh test [args]` runs `./sim/...` by default and generates `binary_dist` itself.
 - Vet: `go vet ./sim/... ./tools/... ./cmd/...`
-- Race: `go test --tags=with_db -race ./sim/optimizer/... ./sim/web/...`, plus
+- Race: `go test --tags=with_db -race ./sim/optimizer/... ./sim/web/... ./tools/simval`, plus
   `-run TestDatabaseConcurrentAddAndRead ./sim/core/` for the item DB lock and `-run 'Shard|Merge' ./sim/core/`
   for the Simulate button's shards. Item-effect races need sims
   running in parallel on gear that has the effect, which the unit tests' presets lack:

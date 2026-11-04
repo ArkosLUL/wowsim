@@ -15,6 +15,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/wowsims/wotlk/sim/core"
@@ -120,6 +121,9 @@ var fightSimActions = map[int32]core.ActionID{
 	7386:  {SpellID: 47467},
 	58567: {SpellID: 47467},
 }
+
+// botSpell writes fightSimActions from tests, so every read takes this too
+var fightSimActionsMu sync.RWMutex
 
 // fightLogIDs names a sim action under a tag, or a second sim aura of one server aura, by the server spell
 // the log has it as.
@@ -646,7 +650,10 @@ func (k fightEnergizeKey) subject() string {
 
 // logAction is the sim's action for a log spell id: the same id unless fightSimActions maps it.
 func logAction(spell int32) (int32, int32) {
-	if id, ok := fightSimActions[spell]; ok {
+	fightSimActionsMu.RLock()
+	id, ok := fightSimActions[spell]
+	fightSimActionsMu.RUnlock()
+	if ok {
 		return id.SpellID, id.ItemID
 	}
 	return spell, 0

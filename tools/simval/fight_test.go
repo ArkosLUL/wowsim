@@ -81,7 +81,9 @@ func botSpell(spell, item int32) int32 {
 		return spell
 	}
 	id := botItemSpellBase + item
+	fightSimActionsMu.Lock()
 	fightSimActions[id] = core.ActionID{ItemID: item}
+	fightSimActionsMu.Unlock()
 	return id
 }
 
@@ -242,16 +244,6 @@ func writeFightFile(t *testing.T, name, text string) string {
 	return path
 }
 
-func keepFightAliases(t *testing.T) {
-	t.Helper()
-	saved := fightSimActions
-	fightSimActions = map[int32]core.ActionID{}
-	for k, v := range saved {
-		fightSimActions[k] = v
-	}
-	t.Cleanup(func() { fightSimActions = saved })
-}
-
 func replayBotFight(t *testing.T, s goldcharSetup, c fightCycle, text string, iterations int) *fightComparison {
 	t.Helper()
 	fl, err := readFightLog(writeFightFile(t, s.Name+"_Botfight_1.log", text), c, "")
@@ -269,7 +261,6 @@ func replayBotFight(t *testing.T, s goldcharSetup, c fightCycle, text string, it
 // time, and the rest stays inside the sim's own spread.
 func TestFightReplaysTheBotsOwnFight(t *testing.T) {
 	needsItemDB(t)
-	keepFightAliases(t)
 	cycles := fightCyclesForTest(t)
 	for _, s := range allGoldcharSetups(t) {
 		t.Run(s.Name, func(t *testing.T) {
@@ -360,7 +351,6 @@ func TestFightMeanCheck(t *testing.T) {
 // aura the server never put on, power the server gave twice, and swings that never crit.
 func TestFightCatchesMismatches(t *testing.T) {
 	needsItemDB(t)
-	keepFightAliases(t)
 	cycles := fightCyclesForTest(t)
 
 	type mismatch struct {

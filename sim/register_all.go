@@ -1,6 +1,8 @@
 package sim
 
 import (
+	"sync"
+
 	_ "github.com/wowsims/wotlk/sim/common"
 	dpsDeathKnight "github.com/wowsims/wotlk/sim/deathknight/dps"
 	tankDeathKnight "github.com/wowsims/wotlk/sim/deathknight/tank"
@@ -26,33 +28,30 @@ import (
 	protectionWarrior "github.com/wowsims/wotlk/sim/warrior/protection"
 )
 
-var registered = false
+var registerOnce sync.Once
 
 func RegisterAll() {
-	if registered {
-		return
-	}
-	registered = true
-
-	balance.RegisterBalanceDruid()
-	feral.RegisterFeralDruid()
-	feralTank.RegisterFeralTankDruid()
-	restoDruid.RegisterRestorationDruid()
-	elemental.RegisterElementalShaman()
-	enhancement.RegisterEnhancementShaman()
-	restoShaman.RegisterRestorationShaman()
-	hunter.RegisterHunter()
-	mage.RegisterMage()
-	healingPriest.RegisterHealingPriest()
-	shadow.RegisterShadowPriest()
-	smite.RegisterSmitePriest()
-	rogue.RegisterRogue()
-	dpsWarrior.RegisterDpsWarrior()
-	protectionWarrior.RegisterProtectionWarrior()
-	holyPaladin.RegisterHolyPaladin()
-	protectionPaladin.RegisterProtectionPaladin()
-	retribution.RegisterRetributionPaladin()
-	warlock.RegisterWarlock()
-	dpsDeathKnight.RegisterDpsDeathknight()
-	tankDeathKnight.RegisterTankDeathknight()
+	registerOnce.Do(func() {
+		balance.RegisterBalanceDruid()
+		feral.RegisterFeralDruid()
+		feralTank.RegisterFeralTankDruid()
+		restoDruid.RegisterRestorationDruid()
+		elemental.RegisterElementalShaman()
+		enhancement.RegisterEnhancementShaman()
+		restoShaman.RegisterRestorationShaman()
+		hunter.RegisterHunter()
+		mage.RegisterMage()
+		healingPriest.RegisterHealingPriest()
+		shadow.RegisterShadowPriest()
+		smite.RegisterSmitePriest()
+		rogue.RegisterRogue()
+		dpsWarrior.RegisterDpsWarrior()
+		protectionWarrior.RegisterProtectionWarrior()
+		holyPaladin.RegisterHolyPaladin()
+		protectionPaladin.RegisterProtectionPaladin()
+		retribution.RegisterRetributionPaladin()
+		warlock.RegisterWarlock()
+		dpsDeathKnight.RegisterDpsDeathknight()
+		tankDeathKnight.RegisterTankDeathknight()
+	})
 }
