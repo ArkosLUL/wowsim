@@ -61,6 +61,7 @@ The live e2e and the replays leave timing, costs, threat, pets, gear and buffs u
 | Z15 | EC-CORE-FIX12 (G) · EC-PET-FIX10 (live) · EC-CLASS-FIX11 (G, live) · EC-TOOLS5 (C++, live) | Z14's follow-ups, and Z13's UI one |
 | Z17b | EC-UPSTREAM2 (G, FS, live) | The server's 2026-10-24 upstream merge (the user's call) |
 | Z17c | EC-UPSTREAM3 (G, FS, live) | The server's 2026-11-02 upstream merge (the user's call) |
+| Z17d | EC-UPSTREAM4 (G, FS, live) | The server's 2026-11-16 upstream merge (the user's call) |
 | Z18 | EC-CORE-FIX13 (G, FS) · EC-PET-FIX11 (live) · EC-CLASS-FIX12 (live) · EC-TOOLS6 | Z15's follow-ups |
 
 U is taken (the UI wave). Versus the INVESTIGATION's order, B7, A3 and A4 moved forward (cheap, independent) and
@@ -6019,6 +6020,50 @@ Cross-review (2026-11-02; report `.wave-loop\z17c-run1\xreview.md`):
   expected-damage outcomes); it is exactly 100% before the cut on the server. Druid Rake and Shred's expected
   damage don't clamp a negative physical crit chance. A glance's float32 product isn't emulated (a point off now
   and then, where the damage times the percent lands on a whole number).
+
+### EC-UPSTREAM4 (Z17d; changes goldens, full suite; stages: capture, classes, live)
+
+- The live server moved from [ac] `b116692d3` to `e98ba65bc` (upstream merges `51e149c67`, `2f615476b`, then the
+  user's `.group sated`, which clears Sated and Exhaustion; image rebuilt 2026-11-20 17:38 UTC; the DB import applied
+  `2026_11_12_00`). mod-playerbots runs about `e6b766901`. Every committed record, spelldump line and fight log
+  predates it. Fix each change below in the sim, with a unit test per rule from [ac] source, or name the follow-up.
+- **Sword Specialization and Sudden Death** (64d1587ee, `2026_11_04_01`): `spell_proc` -12281 and -29723 take type
+  mask 0x5, and `spell_warr_weapon_required_proc` lets only a spell with `SPELL_ATTR3_REQUIRES_MAIN_HAND_WEAPON` proc
+  them (a white swing always); 52437 procs at the hit phase; Execute keeps rage only while 52437 is up (the sim
+  already does). Check `registerSwordSpecialization` and `applySuddenDeath` (`sim/warrior/talents.go`) per ability.
+- **Glyph of Disease** (c1b9af9c6, `spell_dk_pestilence`): the main target's refresh recomputes each disease's
+  periodic amount from the caster's current attack power, keeping the percent mods and crit stored at application.
+  The sim only restarts the duration (`sim/deathknight/pestilence.go`).
+- **Ghouls** (e7bf9cbfc, `Guardian::InitStatsForLevel`, `spell_dk_pet_scaling`): Death Knight Pet Scaling 01 to 03
+  (54566, 51996, 61697) are now added to the permanent ghoul instead of the Raise Dead guardian, and 51996's haste
+  and slow immunities skip a pet. So the Master of Ghouls ghoul takes direct haste (Bloodlust, Improved Icy Talons,
+  Windfury) on top of its copied haste, and the guardian gets none of the three here: no copied haste, no immunity,
+  maybe no owner stats. The sim models the old split (`sim/deathknight/ghoul_pet.go`, `SetupGhoul`). Measure both
+  ghouls live first (auras, strength, attack power, melee haste with and without Bloodlust; `.group sated` resets
+  Sated), then model what the server does. If the guardian lost its owner stats, say so in followUps: a likely
+  upstream regression, the user's call whether to fix the server.
+- **Life Tap** (81da84f0e): the spell fixes zeroing `RealPointsPerLevel` and setting the ranks' levels are gone;
+  `spell_warl_life_tap` scales the spell power part by a downranking factor and rounds. The sim gives
+  `(2000 + 0.5 × spell power) × Improved Life Tap` (`sim/warlock/lifetap.go`); check it on 57946's recaptured fields.
+- **Seal of Righteousness** (7fb36d6e5): 25742's damage is rounded; the sim floors (`sim/paladin/sor.go`).
+- **Retribution Aura** (795912635): ranks 7294 to 54043 take `SPELL_ATTR7_NO_ATTACK_MISS`; the sim rolls
+  `OutcomeMagicHit` (`RetributionAura`, `sim/core/buffs.go`).
+- **Combustion** (a07617b58, `2026_11_10_00`): 11129 loses family mask bit 1:0x8 (Molten Armor's damage shield).
+  Likely already matches: the sim's mage is never hit.
+- **Read, likely moot:** 69a3560b4 (immune taunters pull aggro), 4e9ddee43 (ownerless gameobject energize),
+  ee3184de9 (pet Prowl cooldown), db4091607, dc1982146, 1ef05fd80, c769de97c, 1b30dd4e7, 9bd360101, ac1fde301; the
+  other commits and SQL files are boss scripts, quests, creature and loot data, CI and server operation.
+  mod-playerbots `1f679ce9a..eae2e4b47`: nothing the Playerbot switch copies moved (`Playerbot.env` unchanged since
+  2026-10-19); Hysteria now goes to the best physical DPS (the rankings keep single-target gifts off); bot weapon
+  scoring counts racial weapon skill (`ApplyRacialWeaponBonus`; published weights unchanged).
+- Spelldump: recapture live and rerun `gen_serverdata`; each moved row is a finding (-12281, -29723, 52437, 11129,
+  Life Tap's and Retribution Aura's ranks at least).
+- Live: re-record the records and fight logs the fixes change (warrior procs, `pets.jsonl`, DK logs with a ghoul) and
+  run the default e2e once to check mod-sim-validation on the new core; under about 30 minutes, the rest a follow-up.
+- **Owns:** Sword Specialization, Sudden Death, Pestilence's refresh, the ghouls' scaling, Life Tap, Seal of
+  Righteousness, Retribution Aura, their tests, the spelldump and serverdata, the re-recorded records and logs with
+  their drop lists and README rows, the guide facts its changes make wrong, a new `#### As built` at the end of this
+  section.
 
 
 ### EC-CORE-FIX13 (Z18; changes goldens, full suite; stages: code)

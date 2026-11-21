@@ -97,6 +97,7 @@ G = changes goldens. FS = runs all 37 suites.
 | Z17 | CAP-FLOORS · CAP-SERVER (C++, live) | |
 | Z17b | EC-UPSTREAM2 (G, FS, live) | ✔ |
 | Z17c | EC-UPSTREAM3 (G, FS, live) | ✔ |
+| Z17d | EC-UPSTREAM4 (G, FS, live) | ✔ |
 | Z18 | EC-CORE-FIX13 (G, FS) · EC-PET-FIX11 (live) · EC-CLASS-FIX12 (live) · EC-TOOLS6 | ✔ |
 
 F2 is an inserted wave, not a fifth item in F: the core swing and cast fixes of PAR-P7-0c have to land
@@ -199,7 +200,8 @@ healer haste caps. Z17c (the user, 2026-11-02), before Z18 too, syncs the server
 
 ## Current wave
 
-- Wave: Z18 next (Z15's follow-ups), on the user's go.
+- Wave: Z17d running (EC-UPSTREAM4, the e2e-coverage PLAN: the server's upstream merge `e98ba65bc`; the user's
+  call, 2026-11-21); master merged at start (fast-forward to `c98359635`). Then Z18 (Z15's follow-ups).
   Z17c landed (EC-UPSTREAM3, the e2e-coverage PLAN: the server's upstream merge `b116692d3`; base `1162bd159`, args
   `waveZ17c-build.py`, run `wf_e3e21d17-1e0`; master merged at start and before landing, `810ac7807`). Cross-review
   `.wave-loop\z17c-run1\xreview.md` (brief `waveZ17c-xreview-brief.md`); item notes `.wave-loop\z17c-run1\ec-upstream3-tmp`.
@@ -228,8 +230,8 @@ healer haste caps. Z17c (the user, 2026-11-02), before Z18 too, syncs the server
   spec-balance is closed (2026-10-22). Its `Player.playerbot` switch (`docs/guide/playerbot-rules.md`) stays on in
   presetgen, statweights' capture and the rankings, so the BiS chain optimizes under bot rules.
   Live stages stay short: the user finds hours of recordings not worth it (2026-10-16).
-  The server runs [ac] `b116692d3` with mod-sim-validation `f362dfb` (image rebuilt 2026-11-02 21:29 UTC), an upstream merge over `ea83cc94b` that
-  Z17c synced (DB import ran); `ea83cc94b` (Z17b) merged over `62fb09c68`, the merge of 338 commits over `3d89793c7`.
+  The server runs [ac] `e98ba65bc` with mod-sim-validation `f362dfb` (image rebuilt 2026-11-20 17:38 UTC, DB import
+  ran), upstream merges over `b116692d3` that Z17d syncs; `b116692d3` (Z17c) merged over `ea83cc94b`; `ea83cc94b` (Z17b) merged over `62fb09c68`, the merge of 338 commits over `3d89793c7`.
   Other sessions rebuild its image for mod-playerbots; a rebuild compiles every module's working tree as it stands,
   so a wave's uncommitted module C++ goes live with it.
   EC-UPSTREAM2 recaptured the eight dual-wield fight logs on `ea83cc94b`; EC-UPSTREAM3 the spelldump, `simval.jsonl`,
