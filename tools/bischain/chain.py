@@ -6,7 +6,7 @@ options of its first run.
         --times 'G:/DevStuff/GitHub/.wave-loop/bis-chain-*/presets/*/summary.jsonl' \\
         --switches G:/DevStuff/GitHub/.wave-loop/bis-chain-switches.json
 
-Commands: servers, presets, roster, dataset, assemble, weights, stop, all. See the README.
+Commands: servers, presets, roster, dataset, switches, assemble, weights, stop, all. See the README.
 """
 import argparse
 import glob
@@ -87,7 +87,7 @@ class Chain:
         try:
             return fn(*args)
         except BaseException as e:
-            with open(self.work / 'logs' / 'errors.log', 'a', encoding='utf-8') as f:
+            with _lock, open(self.work / 'logs' / 'errors.log', 'a', encoding='utf-8') as f:
                 f.write(f'\n== {datetime.now():%H:%M:%S} {step}\n{traceback.format_exc()}')
             self.fail(step, f'{type(e).__name__}: {e} (traceback in logs/errors.log)')
 
@@ -298,7 +298,17 @@ class Chain:
         return [b for b in self.a.dataset_split.split(':') if b]
 
     def switches(self):
-        return json.loads(Path(self.a.switches).read_text(encoding='utf-8')) if self.a.switches else []
+        if not self.a.switches:
+            return []
+        sws = json.loads(Path(self.a.switches).read_text(encoding='utf-8'))
+        owner = {}
+        for i, sw in enumerate(sws):
+            for p in phase_list(sw['phases']):
+                j = owner.setdefault((sw['raider'], p), i)
+                if j != i:
+                    raise RuntimeError(f"{self.a.switches}: {sw['raider']} has two switches for phase {p} "
+                                       f"(phases {sws[j]['phases']} and {sw['phases']})")
+        return sws
 
     def driver_cmd(self, role, roster, out, phases, stage, raiders='all', retry=False):
         s = self.servers()[role]
@@ -339,36 +349,41 @@ class Chain:
         self.fail('dataset', f'{logname} stage {stage} still misses {missing}')
         return False
 
-    def dataset(self):
-        roster = self.work / 'raid.json'
-        if not roster.exists():
+    def dataset(self, batches=True):
+        if not (self.work / 'raid.json').exists():
             raise RuntimeError('no raid.json: run `roster` first')
-        jobs = []
-        for i, phases in enumerate(self.dataset_batches()):
-            role, out = f'd{i + 1}', self.work / 'bis' / f'd{i + 1}'
-
-            def batch(role=role, out=out, phases=phases):
-                for stage in ('1', '2'):
-                    if not self.dataset_pass(role, roster, out, phases, stage, self.a.dataset_raiders, f'dataset-{role}'):
-                        return
-                self.log(f'dataset-{role} done')
-            jobs.append(self.thread('dataset', batch))
-        for i, sw in enumerate(self.switches()):
-            jobs.append(self.thread('switch', self.switch_pass, sw, f's{i + 1}'))
-        for t in jobs:
+        jobs = [(f'd{i + 1}', 'dataset', self.batch_pass, phases)
+                for i, phases in enumerate(self.dataset_batches())] if batches else []
+        jobs += [(f's{i + 1}', 'switch', self.switch_pass, sw) for i, sw in enumerate(self.switches())]
+        if not jobs:
+            raise RuntimeError('no switches to run: pass --switches')
+        known = self.servers() if self.servers_file().exists() else {}
+        down = [role for role, *_ in jobs if role not in known or docker_state(known[role]['name']) != 'running']
+        if down:
+            raise RuntimeError(f'no running server for {down} in servers.json: run `servers` first')
+        threads = [self.thread(step, fn, arg, role) for role, step, fn, arg in jobs]
+        for t in threads:
             t.start()
-        for t in jobs:
+        for t in threads:
             t.join()
 
+    def batch_pass(self, phases, role):
+        roster, out = self.work / 'raid.json', self.work / 'bis' / role
+        for stage in ('1', '2'):
+            if not self.dataset_pass(role, roster, out, phases, stage, self.a.dataset_raiders, f'dataset-{role}'):
+                return
+        self.log(f'dataset-{role} done')
+
     def switch_copy(self, sw):
-        """The roster with the raider on the other build."""
+        """The roster with the raider on the switch's build."""
         raider = sw['raider']
         roster = json.loads((self.work / 'raid.json').read_bytes())
         c = [c for c in roster['characters'] if c['name'] == raider]
         if len(c) != 1:
             raise RuntimeError(f'{raider} is not in the roster once')
         c = c[0]
-        c['talents'] = sw['talents']
+        if 'talents' in sw:
+            c['talents'] = sw['talents']
         swap = {int(k): v for k, v in sw.get('glyphs', {}).items()}
         missing = set(swap) - set(c['glyphs']['major'])
         if missing:
@@ -378,23 +393,23 @@ class Chain:
         for slot, item in sw.get('gear', {}).items():
             gear[int(slot)] = {'acSlot': int(slot), 'gems': [], 'extraGem': 0, **item}
         for slot in sw.get('drop', []):
-            gear.pop(slot, None)
+            gear.pop(int(slot), None)
         c['gear'] = [gear[k] for k in sorted(gear)]
-        copy = self.work / f'raid-{raider}.json'
+        copy = self.work / f'raid-{switch_key(sw)}.json'
         copy.write_text(json.dumps(roster, indent=1), encoding='utf-8')
         return copy
 
     def switch_pass(self, sw, role):
         """A raider who changes builds by phase runs alone on a roster copy: the page's item filters are raid-wide."""
-        raider = sw['raider']
+        raider, key = sw['raider'], switch_key(sw)
         copy = self.switch_copy(sw)
-        out = self.work / 'switch' / raider
+        out = self.work / 'switch' / key
         if sw.get('filters') and not (out / 'storage-snapshot.json').exists():
-            self.log(f'switch {raider}: setting filters {sw["filters"]}')
+            self.log(f'switch {key}: setting filters {sw["filters"]}')
             if not set_raid_filters(out, copy, self.servers()[role], sw['filters'], self.log):
-                return self.fail('switch', f'{raider}: the page wrote its own filters back')
-        if self.dataset_pass(role, copy, out, sw['phases'], '1', raider, f'switch-{raider}'):
-            self.log(f'switch {raider} done')
+                return self.fail('switch', f"{key}: the filters didn't take, see switch/{key}/driver.log")
+        if self.dataset_pass(role, copy, out, sw['phases'], '1', raider, f'switch-{key}'):
+            self.log(f'switch {key} done')
 
     def assemble(self):
         done = self.work / 'assemble.done'
@@ -426,26 +441,26 @@ class Chain:
         roster = json.loads((self.work / 'raid.json').read_bytes())
         switch_entries = []
         for sw in self.switches():
-            raider, phases = sw['raider'], phase_list(sw['phases'])
-            batch = json.loads((self.work / 'switch' / raider / 'batch-stage1.json').read_bytes())
+            raider, key, phases = sw['raider'], switch_key(sw), phase_list(sw['phases'])
+            batch = json.loads((self.work / 'switch' / key / 'batch-stage1.json').read_bytes())
             new = [e for e in batch['entries'] if e['raider'] == raider and e['contentPhase'] in phases]
             if sorted(e['contentPhase'] for e in new) != sorted(phases):
-                return self.fail('assemble', f'{raider}: the switch pass has phases {[e["contentPhase"] for e in new]}')
+                return self.fail('assemble', f'{key}: the switch pass has phases {[e["contentPhase"] for e in new]}')
             for e in new:
                 items = e['result']['best']['equipment']['items']
                 for slot in sw.get('drop', []):
-                    i = AC_SLOT_TO_ITEM_SLOT.get(slot)
+                    i = AC_SLOT_TO_ITEM_SLOT.get(int(slot))
                     if i is not None and i < len(items) and items[i].get('id'):
                         return self.fail('assemble', f'{raider} P{e["contentPhase"]} wears {items[i]["id"]} in '
                                                      f'emptied slot {slot}')
-            (tmp / f'switch-{raider}.json').write_text(json.dumps(dict(batch, entries=new), indent=1), encoding='utf-8')
-            shutil.copyfile(self.work / f'raid-{raider}.json', tmp / f'raid-{raider}.json')
-            if self.run([PY, 'tools/database/acbis/driver/check_sources.py', tmp / f'switch-{raider}.json',
-                         tmp / f'raid-{raider}.json'], 'assemble') != 0:
-                return self.fail('assemble', f'{raider}: check_sources found picks outside the kept sources')
+            (tmp / f'switch-{key}.json').write_text(json.dumps(dict(batch, entries=new), indent=1), encoding='utf-8')
+            shutil.copyfile(self.work / f'raid-{key}.json', tmp / f'raid-{key}.json')
+            if self.run([PY, 'tools/database/acbis/driver/check_sources.py', tmp / f'switch-{key}.json',
+                         tmp / f'raid-{key}.json'], 'assemble') != 0:
+                return self.fail('assemble', f'{key}: check_sources found picks outside the kept sources')
             main_entries = [e for e in main_entries if not (e['raider'] == raider and e['contentPhase'] in phases)]
             switch_entries += new
-            self.log(f'{raider}: phases {phases} from the switch pass, scores '
+            self.log(f'{raider}: phases {phases} from the {key} switch pass, scores '
                      f'{[round(e["result"]["best"]["score"]) for e in new]}')
             party = [c['subgroup'] + 1 for c in roster['characters'] if c['name'] == raider][0]
             hp = set()
@@ -455,7 +470,7 @@ class Chain:
                     if m:
                         hp.add(m.group(1)[:160])
             for line in sorted(hp):
-                self.log(f'  warning: a Heroic Presence check in {raider}\'s party ran on the other build: {line}')
+                self.log(f'  warning: a Heroic Presence check in {raider}\'s party ran without the {key} switch: {line}')
         merged = main_entries + switch_entries
         sims = sorted({str(e['result'].get('simCommit'))[:9] for e in merged})
         catalogs = sorted({str(e['result'].get('catalogDate')) for e in merged})
@@ -592,6 +607,11 @@ def phase_list(spec):
     return out
 
 
+def switch_key(sw):
+    """Names a switch's files and logs, e.g. Deathsong-p1-2."""
+    return f"{sw['raider']}-p{re.sub(r'[ ,]+', '_', str(sw['phases']).strip())}"
+
+
 def mounts():
     return ['-v', f'{REPO.as_posix()}:/wotlk', '-v', 'wotlk-gomod:/go/pkg/mod', '-v', 'wotlk-gocache:/root/.cache/go-build',
             '-w', '/wotlk']
@@ -673,7 +693,7 @@ def set_raid_filters(out, roster, server, filters, log):
         drv.browser.eval(edit)
         time.sleep(5)
         after = drv.browser.eval(read)
-        log(f'  filters now {after}')
+        log(f'  {out.name} filters now {after}')
         if any(after.get(k) != v for k, v in filters.items()):
             return False
         return bool(drv.snapshot())
@@ -685,7 +705,8 @@ def set_raid_filters(out, roster, server, filters, log):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
                                 argument_default=argparse.SUPPRESS)
-    p.add_argument('command', choices=['servers', 'presets', 'roster', 'dataset', 'assemble', 'weights', 'stop', 'all'])
+    p.add_argument('command', choices=['servers', 'presets', 'roster', 'dataset', 'switches', 'assemble', 'weights',
+                                       'stop', 'all'])
     p.add_argument('--work', required=True, help='work directory outside the repo; its name also names the containers '
                                                  'and tmp/ dirs. Options are saved there and reused')
     p.add_argument('--builds', help="presetgen BUILDS keys for presets and weights (default all)")
@@ -698,7 +719,8 @@ def main():
     p.add_argument('--dataset-effort', help='default Normal')
     p.add_argument('--dataset-raiders', help='default all; anything else needs --from-work')
     p.add_argument('--sources', help='item sources the dataset keeps (default: 25-man)')
-    p.add_argument('--switches', help='JSON list of raiders whose build changes by phase (README)')
+    p.add_argument('--switches', help="JSON list of a raider's build for some phases, several per raider allowed "
+                                      '(README)')
     p.add_argument('--rankings-dest', help='rankings file to write instead of assets/rankings/rankings.json')
     p.add_argument('--from-work', help="an earlier full run's --work: a narrowed run's stat weights, rankings and "
                                        "dataset start from its outputs")
@@ -710,6 +732,8 @@ def main():
         c.guard('servers', c.start_servers)
     elif args.command == 'roster':
         c.guard('roster', c.roster, True)
+    elif args.command == 'switches':
+        c.guard('switches', c.dataset, False)
     else:
         c.guard(args.command, getattr(c, args.command))
     if c.failed:

@@ -13,10 +13,13 @@ they are; their READMEs own how each works.
 - A clean checkout at the commit to stamp. Ports other sessions use go in `RESERVED` in `chain.py`; the chain
   also skips any port something listens on.
 - The switches file for raiders whose build changes by phase, outside the repo:
-  `G:\DevStuff\GitHub\.wave-loop\bis-chain-switches.json` (Deathsong: Morbidity dual-wield through phase 2,
-  Scourge Strike 2H from phase 3, the user's call 2026-10-17). Each entry names the raider, phases, talents,
-  glyph swaps, gear by AC slot, slots to empty and raid item filters. The page's filters are raid-wide, so each
-  switch runs alone as its own batch on its own server, and its entries replace the main batch's.
+  `G:\DevStuff\GitHub\.wave-loop\bis-chain-switches.json` (Deathsong, the user's call 2026-10-17: Morbidity
+  dual-wield through phase 2, held to one-handers; from phase 3 the live Scourge Strike 2H, held to
+  two-handers). Each entry names the raider and phases, plus any talents, glyph swaps, gear by AC slot, slots
+  to empty and raid item filters; a build field left out keeps the live value, left-out filters the page's
+  defaults. A raider may have several entries, but never two for one phase. The page's filters are
+  raid-wide, so each switch runs alone as its own batch on its own server, and its entries replace the main
+  batch's.
 
 ## Running
 
@@ -43,8 +46,11 @@ Deathsong's live parties (`--allow-party-mismatch` overrides). Then two branches
 
 A rerun with the same `--work` resumes: it reuses the first run's options (`args.json`), the roster and
 anything settled, and skips a finished `assemble` or `weights` (delete `assemble.done` or `weights.done` to redo
-one). Single steps: `servers`, `presets`, `roster` (exports a new roster), `dataset`, `assemble`, `weights`,
-`stop` (removes this run's containers and ends its Chromes). Errors land in `logs/errors.log`.
+one). Single steps: `servers`, `presets`, `roster` (exports a new roster), `dataset`, `switches` (only the
+switch passes, on their running servers: reruns a failed switch without redoing the batches; add a missing
+switch server with `servers` before HEAD moves, since it stamps HEAD and `assemble` refuses two sim
+commits), `assemble`, `weights`, `stop` (removes this run's containers and ends its Chromes). Errors land in
+`logs/errors.log`.
 
 Rerun only what a change touches: `--builds` and `--phases` narrow presets, stat weights and rankings;
 `--dataset-raiders` the dataset. A narrowed run needs `--from-work` naming an earlier full run, since
@@ -60,7 +66,8 @@ Both dataset stages stay at Normal (the user's call, 2026-10-21).
 ## Output
 
 - In `--work`: `chain.log`, `logs/`, `args.json`, `servers.json`, `raid.json` and each switch's copy,
-  `presets/<ui folder>/`, `bis/<batch>/`, `switch/<raider>/`.
+  `presets/<ui folder>/`, `bis/<batch>/`, `switch/<raider>-p<phases>/` (e.g. `Deathsong-p1-2`, which also
+  names that switch's roster copy and log).
 - In the checkout's `tmp/`: `<work name>/bis_dataset.sql` (and `.lua`, `batch.json`),
   `statweights-<work name>/weights.json` (for playerbots' `generate_weights.py`), `rankings-<work name>/`.
 - `ui/*/gear_sets/`, `assets/rankings/rankings.json` and `assets/statweights/stat_values.json`, to commit.
@@ -71,5 +78,5 @@ Both dataset stages stay at Normal (the user's call, 2026-10-21).
 The 2026-10-21 run on the 9950X3D (16 cores, 32 threads), all builds and phases, by hand with three to four
 servers at once: presets 4 h, dataset stage 1 4.1 h alongside, stage 2 3.1 h in one batch (Fel's raid-DPS job,
 28-41 min a phase, on about 31 threads), stat weights and rankings 2 h alongside stage 2. The CPU stays near
-full throughout, so more servers trade speed per run for runs at once; the defaults start five (two presets,
-two dataset batches, one switch).
+full throughout, so more servers trade speed per run for runs at once; the defaults start two preset
+servers, two dataset servers and one per switch.
