@@ -96,15 +96,17 @@ func (dk *Deathknight) diseaseCritChance(dot *core.Dot, target *core.Unit) float
 	return dot.Spell.PhysicalCritChance(dk.AttackTables[target.UnitIndex])
 }
 
-// refreshDiseaseDuration is Aura::RefreshDuration, which Glyph of Disease's Pestilence does to the
-// target's diseases: the duration and tick count start over, and the amount, crit and tick timer stay.
-// The duration goes back to the max, Glyph of Scourge Strike's 3 s extensions included.
+// refreshDiseaseDuration is spell_dk_pestilence's RefreshDisease, run on the target's diseases: the duration
+// and tick count start over, the crit and % mods stay, and the attack power part of the tick is recomputed
+// from the knight's current attack power. The duration goes back to the max, Glyph of Scourge Strike's 3 s
+// extensions included.
 func refreshDiseaseDuration(sim *core.Simulation, dot *core.Dot, extensions int) {
 	dot.Aura.Refresh(sim)
 	if extensions > 0 {
 		dot.Aura.AddDuration(sim, time.Duration(extensions)*3*time.Second)
 	}
 	dot.TickCount = 0
+	dot.TakeSnapshot(sim, true)
 }
 
 func (dk *Deathknight) registerFrostFever() {

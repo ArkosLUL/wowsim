@@ -54,6 +54,9 @@ aura scales the bonus in max only): no damage taken event, no TMI entry.
 - **Heart Strike** takes Rage of Rivendare and Tundra Stalker (`RoRTSBonus`) like Blood Strike, its chain hit
   too. Both talents count the Rune Weapon's diseases, as the server takes any caster's: `DrwFrostFever` and
   `DrwBloodPlague` carry the `FrostFever` and `BloodPlague` tags.
+- **Glyph of Disease**'s Pestilence refresh on the main target (`spell_dk_pestilence`, `refreshDiseaseDuration`)
+  restarts the duration and tick count, keeps the stored crit and % mods, and recomputes the tick's attack power
+  part from his current attack power (`TakeSnapshot` with rollover).
 - **Tundra Stalker** counts the raid's permanent Frost Fever debuff, standing in for another knight's
   (`HasAura(55095)`; `applyTundaStalker`), not the knight's own untagged slow aura. Ranks 2 and 3 (50127, 50128)
   leave Blood Plague out of their class mask, so its snapshot skips `RoRTSBonus` there
@@ -119,6 +122,10 @@ aura scales the bonus in max only): no damage taken event, no TMI entry.
 - **Hamstring** (1715) is only its 15 s snare, which a mage's Torment the Weak reads (`core.SnareAuraTag`). A
   snare-immune target is immune to the whole spell: a miss, at the [miss cost](#miss-cost).
 - **Last Stand**'s category cooldown is 180 s, 120 s with its glyph (58376).
+- **Sword Specialization** and **Sudden Death** (spell_proc -12281, -29723; type mask 0x5, so a landed hit with
+  no damage counts) proc off a white swing or a spell with `SPELL_ATTR3_REQUIRES_MAIN_HAND_WEAPON`
+  (`spell_warr_weapon_required_proc`, `requiresMainHandWeapon`): Bloodthirst, Devastate, Shield Slam and Victory
+  Rush never do. 52437 procs at the hit phase; Execute keeps rage only while it is up.
 
 ## Paladin
 
@@ -127,6 +134,9 @@ aura scales the bonus in max only): no damage taken event, no TMI entry.
 - **Crusader Strike** refreshes no judgement.
 - **Seal of Vengeance**'s DoT stacks off white hits and Hammer of the Righteous; off Crusader Strike and Divine
   Storm only with `SpellTweaks.Enable` (`spell_tweaks_seal_dot_on_strikes` has no switch of its own).
+- **Seal of Righteousness**'s 25742 damage is weapon speed × (2.2% AP + 4.4% whole spell power), rounded, not floored
+  (`sealOfRighteousnessDamage`). **Retribution Aura**'s 54043 has `SPELL_ATTR7_NO_ATTACK_MISS`: its
+  shield never misses.
 - **Divine Storm resets** (70769, `registerDivineStormReset`) roll on landed white swings only (spell_proc's
   default done hit mask): the T10 2pc's 70765 at 40%; with mod-spell-tweaks' SQL (no switch), Improved
   Judgements at 20/40%, Divine Storm known or not. A conditions row on 70765 blocks the talent's under the

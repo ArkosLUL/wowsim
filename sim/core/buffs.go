@@ -427,7 +427,8 @@ func RetributionAura(character *Character, sanctifiedRetribution bool) *Aura {
 		NoThreatBonus: true,
 
 		ApplyEffects: func(sim *Simulation, target *Unit, spell *Spell) {
-			spell.CalcAndDealDamage(sim, target, baseDamage, spell.OutcomeMagicHit)
+			// SPELL_ATTR7_NO_ATTACK_MISS: SpellHitResult returns no miss
+			spell.CalcAndDealDamage(sim, target, baseDamage, spell.OutcomeAlwaysHit)
 		},
 	})
 

@@ -56,6 +56,9 @@ func (dk *Deathknight) NewArmyGhoulPet(_ int) *GhoulPet {
 	ghoulPet.PseudoStats.DamageTakenMultiplier *= 0.1
 	ghoulPet.PseudoStats.MeleeHasteRatingPerHastePercent = dk.PseudoStats.MeleeHasteRatingPerHastePercent
 
+	// the army has 51996 as a guardian: immune to direct haste, its swing speed tracks the owner's
+	ghoulPet.HasteCarrier = true
+	ghoulPet.OwnerHasteSource = func() float64 { return ghoulPet.dkOwner.SwingSpeed() }
 	dk.SetupGhoul(ghoulPet)
 
 	ghoulPet.EnableAutoAttacks(ghoulPet, core.AutoAttackOptions{
@@ -90,8 +93,16 @@ func (dk *Deathknight) NewGhoulPet(permanent bool) *GhoulPet {
 		stats.MeleeCrit:   creatureCritChance,
 	})
 
+	// Guardian::InitStatsForLevel gives only the permanent ghoul Death Knight Pet Scaling 01 to 03 (stats,
+	// haste copy, attack power); Raise Dead's guardian keeps its own stats and gets just Master Spell 03's
+	// intellect and spirit.
+	ghoulInheritance := dk.guardianGhoulStatInheritance()
+	if permanent {
+		ghoulInheritance = dk.ghoulStatInheritance()
+	}
+
 	ghoulPet := &GhoulPet{
-		Pet:     core.NewPet("Ghoul", &dk.Character, ghoulPetBaseStats, dk.ghoulStatInheritance(), permanent, !permanent),
+		Pet:     core.NewPet("Ghoul", &dk.Character, ghoulPetBaseStats, ghoulInheritance, permanent, !permanent),
 		dkOwner: dk,
 	}
 	// Master of Ghouls summons a real pet; plain Raise Dead only a guardian.
@@ -99,8 +110,10 @@ func (dk *Deathknight) NewGhoulPet(permanent bool) *GhoulPet {
 	if permanent {
 		// spell_dk_pet_scaling's HandlePeriodic, a pet's only
 		ghoulPet.ScalingPeriod = 2 * time.Second
+		// 51996's haste copy, without its immunities: they skip a pet, so Bloodlust and the other haste
+		// buffs land on top of the copy
+		ghoulPet.OwnerHasteSource = func() float64 { return dk.SwingSpeed() }
 	} else {
-		ghoulPet.BuffImmunity = dkGuardianImmunity
 		// 46585 summons it with SummonProperties 829, a plain guardian's (Guardian::Guardian)
 		ghoulPet.Uncontrollable = true
 	}
@@ -144,13 +157,6 @@ func (dk *Deathknight) NewGhoulPet(permanent bool) *GhoulPet {
 }
 
 func (dk *Deathknight) SetupGhoul(ghoulPet *GhoulPet) {
-	// 51996 (Death Knight Pet Scaling 02): immune to direct haste and slows, Bloodlust included: its
-	// own melee swing speed tracks the owner's instead. The permanent ghoul carries it too: it learns
-	// 51996 as a Ghoul family passive (skill line 782), which is why Guardian::InitStatsForLevel
-	// only adds it when !IsPet().
-	ghoulPet.HasteCarrier = true
-	ghoulPet.OwnerHasteSource = func() float64 { return ghoulPet.dkOwner.SwingSpeed() }
-
 	ghoulPet.Unit.EnableCreatureEnergyBar(func(sim *core.Simulation) {
 		if ghoulPet.GCD.IsReady(sim) {
 			ghoulPet.OnGCDReady(sim)
@@ -271,6 +277,17 @@ func (dk *Deathknight) ghoulStatInheritance() core.PetStatInheritance {
 		return stats.Stats{
 			stats.Stamina:   core.PetScalingPct(ownerStats[stats.Stamina], staminaPct),
 			stats.Strength:  core.PetScalingPct(ownerStats[stats.Strength], strengthPct),
+			stats.Intellect: core.PetScalingPct(ownerStats[stats.Intellect], 30),
+			stats.Spirit:    core.PetScalingPct(ownerStats[stats.Spirit], 30),
+		}
+	}
+}
+
+// guardianGhoulStatInheritance is what Raise Dead's guardian and the army have of the owner: Pet Scaling
+// - Master Spell 03's 30% of his intellect and spirit.
+func (dk *Deathknight) guardianGhoulStatInheritance() core.PetStatInheritance {
+	return func(ownerStats stats.Stats) stats.Stats {
+		return stats.Stats{
 			stats.Intellect: core.PetScalingPct(ownerStats[stats.Intellect], 30),
 			stats.Spirit:    core.PetScalingPct(ownerStats[stats.Spirit], 30),
 		}

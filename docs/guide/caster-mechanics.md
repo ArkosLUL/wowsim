@@ -379,6 +379,9 @@ pets and guardians in [pets](pets.md).
 
 ## Warlock
 
+- **Life Tap** (`spell_warl_life_tap`) gives round(2000 + 0.5 × whole spell power × the downrank factor), then
+  Improved Life Tap's percent added in whole mana (`lifeTapMana`). Rank 8 at level 80 has factor 1, and the
+  health cost is 2000 at any spell power (the sim books no health spend).
 - **Curse of Doom** with Demonic Pact and `CurseOfDoomScaling` (the carrier 425793): max(60 s × min(cast
   speed, 1), 1 s) in whole ms, read at the cast, is the cooldown, the duration and the one tick. The tick
   crits, for 1.5: no crit damage or crit chance mod lists the curse. A cast is refused while the warlock's own

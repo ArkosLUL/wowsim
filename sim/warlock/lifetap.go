@@ -1,13 +1,23 @@
 package warlock
 
 import (
+	"math"
+
 	"github.com/wowsims/wotlk/sim/core"
 	"github.com/wowsims/wotlk/sim/core/stats"
 )
 
+// lifeTapMana is spell_warl_life_tap's HandleDummy at level 80, where rank 8's downranking factor is 1:
+// the base plus half the spell power (an int32 there), rounded, then Improved Life Tap's percent added in
+// whole mana.
+func lifeTapMana(spellPower float64, improvedLifeTapPct float32) float64 {
+	mana := math.Round(2000 + 0.5*math.Trunc(spellPower+1e-6))
+	return mana + float64(int32(float32(mana)*improvedLifeTapPct/100))
+}
+
 func (warlock *Warlock) registerLifeTapSpell() {
 	actionID := core.ActionID{SpellID: 57946}
-	impLifetap := 1.0 + 0.1*float64(warlock.Talents.ImprovedLifeTap)
+	improvedLifeTap := 10 * float32(warlock.Talents.ImprovedLifeTap)
 	manaMetrics := warlock.NewManaMetrics(actionID)
 
 	var petManaMetrics *core.ResourceMetrics
@@ -31,7 +41,7 @@ func (warlock *Warlock) registerLifeTapSpell() {
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 			spell.LandOn(sim, &warlock.Unit)
-			restore := (2000.0 + 0.5*warlock.GetStat(stats.SpellPower)) * impLifetap
+			restore := lifeTapMana(warlock.GetStat(stats.SpellPower), improvedLifeTap)
 			warlock.AddMana(sim, restore, manaMetrics)
 
 			if warlock.Talents.ManaFeed && warlock.Pet != nil {

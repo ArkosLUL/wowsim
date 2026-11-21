@@ -51,7 +51,7 @@ The files: [sim architecture](sim-architecture.md#classes-items-encounters).
 
 - Summons with a scaling script (Infernal, treants, Shadowfiend, Spirit Wolves, Fire Elemental, Water
   Elemental guardian, Mirror Image) are immune to their scaling aura types, so buffs of those types add nothing;
-  the DK's ghoul, gargoyle and army only to stats and AP (`Pet.BuffImmunity`).
+  the DK's gargoyle and army only to stats and AP (`Pet.BuffImmunity`).
 - Guardians take party and raid auras like pets (`AnyGroupedUnitInObjectRangeCheck`), but an uncontrollable
   one (`Pet.Uncontrollable`: SummonProperties with neither a pet's type nor category) never gets a party or
   raid cast (`TARGET_CHECK_PARTY`/`RAID`), Replenishment and Bloodlust included: Bloodworms, Mirror Images,
@@ -76,11 +76,16 @@ The files: [sim architecture](sim-architecture.md#classes-items-encounters).
   `pet.IsEnabled()` first (Cobra Strikes' stacks). A heal that picks a raid unit skips it too: Althor's Abacus,
   Chain Heal's bounces, Prayer of Healing, Circle of Healing, Prayer of Mending, Healing Stream Totem, Ancestral
   Awakening.
-- Haste carriers (the hunter pet, the DK's ghouls, gargoyle and army, Spirit Wolves; `Unit.HasteCarrier`)
+- Haste carriers (the hunter pet, the DK's gargoyle and army, Spirit Wolves; `Unit.HasteCarrier`)
   ignore direct haste and slows, Bloodlust's haste included but not its scale (`bloodlustScaleAura`: the
   immunity is per effect), and take the owner's attack speed as whole percent
   (`Pet.OwnerHasteSource`): at the summon, then every 2 s for a pet and for Spirit Wolves
   (`Pet.OwnerHasteTicksOnGuardian`), never again for the DK's guardians.
+- Only the permanent (Master of Ghouls) ghoul has Death Knight Pet Scaling 01 to 03 (`Guardian::InitStatsForLevel`,
+  `IsPet`): 70% of the owner's strength and 30% of his stamina, his attack speed copied every 2 s, and no
+  immunity, so Bloodlust and the other direct haste stack on the copy. Raise Dead's guardian has its own 331
+  strength and 361 stamina, copies no haste and takes direct haste (a raid cast still skips it,
+  `Pet.Uncontrollable`). Both keep 30% of the owner's intellect and spirit.
 
 ## Reach and position
 

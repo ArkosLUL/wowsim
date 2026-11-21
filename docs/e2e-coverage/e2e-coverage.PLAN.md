@@ -6065,6 +6065,66 @@ Cross-review (2026-11-02; report `.wave-loop\z17c-run1\xreview.md`):
   their drop lists and README rows, the guide facts its changes make wrong, a new `#### As built` at the end of this
   section.
 
+#### As built
+
+Stage capture (live server `e98ba65bc`, `updates` lists `2026_11_12_00`; notes in `tmp/ec-upstream4-capture.md`):
+- Spelldump recaptured, still 10856 spells; 26 moved: Sword Specialization and Sudden Death (type mask, script),
+  52437's phase, Combustion's mask, Life Tap's ranks (levels and `realPointsPerLevel`), Retribution Aura's attr7 and
+  66636's custom attrs (`2026_11_04_03`, not in the plan). gen_serverdata found no DB disagreement; rows moved in
+  procs (11129, 12281, 29723 to 29725, 52437) and spells (54043, 57946, 66636). `spellids` reports nothing missing
+  but 26545 and 53258.
+- Live measures (`TestUpstream4Ghouls`, `TestUpstream4LifeTap`): Raise Dead's guardian has only its own stats (331
+  strength, 361 stamina, 920 attack power), no haste copy, and takes Bloodlust; the Master of Ghouls pet has all three
+  scaling auras (554, 439, 1390), copies Unholy Presence's haste and takes Bloodlust on top. Life Tap spends 2000
+  health at any spell power and gives 2000 + 0.5 spell power, Improved Life Tap's percent on top.
+
+Stage classes (offline; notes in `tmp/ec-upstream4-classes.md`, verdicts and the live plan in `tmp/ec-upstream4-audit.md`):
+- Sword Specialization and Sudden Death (64d1587ee): fixed. The type mask 0x5 and 52437's hit phase came with the
+  regenerated procs; `requiresMainHandWeapon` (`sim/warrior/talents.go`) adds `spell_warr_weapon_required_proc`: a white
+  swing or `SPELL_ATTR3_REQUIRES_MAIN_HAND_WEAPON` only, so Bloodthirst, Devastate, Shield Slam and Victory Rush never
+  proc either. Execute's rage keep already followed 52437. Test: `TestWeaponRequiredProcs`.
+- Glyph of Disease (c1b9af9c6): fixed. `refreshDiseaseDuration` takes a rollover snapshot after the refresh, so the tick's
+  attack power part follows his current attack power and the crit and % mods stay. Test:
+  `TestGlyphOfDiseaseRefreshTakesCurrentAttackPower`.
+- Ghouls (e7bf9cbfc): fixed. The Master of Ghouls pet keeps the 70% strength and 30% stamina share and the haste copy but
+  carries no `HasteCarrier`, so Bloodlust and other direct haste stack on the copy. Raise Dead's guardian gets only the
+  30% intellect and spirit share (Master Spell 03): 331 strength, 361 stamina, 920 attack power, no copy, no
+  immunity; army and gargoyle unchanged. Test: `TestGhoulScalingAuras`. The guardian losing the owner's stats is a
+  likely upstream regression: the user decides about the server.
+- Life Tap (81da84f0e): fixed. `lifeTapMana` rounds 2000 + 0.5 whole spell power, then Improved Life Tap's percent in
+  whole mana; rank 8 at 80 has downrank factor 1 and a 2000 cost (the sim books no health spend: out of scope). Test:
+  `TestLifeTapMana`.
+- Seal of Righteousness (7fb36d6e5): fixed; `sealOfRighteousnessDamage` rounds. Test `TestSealOfRighteousnessDamageRounds`.
+- Retribution Aura (795912635): fixed; 54043 is `OutcomeAlwaysHit`. Test `TestRetributionAuraNeverMisses`.
+- Combustion (a07617b58): already matches, the sim's mage is never hit. Read, likely moot: 69a3560b4, 4e9ddee43,
+  ee3184de9, db4091607, dc1982146, 1ef05fd80, c769de97c, 1b30dd4e7, 9bd360101, ac1fde301: out of the sim's scope. 8ea2dbf5b
+  (Rising Anger stacks on one aura): already matches, Gormok's AI keeps one stacking aura. No SQL file touches
+  `spell_bonus_data`, `spell_ranks`, `spell_group` or the dummies' rows.
+- Goldens moved (`dock.sh delta`; the check runs all 37 suites, 12 moved): TestBlood Average -4.15% (ghoul -2.60, Glyph of
+  Disease -1.56), TestFrost -0.58% (ghoul -1.76, disease +1.18), TestFrostUH +0.12% (ghoul -2.25, disease +2.37), TestUnholy
+  +0.95% (ghoul only: the Master pet takes Bloodlust), TestBloodTank -2.33% (ghoul); TestArms +0.09% (settings -1.74% to
+  +1.03%, the regenerated procs) and TestFury SwordSpecialization -0.56% (+0.04% procs, -0.59% the weapon gate);
+  TestProtection Average +0.10% (Retribution Aura; Seal of Righteousness +0.05% in the NoBuffs settings),
+  TestRetribution under +0.02% (Seal of Righteousness); the three warlock suites under 0.1% (Life Tap).
+- Drops: `knownStrikesMismatches` holds the Risen Ghoul 26125 `info` (strength, stamina, attack power), README row naming
+  e7bf9cbfc; it comes out when the live stage re-records `strikes.jsonl` (done, see the live stage). Every fight log
+  replays green.
+- Live plan (`tmp/ec-upstream4-audit.md`): the default e2e, `TestSimvalStrikes`, the two probes, three DK fight logs;
+  about 25 minutes.
+- Guide: pets.md (ghoul scaling, haste carriers, buff immunity), class-mechanics.md (Sword Specialization and Sudden
+  Death, Seal of Righteousness, Retribution Aura, Glyph of Disease), caster-mechanics.md (Life Tap).
+
+Stage live (server `e98ba65bc`, lock held 08:53 to 09:16 UTC, about 22 min; notes in `tmp/ec-upstream4-live.md`):
+- `TestUpstream4Ghouls` and `TestUpstream4LifeTap` match what the sim expects: guardian 331 strength, 247 agility, 361
+  stamina, 920 attack power, no haste copy (2000 ms, Bloodlust 1538, Unholy Presence 2000, both 1538); Master pet 554, 247,
+  439, 1390 (Unholy Presence 1738, both 1337). Life Tap spends 2000 health at every spell power and gives 2000, 2260 and
+  2712 mana at 0 and 520 spell power and with Improved Life Tap 2/2, plus 8 to 19 of regeneration between reads.
+- Re-recorded and replaced: `simval.jsonl` (143 records) and `damage.jsonl` (78) from the default e2e, `strikes.jsonl` (103
+  records plus the two 66974 ones kept) and the DeathknightBlood, DeathknightFrost and DeathknightUnholy fight logs. Every
+  record and log replays green on the new server: no sim number differed, so nothing was fixed or dropped. The Risen Ghoul
+  26125 `knownStrikesMismatches` entry and its README row are gone.
+- Goldens: the same 12 suites as the classes stage, unchanged by the live stage (it moved no sim code).
+
 
 ### EC-CORE-FIX13 (Z18; changes goldens, full suite; stages: code)
 

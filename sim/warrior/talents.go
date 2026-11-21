@@ -448,6 +448,19 @@ func (warrior *Warrior) applyWeaponSpecializations() {
 	}
 }
 
+const attr3RequiresMainHandWeapon = 0x400
+
+// requiresMainHandWeapon is spell_warr_weapon_required_proc: Sword Specialization and Sudden Death take a
+// white swing or a spell with SPELL_ATTR3_REQUIRES_MAIN_HAND_WEAPON, which Bloodthirst, Devastate, Shield Slam
+// and Victory Rush lack.
+func requiresMainHandWeapon(spell *core.Spell) bool {
+	if spell.ProcMask.Matches(core.ProcMaskMeleeWhiteHit) {
+		return true
+	}
+	ss := spell.ServerSpell()
+	return ss == nil || ss.Attributes[3]&attr3RequiresMainHandWeapon != 0
+}
+
 func (warrior *Warrior) registerSwordSpecialization(procMask core.ProcMask) {
 	var swordSpecializationSpell *core.Spell
 	icd := core.Cooldown{
@@ -470,7 +483,7 @@ func (warrior *Warrior) registerSwordSpecialization(procMask core.ProcMask) {
 			aura.Activate(sim)
 		},
 		OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-			if !result.Landed() || !serverProc.AllowsEvent(spell, result, false) {
+			if !result.Landed() || !serverProc.AllowsEvent(spell, result, false) || !requiresMainHandWeapon(spell) {
 				return
 			}
 			if !spell.ProcMask.Matches(procMask) {
@@ -665,7 +678,7 @@ func (warrior *Warrior) applySuddenDeath() {
 			aura.Activate(sim)
 		},
 		OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-			if !result.Landed() || !spell.ProcMask.Matches(core.ProcMaskMelee) || !serverProc.AllowsEvent(spell, result, false) {
+			if !result.Landed() || !spell.ProcMask.Matches(core.ProcMaskMelee) || !serverProc.AllowsEvent(spell, result, false) || !requiresMainHandWeapon(spell) {
 				return
 			}
 
