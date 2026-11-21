@@ -46,1041 +46,1041 @@ character_stats_results: {
 dps_results: {
  key: "TestBlood-AllItems-Althor'sAbacus-50359"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Althor'sAbacus-50366"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-AustereEarthsiegeDiamond"
  value: {
-  dps: 11377.3225
-  tps: 5586.99167
+  dps: 10877.5165
+  tps: 5464.34643
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Bandit'sInsignia-40371"
  value: {
-  dps: 10937.92867
-  tps: 5402.5699
+  dps: 10644.389
+  tps: 5369.23898
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-BaubleofTrueBlood-50354"
  value: {
-  dps: 10715.13867
-  tps: 5286.46259
+  dps: 10422.25133
+  tps: 5253.61109
   hps: 100.32
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-BaubleofTrueBlood-50726"
  value: {
-  dps: 10715.13867
-  tps: 5286.46259
+  dps: 10422.25133
+  tps: 5253.61109
   hps: 100.32
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-BeamingEarthsiegeDiamond"
  value: {
-  dps: 11404.97017
-  tps: 5600.47217
+  dps: 10902.324
+  tps: 5475.96491
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Beast-tamer'sShoulders-30892"
  value: {
-  dps: 10649.97333
-  tps: 5232.0264
+  dps: 10277.60967
+  tps: 5179.12635
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-BlessedBattlegearofUndeadSlaying"
  value: {
-  dps: 8116.03467
-  tps: 4022.67519
+  dps: 7868.95267
+  tps: 3994.85132
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-BlessedGarboftheUndeadSlayer"
  value: {
-  dps: 8021.7775
-  tps: 3976.33026
+  dps: 7757.038
+  tps: 3938.96816
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-BlessedRegaliaofUndeadCleansing"
  value: {
-  dps: 7769.84717
-  tps: 3847.76348
+  dps: 7456.30267
+  tps: 3777.44939
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-BracingEarthsiegeDiamond"
  value: {
-  dps: 11371.00933
-  tps: 5473.51814
+  dps: 10871.61317
+  tps: 5353.55156
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Bryntroll,theBoneArbiter-50415"
  value: {
-  dps: 13320.05483
-  tps: 6627.32638
+  dps: 12895.19067
+  tps: 6560.30082
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Bryntroll,theBoneArbiter-50709"
  value: {
-  dps: 13432.27117
-  tps: 6684.50374
+  dps: 13006.29
+  tps: 6617.46617
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-ChaoticSkyflareDiamond"
  value: {
-  dps: 11604.67983
-  tps: 5706.95923
+  dps: 11097.49717
+  tps: 5579.87723
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-CorpseTongueCoin-50349"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-CorpseTongueCoin-50352"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-CorrodedSkeletonKey-50356"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
   hps: 64
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-DarkmoonCard:Berserker!-42989"
  value: {
-  dps: 10863.2265
-  tps: 5359.03683
+  dps: 10573.18833
+  tps: 5329.29118
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-DarkmoonCard:Death-42990"
  value: {
-  dps: 10910.44533
-  tps: 5388.94785
+  dps: 10619.285
+  tps: 5358.80904
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-DarkmoonCard:Greatness-44255"
  value: {
-  dps: 10854.35
-  tps: 5359.52221
+  dps: 10603.37333
+  tps: 5350.46297
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-DarkrunedBattlegear"
  value: {
-  dps: 9135.16367
-  tps: 4514.47183
+  dps: 8760.91317
+  tps: 4432.6398
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-DarkrunedPlate"
  value: {
-  dps: 8008.65467
-  tps: 3954.06431
+  dps: 7747.00233
+  tps: 3930.15592
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-DeadlyGladiator'sSigilofStrife-42620"
  value: {
-  dps: 10955.42717
-  tps: 5360.2241
+  dps: 10533.26733
+  tps: 5273.56793
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-DeathKnight'sAnguish-38212"
  value: {
-  dps: 10817.0155
-  tps: 5335.37043
+  dps: 10519.26217
+  tps: 5300.63013
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Deathbringer'sWill-50362"
  value: {
-  dps: 11447.24767
-  tps: 5650.29066
+  dps: 11201.67417
+  tps: 5660.02493
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Deathbringer'sWill-50363"
  value: {
-  dps: 11573.52017
-  tps: 5705.81868
+  dps: 11268.98567
+  tps: 5690.40438
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Defender'sCode-40257"
  value: {
-  dps: 10733.8135
-  tps: 5295.88776
+  dps: 10440.50767
+  tps: 5262.78326
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-DestructiveSkyflareDiamond"
  value: {
-  dps: 11407.77417
-  tps: 5602.01437
+  dps: 10908.14683
+  tps: 5479.16747
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-DislodgedForeignObject-50348"
  value: {
-  dps: 11095.90567
-  tps: 5473.39491
+  dps: 10772.18167
+  tps: 5442.52607
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-DislodgedForeignObject-50353"
  value: {
-  dps: 11037.7005
-  tps: 5432.92444
+  dps: 10734.04867
+  tps: 5421.4926
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-EffulgentSkyflareDiamond"
  value: {
-  dps: 11371.00933
-  tps: 5583.80909
+  dps: 10871.61317
+  tps: 5461.39422
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-EmberSkyflareDiamond"
  value: {
-  dps: 11371.00933
-  tps: 5583.80909
+  dps: 10871.61317
+  tps: 5461.39422
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-EnigmaticSkyflareDiamond"
  value: {
-  dps: 11404.97017
-  tps: 5600.47217
+  dps: 10902.324
+  tps: 5475.96491
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-EnigmaticStarflareDiamond"
  value: {
-  dps: 11401.87283
-  tps: 5599.52039
+  dps: 10899.71817
+  tps: 5475.0608
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-EphemeralSnowflake-50260"
  value: {
-  dps: 10943.84633
-  tps: 5398.28376
+  dps: 10711.92983
+  tps: 5408.0876
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-EssenceofGossamer-37220"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-EternalEarthsiegeDiamond"
  value: {
-  dps: 11371.00933
-  tps: 5583.80909
+  dps: 10871.61317
+  tps: 5461.39422
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-ExtractofNecromanticPower-40373"
  value: {
-  dps: 10938.0385
-  tps: 5402.84197
+  dps: 10643.01417
+  tps: 5370.0715
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-EyeoftheBroodmother-45308"
  value: {
-  dps: 10837.671
-  tps: 5347.07149
+  dps: 10546.76083
+  tps: 5316.6718
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Figurine-SapphireOwl-42413"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-ForethoughtTalisman-40258"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-ForgeEmber-37660"
  value: {
-  dps: 10815.35833
-  tps: 5335.98028
+  dps: 10530.623
+  tps: 5308.72247
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-ForlornSkyflareDiamond"
  value: {
-  dps: 11371.00933
-  tps: 5583.80909
+  dps: 10871.61317
+  tps: 5461.39422
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-ForlornStarflareDiamond"
  value: {
-  dps: 11371.00933
-  tps: 5583.80909
+  dps: 10871.61317
+  tps: 5461.39422
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-FuriousGladiator'sSigilofStrife-42621"
  value: {
-  dps: 10960.465
-  tps: 5362.48469
+  dps: 10537.20733
+  tps: 5275.21702
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-FuryoftheFiveFlights-40431"
  value: {
-  dps: 10957.413
-  tps: 5408.30336
+  dps: 10672.89467
+  tps: 5379.8624
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-FuturesightRune-38763"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-GlowingTwilightScale-54573"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-GlowingTwilightScale-54589"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-GnomishLightningGenerator-41121"
  value: {
-  dps: 10882.10067
-  tps: 5371.89858
+  dps: 10592.69367
+  tps: 5342.72411
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-HatefulGladiator'sSigilofStrife-42619"
  value: {
-  dps: 10937.76617
-  tps: 5351.9565
+  dps: 10522.91867
+  tps: 5269.33183
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-IllustrationoftheDragonSoul-40432"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-ImpassiveSkyflareDiamond"
  value: {
-  dps: 11404.97017
-  tps: 5600.47217
+  dps: 10902.324
+  tps: 5475.96491
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-ImpassiveStarflareDiamond"
  value: {
-  dps: 11401.87283
-  tps: 5599.52039
+  dps: 10899.71817
+  tps: 5475.0608
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-IncisorFragment-37723"
  value: {
-  dps: 10990.3595
-  tps: 5425.64733
+  dps: 10692.263
+  tps: 5391.29388
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-InsightfulEarthsiegeDiamond"
  value: {
-  dps: 11371.00933
-  tps: 5583.80909
+  dps: 10871.61317
+  tps: 5461.39422
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-InvigoratingEarthsiegeDiamond"
  value: {
-  dps: 11404.98967
-  tps: 5600.92958
-  hps: 16.8935
+  dps: 10905.90283
+  tps: 5478.65973
+  hps: 16.72233
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-LastWord-50179"
  value: {
-  dps: 13257.84983
-  tps: 6616.12426
+  dps: 12820.90417
+  tps: 6545.33862
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-LastWord-50708"
  value: {
-  dps: 13330.26783
-  tps: 6651.72777
+  dps: 12892.34867
+  tps: 6581.33126
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Lavanthor'sTalisman-37872"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-MajesticDragonFigurine-40430"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-MeteoriteWhetstone-37390"
  value: {
-  dps: 11016.63767
-  tps: 5440.9977
+  dps: 10790.7185
+  tps: 5459.30124
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-NevermeltingIceCrystal-50259"
  value: {
-  dps: 10985.19367
-  tps: 5412.94123
+  dps: 10702.15067
+  tps: 5385.8618
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-OfferingofSacrifice-37638"
  value: {
-  dps: 10726.94667
-  tps: 5292.38875
+  dps: 10434.33933
+  tps: 5259.67823
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-PersistentEarthshatterDiamond"
  value: {
-  dps: 11371.00933
-  tps: 5583.80909
+  dps: 10871.61317
+  tps: 5461.39422
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-PersistentEarthsiegeDiamond"
  value: {
-  dps: 11404.98967
-  tps: 5600.92958
+  dps: 10905.90283
+  tps: 5478.65973
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-PetrifiedScarab-21685"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-PetrifiedTwilightScale-54571"
  value: {
-  dps: 10766.54383
-  tps: 5312.43478
+  dps: 10473.59233
+  tps: 5279.50023
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-PetrifiedTwilightScale-54591"
  value: {
-  dps: 10773.216
-  tps: 5315.79629
+  dps: 10481.433
+  tps: 5283.50286
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-PowerfulEarthshatterDiamond"
  value: {
-  dps: 11371.00933
-  tps: 5583.80909
+  dps: 10871.61317
+  tps: 5461.39422
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-PowerfulEarthsiegeDiamond"
  value: {
-  dps: 11371.00933
-  tps: 5583.80909
+  dps: 10871.61317
+  tps: 5461.39422
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-PurifiedShardoftheGods"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-ReignoftheDead-47316"
  value: {
-  dps: 10793.16667
-  tps: 5331.63188
+  dps: 10500.22
+  tps: 5298.74775
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-ReignoftheDead-47477"
  value: {
-  dps: 10802.57783
-  tps: 5336.80803
+  dps: 10509.63117
+  tps: 5303.92389
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-RelentlessEarthsiegeDiamond"
  value: {
-  dps: 11600.56633
-  tps: 5705.44315
+  dps: 11093.92417
+  tps: 5578.42157
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-RelentlessGladiator'sSigilofStrife-42622"
  value: {
-  dps: 10966.98067
-  tps: 5365.45524
+  dps: 10541.9435
+  tps: 5277.21086
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-RevitalizingSkyflareDiamond"
  value: {
-  dps: 11371.00933
-  tps: 5583.80909
+  dps: 10871.61317
+  tps: 5461.39422
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-RuneofRepulsion-40372"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SavageGladiator'sSigilofStrife-42618"
  value: {
-  dps: 10936.63933
-  tps: 5351.47314
+  dps: 10521.79433
+  tps: 5268.85343
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-ScourgeborneBattlegear"
  value: {
-  dps: 8892.71483
-  tps: 4381.87853
+  dps: 8551.7075
+  tps: 4319.72679
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-ScourgebornePlate"
  value: {
-  dps: 7985.9805
-  tps: 3941.1531
+  dps: 7757.80217
+  tps: 3930.16827
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Scourgelord'sBattlegear"
  value: {
-  dps: 10851.173
-  tps: 5371.91245
+  dps: 10457.4155
+  tps: 5299.79202
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Scourgelord'sPlate"
  value: {
-  dps: 8750.82733
-  tps: 4310.10156
+  dps: 8490.1685
+  tps: 4301.47733
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SealofthePantheon-36993"
  value: {
-  dps: 10736.62467
-  tps: 5297.40457
+  dps: 10440.547
+  tps: 5262.77739
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Shadowmourne-49623"
  value: {
-  dps: 14628.20767
-  tps: 7258.59686
+  dps: 14167.79483
+  tps: 7212.65087
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-ShinyShardoftheGods"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SigilofDeflection-45144"
  value: {
-  dps: 10927.87383
-  tps: 5347.70885
+  dps: 10513.0715
+  tps: 5265.11205
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SigilofHauntedDreams-40715"
  value: {
-  dps: 10975.03567
-  tps: 5371.71534
+  dps: 10555.02617
+  tps: 5284.97411
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SigilofInsolence-47672"
  value: {
-  dps: 10927.87383
-  tps: 5347.70885
+  dps: 10513.0715
+  tps: 5265.11205
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SigiloftheBoneGryphon-50462"
  value: {
-  dps: 10927.87383
-  tps: 5347.70885
+  dps: 10513.0715
+  tps: 5265.11205
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SigiloftheHangedMan-50459"
  value: {
-  dps: 11523.62033
-  tps: 5660.5049
+  dps: 11091.86017
+  tps: 5585.60599
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SigiloftheUnfalteringKnight-40714"
  value: {
-  dps: 10927.87383
-  tps: 5347.70885
+  dps: 10513.0715
+  tps: 5265.11205
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Sindragosa'sFlawlessFang-50361"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SliverofPureIce-50339"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SliverofPureIce-50346"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SoulPreserver-37111"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SouloftheDead-40382"
  value: {
-  dps: 10851.86067
-  tps: 5353.85427
+  dps: 10557.34233
+  tps: 5321.36211
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SparkofLife-37657"
  value: {
-  dps: 10886.74133
-  tps: 5353.36438
+  dps: 10570.90367
+  tps: 5338.27843
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SphereofRedDragon'sBlood-37166"
  value: {
-  dps: 10862.74733
-  tps: 5361.65575
+  dps: 10546.6225
+  tps: 5315.88723
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-StormshroudArmor"
  value: {
-  dps: 7721.26717
-  tps: 3835.98352
+  dps: 7473.56083
+  tps: 3798.37214
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SwiftSkyflareDiamond"
  value: {
-  dps: 11404.98967
-  tps: 5600.92958
+  dps: 10905.90283
+  tps: 5478.65973
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SwiftStarflareDiamond"
  value: {
-  dps: 11398.83617
-  tps: 5597.86489
+  dps: 10899.451
+  tps: 5475.42783
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-SwiftWindfireDiamond"
  value: {
-  dps: 11387.82433
-  tps: 5592.31255
+  dps: 10888.01083
+  tps: 5469.66008
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-TalismanofTrollDivinity-37734"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-TearsoftheVanquished-47215"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Thassarian'sBattlegear"
  value: {
-  dps: 9595.833
-  tps: 4741.70162
+  dps: 9132.8065
+  tps: 4613.61958
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Thassarian'sPlate"
  value: {
-  dps: 8203.31217
-  tps: 4047.59261
+  dps: 7942.6575
+  tps: 4026.42308
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-TheGeneral'sHeart-45507"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-TheTwinBladesofAzzinoth"
  value: {
-  dps: 9475.819
-  tps: 4770.78592
+  dps: 9088.13717
+  tps: 4697.23348
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-ThunderingSkyflareDiamond"
  value: {
-  dps: 11490.54367
-  tps: 5641.13147
+  dps: 10961.63983
+  tps: 5514.4265
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-TinyAbominationinaJar-50351"
  value: {
-  dps: 10926.988
-  tps: 5391.45487
+  dps: 10705.78417
+  tps: 5413.91017
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-TinyAbominationinaJar-50706"
  value: {
-  dps: 10931.49383
-  tps: 5403.03718
+  dps: 10709.42
+  tps: 5413.3945
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-TirelessSkyflareDiamond"
  value: {
-  dps: 11371.00933
-  tps: 5583.80909
+  dps: 10871.61317
+  tps: 5461.39422
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-TirelessStarflareDiamond"
  value: {
-  dps: 11371.00933
-  tps: 5583.80909
+  dps: 10871.61317
+  tps: 5461.39422
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-TomeofArcanePhenomena-36972"
  value: {
-  dps: 10881.64783
-  tps: 5364.72178
+  dps: 10628.58617
+  tps: 5370.00425
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-TrenchantEarthshatterDiamond"
  value: {
-  dps: 11371.00933
-  tps: 5583.80909
+  dps: 10871.61317
+  tps: 5461.39422
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-TrenchantEarthsiegeDiamond"
  value: {
-  dps: 11371.00933
-  tps: 5583.80909
+  dps: 10871.61317
+  tps: 5461.39422
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-UndeadSlayer'sBlessedArmor"
  value: {
-  dps: 8040.43617
-  tps: 3988.76121
+  dps: 7746.85483
+  tps: 3921.80858
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-Val'anyr,HammerofAncientKings-46017"
  value: {
-  dps: 8091.3
-  tps: 3983.27323
+  dps: 7659.373
+  tps: 3887.65503
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-WingedTalisman-37844"
  value: {
-  dps: 10715.12183
-  tps: 5286.45792
+  dps: 10422.2345
+  tps: 5253.60642
  }
 }
 dps_results: {
  key: "TestBlood-AllItems-WrathfulGladiator'sSigilofStrife-51417"
  value: {
-  dps: 10974.491
-  tps: 5368.88165
+  dps: 10547.34833
+  tps: 5279.47512
  }
 }
 dps_results: {
  key: "TestBlood-Average-Default"
  value: {
-  dps: 11656.93552
-  tps: 5730.77927
+  dps: 11172.94593
+  tps: 5628.2929
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Human-p3_blood-Basic-blood_dps-FullBuffs-LongMultiTarget"
  value: {
-  dps: 34185.49467
-  tps: 18199.81084
+  dps: 33725.41517
+  tps: 18110.67445
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Human-p3_blood-Basic-blood_dps-FullBuffs-LongSingleTarget"
  value: {
-  dps: 11507.881
-  tps: 5667.96093
+  dps: 11051.10183
+  tps: 5560.89142
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Human-p3_blood-Basic-blood_dps-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 14815.14833
-  tps: 6773.40608
+  dps: 14031.67417
+  tps: 6708.20817
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Human-p3_blood-Basic-blood_dps-NoBuffs-LongMultiTarget"
  value: {
-  dps: 15521.33617
-  tps: 8331.25613
+  dps: 15341.39633
+  tps: 8292.19375
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Human-p3_blood-Basic-blood_dps-NoBuffs-LongSingleTarget"
  value: {
-  dps: 6151.7115
-  tps: 3094.711
+  dps: 5992.4885
+  tps: 3067.07103
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Human-p3_blood-Basic-blood_dps-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 6967.07917
-  tps: 3260.36629
+  dps: 6677.85167
+  tps: 3228.95258
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Human-p3_blood-Basic-blood_pesti_aoe-FullBuffs-LongMultiTarget"
  value: {
-  dps: 46383.6025
-  tps: 25727.60884
+  dps: 46323.4595
+  tps: 25848.2606
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Human-p3_blood-Basic-blood_pesti_aoe-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8757.08733
-  tps: 4497.11898
+  dps: 8702.58467
+  tps: 4618.30075
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Human-p3_blood-Basic-blood_pesti_aoe-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 11161.61333
-  tps: 5112.88033
+  dps: 10683.74583
+  tps: 5233.06542
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Human-p3_blood-Basic-blood_pesti_aoe-NoBuffs-LongMultiTarget"
  value: {
-  dps: 20793.5435
-  tps: 11771.64888
+  dps: 20722.33733
+  tps: 11790.77723
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Human-p3_blood-Basic-blood_pesti_aoe-NoBuffs-LongSingleTarget"
  value: {
-  dps: 4214.90017
-  tps: 2234.46303
+  dps: 4142.86283
+  tps: 2250.94937
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Human-p3_blood-Basic-blood_pesti_aoe-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 5174.8025
-  tps: 2453.42188
+  dps: 4954.41583
+  tps: 2456.29242
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Orc-p3_blood-Basic-blood_dps-FullBuffs-LongMultiTarget"
  value: {
-  dps: 34299.48033
-  tps: 18245.92229
+  dps: 33790.88433
+  tps: 18138.35283
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Orc-p3_blood-Basic-blood_dps-FullBuffs-LongSingleTarget"
  value: {
-  dps: 11604.67983
-  tps: 5706.95923
+  dps: 11097.49717
+  tps: 5579.87723
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Orc-p3_blood-Basic-blood_dps-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 15017.07083
-  tps: 6850.05958
+  dps: 14140.025
+  tps: 6752.70592
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Orc-p3_blood-Basic-blood_dps-NoBuffs-LongMultiTarget"
  value: {
-  dps: 15569.325
-  tps: 8349.57195
+  dps: 15372.8805
+  tps: 8304.65272
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Orc-p3_blood-Basic-blood_dps-NoBuffs-LongSingleTarget"
  value: {
-  dps: 6196.15717
-  tps: 3112.75989
+  dps: 6019.51217
+  tps: 3078.49975
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Orc-p3_blood-Basic-blood_dps-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 7057.05333
-  tps: 3295.014
+  dps: 6741.79833
+  tps: 3255.88883
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Orc-p3_blood-Basic-blood_pesti_aoe-FullBuffs-LongMultiTarget"
  value: {
-  dps: 46749.77583
-  tps: 25917.66809
+  dps: 46672.16717
+  tps: 26036.43381
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Orc-p3_blood-Basic-blood_pesti_aoe-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8828.0895
-  tps: 4524.5006
+  dps: 8755.94917
+  tps: 4643.56561
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Orc-p3_blood-Basic-blood_pesti_aoe-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 11282.11417
-  tps: 5149.15008
+  dps: 10794.04917
+  tps: 5283.14888
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Orc-p3_blood-Basic-blood_pesti_aoe-NoBuffs-LongMultiTarget"
  value: {
-  dps: 20979.67983
-  tps: 11869.98935
+  dps: 20905.04817
+  tps: 11890.21423
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Orc-p3_blood-Basic-blood_pesti_aoe-NoBuffs-LongSingleTarget"
  value: {
-  dps: 4257.59967
-  tps: 2253.54882
+  dps: 4182.7965
+  tps: 2271.37771
  }
 }
 dps_results: {
  key: "TestBlood-Settings-Orc-p3_blood-Basic-blood_pesti_aoe-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 5228.7225
-  tps: 2471.7905
+  dps: 5005.37167
+  tps: 2479.42542
  }
 }
 dps_results: {
  key: "TestBlood-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 10943.9035
-  tps: 5408.09273
+  dps: 10578.48667
+  tps: 5361.66833
  }
 }
 ability_results: {
@@ -1090,10 +1090,10 @@ ability_results: {
    key: "pet:Army of the Dead|action|{OtherID: 3, Tag: 1}"
    value: {
     casts: 237.708
-    hits: 218.6835
-    crit_pct: 8.91723
-    amount_per_hit: 129.2554
-    amount: 28266.0225
+    hits: 218.691
+    crit_pct: 8.90297
+    amount_per_hit: 129.23764
+    amount: 28263.1095
    }
   }
   entries: {
@@ -1113,9 +1113,9 @@ ability_results: {
    value: {
     casts: 272.1855
     hits: 272.1855
-    crit_pct: 8.18008
-    amount_per_hit: 151.7067
-    amount: 41292.363
+    crit_pct: 8.15767
+    amount_per_hit: 151.67682
+    amount: 41284.2315
    }
   }
   entries: {
@@ -1133,21 +1133,21 @@ ability_results: {
   entries: {
    key: "pet:Ghoul|action|{OtherID: 3, Tag: 1}"
    value: {
-    casts: 129.1095
-    hits: 118.811
-    crit_pct: 8.80558
-    amount_per_hit: 749.04095
-    amount: 88994.304
+    casts: 67.9935
+    hits: 62.575
+    crit_pct: 8.835
+    amount_per_hit: 170.41301
+    amount: 10663.594
    }
   }
   entries: {
    key: "pet:Ghoul|action|{SpellID: 47468}"
    value: {
     casts: 13.726
-    hits: 12.6395
-    crit_pct: 8.48926
-    amount_per_hit: 1067.69967
-    amount: 13495.19
+    hits: 12.619
+    crit_pct: 8.27324
+    amount_per_hit: 239.89611
+    amount: 3027.249
    }
   }
   entries: {
@@ -1167,9 +1167,9 @@ ability_results: {
    value: {
     casts: 28.7895
     hits: 28.7895
-    crit_pct: 42.73433
-    amount_per_hit: 3653.72709
-    amount: 105188.976
+    crit_pct: 42.0379
+    amount_per_hit: 3631.45803
+    amount: 104547.861
    }
   }
   entries: {
@@ -1197,9 +1197,9 @@ ability_results: {
    value: {
     casts: 3.796
     hits: 3.796
-    crit_pct: 49.14384
-    amount_per_hit: 1822.26884
-    amount: 6917.3325
+    crit_pct: 48.89357
+    amount_per_hit: 1816.98946
+    amount: 6897.292
    }
   }
   entries: {
@@ -1207,9 +1207,9 @@ ability_results: {
    value: {
     casts: 7.641
     hits: 7.641
-    crit_pct: 54.44314
-    amount_per_hit: 3564.11955
-    amount: 27233.4375
+    crit_pct: 55.04515
+    amount_per_hit: 3580.68924
+    amount: 27360.0465
    }
   }
   entries: {
@@ -1236,9 +1236,9 @@ ability_results: {
    value: {
     casts: 21.8025
     hits: 21.8025
-    crit_pct: 51.56519
-    amount_per_hit: 3378.9448
-    amount: 73669.444
+    crit_pct: 51.72572
+    amount_per_hit: 3382.62117
+    amount: 73749.598
    }
   }
   entries: {
@@ -1252,9 +1252,9 @@ ability_results: {
    value: {
     casts: 120.5615
     hits: 120.5615
-    crit_pct: 42.68319
-    amount_per_hit: 6475.41291
-    amount: 780685.494
+    crit_pct: 42.53514
+    amount_per_hit: 6470.49097
+    amount: 780092.0975
    }
   }
   entries: {
@@ -1349,9 +1349,9 @@ ability_results: {
    value: {
     casts: 4.841
     hits: 4.841
-    crit_pct: 47.85168
-    amount_per_hit: 4337.75625
-    amount: 20999.078
+    crit_pct: 48.20285
+    amount_per_hit: 4348.14067
+    amount: 21049.349
    }
   }
   entries: {
@@ -1359,9 +1359,9 @@ ability_results: {
    value: {
     casts: 28.245
     hits: 28.245
-    crit_pct: 54.3937
-    amount_per_hit: 10098.9037
-    amount: 285243.535
+    crit_pct: 54.44149
+    amount_per_hit: 10097.63248
+    amount: 285207.6295
    }
   }
   entries: {
@@ -1377,8 +1377,8 @@ ability_results: {
    value: {
     casts: 36.139
     hits: 36.139
-    amount_per_hit: 2811.24911
-    amount: 101595.7315
+    amount_per_hit: 2811.4535
+    amount: 101603.118
    }
   }
   entries: {
@@ -1395,8 +1395,8 @@ ability_results: {
    value: {
     casts: 120.5615
     hits: 120.5615
-    amount_per_hit: 1247.80631
-    amount: 150437.401
+    amount_per_hit: 1246.90068
+    amount: 150328.2165
    }
   }
   entries: {
@@ -1411,8 +1411,8 @@ ability_results: {
     casts: 4.841
     hits: 182.6955
     crit_pct: 42.58315
-    amount_per_hit: 2044.25802
-    amount: 373476.742
+    amount_per_hit: 1860.85981
+    amount: 339970.714
    }
   }
   entries: {
@@ -1420,8 +1420,8 @@ ability_results: {
    value: {
     casts: 4.8435
     hits: 183.247
-    amount_per_hit: 1381.59772
-    amount: 253173.6375
+    amount_per_hit: 1267.40072
+    amount: 232247.379
    }
   }
   entries: {
@@ -1429,9 +1429,9 @@ ability_results: {
    value: {
     casts: 101.215
     hits: 101.215
-    crit_pct: 51.51608
-    amount_per_hit: 8169.20263
-    amount: 826845.844
+    crit_pct: 51.40197
+    amount_per_hit: 8161.64858
+    amount: 826081.2615
    }
   }
   entries: {

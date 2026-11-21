@@ -89,8 +89,8 @@ dps_results: {
 dps_results: {
  key: "TestAffliction-AllItems-BaubleofTrueBlood-50726"
  value: {
-  dps: 14897.55033
-  tps: 13812.40825
+  dps: 14897.99967
+  tps: 13812.894
   hps: 108.01567
  }
 }
@@ -168,8 +168,8 @@ dps_results: {
 dps_results: {
  key: "TestAffliction-AllItems-DarkmoonCard:Greatness-44255"
  value: {
-  dps: 14977.185
-  tps: 13889.53583
+  dps: 14978.6955
+  tps: 13891.04633
  }
 }
 dps_results: {
@@ -238,8 +238,8 @@ dps_results: {
 dps_results: {
  key: "TestAffliction-AllItems-EmberSkyflareDiamond"
  value: {
-  dps: 15513.85083
-  tps: 14387.65408
+  dps: 15511.11067
+  tps: 14384.79617
  }
 }
 dps_results: {
@@ -301,8 +301,8 @@ dps_results: {
 dps_results: {
  key: "TestAffliction-AllItems-ForethoughtTalisman-40258"
  value: {
-  dps: 15119.93017
-  tps: 14023.58208
+  dps: 15125.74817
+  tps: 14029.38083
  }
 }
 dps_results: {
@@ -371,8 +371,8 @@ dps_results: {
 dps_results: {
  key: "TestAffliction-AllItems-Gul'dan'sRegalia"
  value: {
-  dps: 12597.7215
-  tps: 11488.23292
+  dps: 12594.02867
+  tps: 11483.62983
  }
 }
 dps_results: {
@@ -406,8 +406,8 @@ dps_results: {
 dps_results: {
  key: "TestAffliction-AllItems-InsightfulEarthsiegeDiamond"
  value: {
-  dps: 15449.92033
-  tps: 14342.40908
+  dps: 15447.35417
+  tps: 14339.84258
  }
 }
 dps_results: {
@@ -434,8 +434,8 @@ dps_results: {
 dps_results: {
  key: "TestAffliction-AllItems-MaleficRaiment"
  value: {
-  dps: 9135.06083
-  tps: 8202.48217
+  dps: 9135.04783
+  tps: 8202.469
  }
 }
 dps_results: {
@@ -448,8 +448,8 @@ dps_results: {
 dps_results: {
  key: "TestAffliction-AllItems-NevermeltingIceCrystal-50259"
  value: {
-  dps: 15612.36083
-  tps: 14516.32167
+  dps: 15618.9835
+  tps: 14522.92508
  }
 }
 dps_results: {
@@ -595,8 +595,8 @@ dps_results: {
 dps_results: {
  key: "TestAffliction-AllItems-SoulPreserver-37111"
  value: {
-  dps: 15058.61817
-  tps: 13967.39483
+  dps: 15061.1425
+  tps: 13969.90633
  }
 }
 dps_results: {
@@ -644,8 +644,8 @@ dps_results: {
 dps_results: {
  key: "TestAffliction-AllItems-TalismanofTrollDivinity-37734"
  value: {
-  dps: 14950.66
-  tps: 13862.12408
+  dps: 14948.97333
+  tps: 13860.39175
  }
 }
 dps_results: {
@@ -728,8 +728,8 @@ dps_results: {
 dps_results: {
  key: "TestAffliction-Average-Default"
  value: {
-  dps: 16074.60027
-  tps: 14953.24725
+  dps: 16074.32239
+  tps: 14952.9321
  }
 }
 dps_results: {
@@ -756,15 +756,15 @@ dps_results: {
 dps_results: {
  key: "TestAffliction-Settings-Orc-p4_affliction-Affliction Warlock-affliction-NoBuffs-LongMultiTarget"
  value: {
-  dps: 9626.8935
-  tps: 9116.84
+  dps: 9623.506
+  tps: 9113.55042
  }
 }
 dps_results: {
  key: "TestAffliction-Settings-Orc-p4_affliction-Affliction Warlock-affliction-NoBuffs-LongSingleTarget"
  value: {
-  dps: 9470.16467
-  tps: 8960.20817
+  dps: 9467.02767
+  tps: 8957.10467
  }
 }
 dps_results: {
@@ -784,8 +784,8 @@ dps_results: {
 dps_results: {
  key: "TestAffliction-Talents-DarkPact-Average"
  value: {
-  dps: 15766.83949
-  tps: 12879.9894
+  dps: 15766.87374
+  tps: 12880.01848
  }
 }
 ability_results: {
@@ -794,21 +794,21 @@ ability_results: {
   entries: {
    key: "pet:Felhunter|action|{OtherID: 3, Tag: 1}"
    value: {
-    casts: 151.896
-    hits: 143.589
-    crit_pct: 8.58422
-    amount_per_hit: 833.83939
-    amount: 119730.1635
+    casts: 151.9055
+    hits: 143.5975
+    crit_pct: 8.58441
+    amount_per_hit: 833.8409
+    amount: 119737.4685
    }
   }
   entries: {
    key: "pet:Felhunter|action|{SpellID: 54053}"
    value: {
-    casts: 121.024
-    hits: 117.402
-    crit_pct: 15.9384
-    amount_per_hit: 1548.33464
-    amount: 181777.5835
+    casts: 121.0315
+    hits: 117.4105
+    crit_pct: 15.93938
+    amount_per_hit: 1548.35355
+    amount: 181792.964
    }
   }
   entries: {
@@ -862,35 +862,35 @@ ability_results: {
   entries: {
    key: "pet:Felhunter|aura|{SpellID: 57724}"
    value: {
-    uptime_s: 241.02918
+    uptime_s: 241.04474
    }
   }
   entries: {
    key: "pet:Felhunter|aura|{SpellID: 70840}"
    value: {
-    uptime_s: 92.12154
+    uptime_s: 92.13114
    }
   }
   entries: {
    key: "pet:Infernal|action|{OtherID: 3, Tag: 1}"
    value: {
-    casts: 34.6265
-    hits: 32.673
-    crit_pct: 8.82533
-    amount_per_hit: 1518.32743
-    amount: 49608.312
+    casts: 34.6175
+    hits: 32.665
+    crit_pct: 8.82443
+    amount_per_hit: 1518.34936
+    amount: 49596.882
    }
   }
   entries: {
    key: "pet:Infernal|action|{SpellID: 20153}"
    value: {
-    casts: 1183.2035
+    casts: 1182.885
    }
   }
   entries: {
    key: "pet:Infernal|aura|{SpellID: 19483}"
    value: {
-    uptime_s: 57.40811
+    uptime_s: 57.39255
    }
   }
   entries: {
@@ -904,9 +904,9 @@ ability_results: {
    value: {
     casts: 1
     hits: 1
-    crit_pct: 50.15
-    amount_per_hit: 7825.3055
-    amount: 7825.3055
+    crit_pct: 50.2
+    amount_per_hit: 7828.6915
+    amount: 7828.6915
    }
   }
   entries: {
@@ -918,49 +918,49 @@ ability_results: {
   entries: {
    key: "player|action|{SpellID: 47809}"
    value: {
-    casts: 116.9685
-    hits: 116.9685
-    crit_pct: 56.17581
-    amount_per_hit: 13792.75843
-    amount: 1.613318264e+06
+    casts: 116.969
+    hits: 116.969
+    crit_pct: 56.17771
+    amount_per_hit: 13792.97696
+    amount: 1.613350722e+06
    }
   }
   entries: {
    key: "player|action|{SpellID: 47813}"
    value: {
-    casts: 3.0325
-    hits: 167.25
-    crit_pct: 66.51719
-    amount_per_hit: 7824.40927
-    amount: 1.308632451e+06
+    casts: 3.032
+    hits: 167.2485
+    crit_pct: 66.52048
+    amount_per_hit: 7824.42795
+    amount: 1.3086238375e+06
    }
   }
   entries: {
    key: "player|action|{SpellID: 47843}"
    value: {
-    casts: 18.547
-    hits: 92.067
-    crit_pct: 60.38103
-    amount_per_hit: 5333.27198
-    amount: 491018.351
+    casts: 18.546
+    hits: 92.063
+    crit_pct: 60.37605
+    amount_per_hit: 5333.08679
+    amount: 490979.9695
    }
   }
   entries: {
    key: "player|action|{SpellID: 47855}"
    value: {
     casts: 15.842
-    hits: 30.6765
-    amount_per_hit: 21582.79168
-    amount: 662084.509
+    hits: 30.6745
+    amount_per_hit: 21581.83851
+    amount: 662012.1055
    }
   }
   entries: {
    key: "player|action|{SpellID: 47864}"
    value: {
     casts: 11.45
-    hits: 137.219
-    amount_per_hit: 1492.92728
-    amount: 204857.9885
+    hits: 137.2185
+    amount_per_hit: 1492.90155
+    amount: 204853.7115
    }
   }
   entries: {
@@ -972,35 +972,35 @@ ability_results: {
   entries: {
    key: "player|action|{SpellID: 57946}"
    value: {
-    casts: 20.2685
+    casts: 20.268
    }
   }
   entries: {
    key: "player|action|{SpellID: 59164}"
    value: {
-    casts: 28.4305
-    hits: 28.4305
-    crit_pct: 51.25306
-    amount_per_hit: 6410.70525
-    amount: 182259.5555
+    casts: 28.432
+    hits: 28.432
+    crit_pct: 51.24332
+    amount_per_hit: 6410.11758
+    amount: 182252.463
    }
   }
   entries: {
    key: "player|aura|{ItemID: 40212}"
    value: {
-    uptime_s: 28.34726
+    uptime_s: 28.34731
    }
   }
   entries: {
    key: "player|aura|{ItemID: 50348}"
    value: {
-    uptime_s: 103.13155
+    uptime_s: 103.12548
    }
   }
   entries: {
    key: "player|aura|{SpellID: 1122}"
    value: {
-    uptime_s: 57.40973
+    uptime_s: 57.39417
    }
   }
   entries: {
@@ -1012,7 +1012,7 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 17941}"
    value: {
-    uptime_s: 19.77787
+    uptime_s: 19.77896
    }
   }
   entries: {
@@ -1030,7 +1030,7 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 33697}"
    value: {
-    uptime_s: 44.97613
+    uptime_s: 44.97612
    }
   }
   entries: {
@@ -1060,13 +1060,13 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 54758}"
    value: {
-    uptime_s: 59.95558
+    uptime_s: 59.95561
    }
   }
   entries: {
    key: "player|aura|{SpellID: 55637}"
    value: {
-    uptime_s: 75.01963
+    uptime_s: 75.01964
    }
   }
   entries: {
@@ -1090,31 +1090,31 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 63321}"
    value: {
-    uptime_s: 297.17901
+    uptime_s: 297.16794
    }
   }
   entries: {
    key: "player|aura|{SpellID: 64371}"
    value: {
-    uptime_s: 84.40629
+    uptime_s: 84.40557
    }
   }
   entries: {
    key: "player|aura|{SpellID: 70840}"
    value: {
-    uptime_s: 115.41479
+    uptime_s: 115.40662
    }
   }
   entries: {
    key: "player|aura|{SpellID: 71636}"
    value: {
-    uptime_s: 60.03373
+    uptime_s: 60.03376
    }
   }
   entries: {
    key: "player|aura|{SpellID: 72416}"
    value: {
-    uptime_s: 36.57585
+    uptime_s: 36.57272
    }
   }
   entries: {
@@ -1180,7 +1180,7 @@ ability_results: {
   entries: {
    key: "target0|aura|{SpellID: 32391}"
    value: {
-    uptime_s: 298.41756
+    uptime_s: 298.41628
    }
   }
   entries: {
@@ -1204,25 +1204,25 @@ ability_results: {
   entries: {
    key: "target0|aura|{SpellID: 47813}"
    value: {
-    uptime_s: 299.89843
+    uptime_s: 299.89853
    }
   }
   entries: {
    key: "target0|aura|{SpellID: 47843}"
    value: {
-    uptime_s: 276.63605
+    uptime_s: 276.62274
    }
   }
   entries: {
    key: "target0|aura|{SpellID: 47855}"
    value: {
-    uptime_s: 57.35171
+    uptime_s: 57.35136
    }
   }
   entries: {
    key: "target0|aura|{SpellID: 47864}"
    value: {
-    uptime_s: 274.53211
+    uptime_s: 274.53208
    }
   }
   entries: {
@@ -1264,7 +1264,7 @@ ability_results: {
   entries: {
    key: "target0|aura|{SpellID: 59164}"
    value: {
-    uptime_s: 296.68996
+    uptime_s: 296.68902
    }
   }
   entries: {
@@ -1290,8 +1290,8 @@ ability_results: {
     casts: 150.654
     hits: 142.41
     crit_pct: 8.58542
-    amount_per_hit: 833.95992
-    amount: 118764.232
+    amount_per_hit: 833.95991
+    amount: 118764.231
    }
   }
   entries: {
@@ -1300,8 +1300,8 @@ ability_results: {
     casts: 119.986
     hits: 116.4135
     crit_pct: 15.93587
-    amount_per_hit: 1547.39699
-    amount: 180137.9
+    amount_per_hit: 1547.39566
+    amount: 180137.745
    }
   }
   entries: {
@@ -1355,7 +1355,7 @@ ability_results: {
   entries: {
    key: "pet:Felhunter|aura|{SpellID: 57724}"
    value: {
-    uptime_s: 238.96226
+    uptime_s: 238.96241
    }
   }
   entries: {
@@ -1377,13 +1377,13 @@ ability_results: {
   entries: {
    key: "pet:Infernal|action|{SpellID: 20153}"
    value: {
-    casts: 1220.712
+    casts: 1220.7115
    }
   }
   entries: {
    key: "pet:Infernal|aura|{SpellID: 19483}"
    value: {
-    uptime_s: 59.23137
+    uptime_s: 59.23133
    }
   }
   entries: {
@@ -1413,9 +1413,9 @@ ability_results: {
    value: {
     casts: 118.008
     hits: 118.008
-    crit_pct: 56.19195
-    amount_per_hit: 13789.73774
-    amount: 1.627299371e+06
+    crit_pct: 56.19153
+    amount_per_hit: 13789.68614
+    amount: 1.6272932815e+06
    }
   }
   entries: {
@@ -1423,9 +1423,9 @@ ability_results: {
    value: {
     casts: 3.0485
     hits: 167.207
-    crit_pct: 66.5011
-    amount_per_hit: 7821.35022
-    amount: 1.3077845055e+06
+    crit_pct: 66.5014
+    amount_per_hit: 7821.37042
+    amount: 1.307787883e+06
    }
   }
   entries: {
@@ -1433,18 +1433,18 @@ ability_results: {
    value: {
     casts: 18.558
     hits: 92.094
-    crit_pct: 60.44693
-    amount_per_hit: 5331.78856
-    amount: 491025.736
+    crit_pct: 60.44639
+    amount_per_hit: 5331.73251
+    amount: 491020.574
    }
   }
   entries: {
    key: "player|action|{SpellID: 47855}"
    value: {
-    casts: 16.2885
-    hits: 30.477
-    amount_per_hit: 18297.41052
-    amount: 557650.1805
+    casts: 16.287
+    hits: 30.4775
+    amount_per_hit: 18297.56826
+    amount: 557664.1365
    }
   }
   entries: {
@@ -1452,8 +1452,8 @@ ability_results: {
    value: {
     casts: 11.442
     hits: 137.128
-    amount_per_hit: 1493.07394
-    amount: 204742.2435
+    amount_per_hit: 1493.07388
+    amount: 204742.2345
    }
   }
   entries: {
@@ -1465,13 +1465,13 @@ ability_results: {
   entries: {
    key: "player|action|{SpellID: 57946}"
    value: {
-    casts: 13.003
+    casts: 13.0025
    }
   }
   entries: {
    key: "player|action|{SpellID: 59092}"
    value: {
-    casts: 6.0405
+    casts: 6.041
    }
   }
   entries: {
@@ -1479,27 +1479,27 @@ ability_results: {
    value: {
     casts: 28.4495
     hits: 28.4495
-    crit_pct: 51.34888
-    amount_per_hit: 6417.62665
-    amount: 182578.2695
+    crit_pct: 51.35064
+    amount_per_hit: 6417.77674
+    amount: 182582.5395
    }
   }
   entries: {
    key: "player|aura|{ItemID: 40212}"
    value: {
-    uptime_s: 28.34748
+    uptime_s: 28.34749
    }
   }
   entries: {
    key: "player|aura|{ItemID: 50348}"
    value: {
-    uptime_s: 102.39114
+    uptime_s: 102.39113
    }
   }
   entries: {
    key: "player|aura|{SpellID: 1122}"
    value: {
-    uptime_s: 59.23318
+    uptime_s: 59.23315
    }
   }
   entries: {
@@ -1511,7 +1511,7 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 17941}"
    value: {
-    uptime_s: 19.7174
+    uptime_s: 19.71752
    }
   }
   entries: {
@@ -1529,7 +1529,7 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 33697}"
    value: {
-    uptime_s: 44.97604
+    uptime_s: 44.97605
    }
   }
   entries: {
@@ -1601,7 +1601,7 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 70840}"
    value: {
-    uptime_s: 115.47365
+    uptime_s: 115.47448
    }
   }
   entries: {
@@ -1709,19 +1709,19 @@ ability_results: {
   entries: {
    key: "target0|aura|{SpellID: 47843}"
    value: {
-    uptime_s: 276.75131
+    uptime_s: 276.75217
    }
   }
   entries: {
    key: "target0|aura|{SpellID: 47855}"
    value: {
-    uptime_s: 56.90504
+    uptime_s: 56.90494
    }
   }
   entries: {
    key: "target0|aura|{SpellID: 47864}"
    value: {
-    uptime_s: 274.34288
+    uptime_s: 274.34293
    }
   }
   entries: {
@@ -1763,7 +1763,7 @@ ability_results: {
   entries: {
    key: "target0|aura|{SpellID: 59164}"
    value: {
-    uptime_s: 296.71155
+    uptime_s: 296.71144
    }
   }
   entries: {

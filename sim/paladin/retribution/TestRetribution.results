@@ -1134,46 +1134,46 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-Settings-BloodElf-p1-Retribution Paladin SOR-default-FullBuffs-LongMultiTarget"
  value: {
-  dps: 49828.42267
-  tps: 34983.67109
+  dps: 49830.17867
+  tps: 34984.90029
   dtps: 9.61233
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-BloodElf-p1-Retribution Paladin SOR-default-FullBuffs-LongSingleTarget"
  value: {
-  dps: 7654.35033
-  tps: 5458.66858
+  dps: 7655.32583
+  tps: 5459.35143
   dtps: 10.69433
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-BloodElf-p1-Retribution Paladin SOR-default-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 8375.92667
-  tps: 5973.92923
+  dps: 8376.80667
+  tps: 5974.54523
   dtps: 53.47167
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-BloodElf-p1-Retribution Paladin SOR-default-NoBuffs-LongMultiTarget"
  value: {
-  dps: 22830.23617
-  tps: 16046.93467
+  dps: 22830.67717
+  tps: 16047.24337
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-BloodElf-p1-Retribution Paladin SOR-default-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2980.98517
-  tps: 2146.7939
+  dps: 2981.28983
+  tps: 2147.00717
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-BloodElf-p1-Retribution Paladin SOR-default-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4552.22667
-  tps: 3286.90996
+  dps: 4552.67833
+  tps: 3287.22612
  }
 }
 dps_results: {
@@ -1314,46 +1314,46 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-Settings-Draenei-p1-Retribution Paladin SOR-default-FullBuffs-LongMultiTarget"
  value: {
-  dps: 50110.5845
-  tps: 35178.6712
+  dps: 50110.65567
+  tps: 35178.72101
   dtps: 9.20817
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-Draenei-p1-Retribution Paladin SOR-default-FullBuffs-LongSingleTarget"
  value: {
-  dps: 7660.30633
-  tps: 5460.4053
+  dps: 7660.37733
+  tps: 5460.455
   dtps: 11.24
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-Draenei-p1-Retribution Paladin SOR-default-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 8407.7325
-  tps: 5992.62889
+  dps: 8408.0875
+  tps: 5992.87739
   dtps: 53.47167
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-Draenei-p1-Retribution Paladin SOR-default-NoBuffs-LongMultiTarget"
  value: {
-  dps: 22076.33633
-  tps: 15514.63244
+  dps: 22076.61117
+  tps: 15514.82482
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-Draenei-p1-Retribution Paladin SOR-default-NoBuffs-LongSingleTarget"
  value: {
-  dps: 3125.29417
-  tps: 2251.34319
+  dps: 3125.53167
+  tps: 2251.50944
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-Draenei-p1-Retribution Paladin SOR-default-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4577.19333
-  tps: 3301.39721
+  dps: 4577.63667
+  tps: 3301.70754
  }
 }
 dps_results: {
@@ -1494,46 +1494,46 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-Settings-Dwarf-p1-Retribution Paladin SOR-default-FullBuffs-LongMultiTarget"
  value: {
-  dps: 49571.25017
-  tps: 34800.9909
+  dps: 49571.835
+  tps: 34801.40028
   dtps: 10.47333
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-Dwarf-p1-Retribution Paladin SOR-default-FullBuffs-LongSingleTarget"
  value: {
-  dps: 7649.82217
-  tps: 5453.03349
+  dps: 7650.3445
+  tps: 5453.39912
   dtps: 11.24
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-Dwarf-p1-Retribution Paladin SOR-default-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 8386.57333
-  tps: 5977.75921
+  dps: 8387.3375
+  tps: 5978.29413
   dtps: 53.47167
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-Dwarf-p1-Retribution Paladin SOR-default-NoBuffs-LongMultiTarget"
  value: {
-  dps: 20888.85333
-  tps: 14680.45918
+  dps: 20889.265
+  tps: 14680.74735
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-Dwarf-p1-Retribution Paladin SOR-default-NoBuffs-LongSingleTarget"
  value: {
-  dps: 3024.717
-  tps: 2178.36949
+  dps: 3025.08667
+  tps: 2178.62826
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-Dwarf-p1-Retribution Paladin SOR-default-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4562.1925
-  tps: 3290.83079
+  dps: 4562.76083
+  tps: 3291.22863
  }
 }
 dps_results: {
@@ -1674,46 +1674,46 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-Settings-Human-p1-Retribution Paladin SOR-default-FullBuffs-LongMultiTarget"
  value: {
-  dps: 49633.41167
-  tps: 34844.59115
+  dps: 49634.84617
+  tps: 34845.5953
   dtps: 9.61233
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-Human-p1-Retribution Paladin SOR-default-FullBuffs-LongSingleTarget"
  value: {
-  dps: 7629.553
-  tps: 5438.7863
+  dps: 7630.3405
+  tps: 5439.33755
   dtps: 11.24
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-Human-p1-Retribution Paladin SOR-default-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 8380.24833
-  tps: 5973.33081
+  dps: 8381.04833
+  tps: 5973.89081
   dtps: 53.47167
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-Human-p1-Retribution Paladin SOR-default-NoBuffs-LongMultiTarget"
  value: {
-  dps: 21698.62383
-  tps: 15250.00604
+  dps: 21699.2215
+  tps: 15250.42441
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-Human-p1-Retribution Paladin SOR-default-NoBuffs-LongSingleTarget"
  value: {
-  dps: 3054.62267
-  tps: 2200.16108
+  dps: 3055.022
+  tps: 2200.44062
  }
 }
 dps_results: {
  key: "TestRetribution-Settings-Human-p1-Retribution Paladin SOR-default-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4555.845
-  tps: 3286.38754
+  dps: 4556.3225
+  tps: 3286.72179
  }
 }
 dps_results: {

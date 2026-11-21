@@ -932,16 +932,16 @@ dps_results: {
 dps_results: {
  key: "TestProtection-Average-Default"
  value: {
-  dps: 3637.46561
-  tps: 8944.79367
+  dps: 3641.11058
+  tps: 8963.76341
   dtps: 4.53647
  }
 }
 dps_results: {
  key: "TestProtection-GenericBoss"
  value: {
-  dps: 3518.5415
-  tps: 8645.926
+  dps: 3521.29917
+  tps: 8662.93389
   dtps: 1243.30383
  }
 }
@@ -1137,22 +1137,22 @@ dps_results: {
 dps_results: {
  key: "TestProtection-Settings-Human-p1-Protection Paladin SOR-default-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2561.62067
-  tps: 6406.1857
+  dps: 2562.79967
+  tps: 6409.22044
  }
 }
 dps_results: {
  key: "TestProtection-Settings-Human-p1-Protection Paladin SOR-default-NoBuffs-LongSingleTarget"
  value: {
-  dps: 1410.3925
-  tps: 3439.04922
+  dps: 1411.2655
+  tps: 3441.29632
  }
 }
 dps_results: {
  key: "TestProtection-Settings-Human-p1-Protection Paladin SOR-default-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 1591.2875
-  tps: 3909.66148
+  dps: 1592.19333
+  tps: 3911.99309
  }
 }
 dps_results: {
@@ -1200,8 +1200,8 @@ dps_results: {
 dps_results: {
  key: "TestProtection-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 3767.37083
-  tps: 9249.45142
+  dps: 3770.40083
+  tps: 9268.44473
   dtps: 4.79217
  }
 }
@@ -1250,7 +1250,7 @@ ability_results: {
    key: "player|action|{SpellID: 26017}"
    value: {
     casts: 31.9275
-    hits: 29.2195
+    hits: 29.2545
    }
   }
   entries: {
@@ -1308,9 +1308,9 @@ ability_results: {
    key: "player|action|{SpellID: 48819}"
    value: {
     casts: 32
-    hits: 231.2735
-    amount_per_hit: 467.6136
-    amount: 108146.6335
+    hits: 231.2585
+    amount_per_hit: 467.60849
+    amount: 108138.439
    }
   }
   entries: {
@@ -1338,9 +1338,9 @@ ability_results: {
    key: "player|action|{SpellID: 53307}"
    value: {
     casts: 57.342
-    hits: 52.5495
-    amount_per_hit: 165.83708
-    amount: 8714.6555
+    hits: 52.4795
+    amount_per_hit: 165.85493
+    amount: 8703.984
    }
   }
   entries: {
@@ -1364,9 +1364,9 @@ ability_results: {
    key: "player|action|{SpellID: 54043}"
    value: {
     casts: 57.342
-    hits: 52.4415
+    hits: 57.342
     amount_per_hit: 227
-    amount: 11904.2205
+    amount: 13016.634
    }
   }
   entries: {

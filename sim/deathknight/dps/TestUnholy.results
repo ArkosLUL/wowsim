@@ -46,1008 +46,1008 @@ character_stats_results: {
 dps_results: {
  key: "TestUnholy-AllItems-Althor'sAbacus-50359"
  value: {
-  dps: 11114.4905
-  tps: 6867.84863
+  dps: 11204.50217
+  tps: 6845.4186
   hps: 515.20267
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Althor'sAbacus-50366"
  value: {
-  dps: 11114.4905
-  tps: 6867.84863
+  dps: 11204.50217
+  tps: 6845.4186
   hps: 532.21833
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-AustereEarthsiegeDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Bandit'sInsignia-40371"
  value: {
-  dps: 11328.63917
-  tps: 7019.81237
+  dps: 11412.91567
+  tps: 6992.8206
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-BaubleofTrueBlood-50354"
  value: {
-  dps: 11114.51333
-  tps: 6867.8965
+  dps: 11204.53333
+  tps: 6845.47433
   hps: 484.043
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-BaubleofTrueBlood-50726"
  value: {
-  dps: 11114.51333
-  tps: 6867.8965
+  dps: 11204.53333
+  tps: 6845.47433
   hps: 484.043
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-BeamingEarthsiegeDiamond"
  value: {
-  dps: 11454.31683
-  tps: 7042.5656
+  dps: 11578.165
+  tps: 7047.37137
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Beast-tamer'sShoulders-30892"
  value: {
-  dps: 11171.51467
-  tps: 6823.2946
+  dps: 11288.21883
+  tps: 6834.89137
   hps: 373.2
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-BlessedBattlegearofUndeadSlaying"
  value: {
-  dps: 8733.88033
-  tps: 5321.60537
-  hps: 328.6
+  dps: 8818.442
+  tps: 5326.92033
+  hps: 328.05233
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-BlessedGarboftheUndeadSlayer"
  value: {
-  dps: 8598.44267
-  tps: 5277.5864
+  dps: 8688.2325
+  tps: 5290.036
   hps: 318.4
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-BlessedRegaliaofUndeadCleansing"
  value: {
-  dps: 8373.635
-  tps: 5114.87393
+  dps: 8399.35217
+  tps: 5071.5628
   hps: 316.4
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-BracingEarthsiegeDiamond"
  value: {
-  dps: 11425.0585
-  tps: 6879.6251
+  dps: 11546.26233
+  tps: 6883.69661
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Bryntroll,theBoneArbiter-50415"
  value: {
-  dps: 11601.6685
-  tps: 7160.20147
+  dps: 11726.36917
+  tps: 7166.01657
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Bryntroll,theBoneArbiter-50709"
  value: {
-  dps: 11601.6685
-  tps: 7160.20147
+  dps: 11726.36917
+  tps: 7166.01657
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-ChaoticSkyflareDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-CorpseTongueCoin-50349"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-CorpseTongueCoin-50352"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-CorrodedSkeletonKey-50356"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 480.6
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-DarkmoonCard:Berserker!-42989"
  value: {
-  dps: 11278.334
-  tps: 6997.79383
+  dps: 11380.228
+  tps: 6982.157
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-DarkmoonCard:Death-42990"
  value: {
-  dps: 11310.364
-  tps: 7022.3605
+  dps: 11416.87717
+  tps: 7013.46953
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-DarkmoonCard:Greatness-44255"
  value: {
-  dps: 11450.346
-  tps: 7028.05223
+  dps: 11538.58583
+  tps: 7003.3818
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-DarkrunedBattlegear"
  value: {
-  dps: 9652.58517
-  tps: 5950.60167
+  dps: 9712.29533
+  tps: 5906.36307
   hps: 357.2
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-DarkrunedPlate"
  value: {
-  dps: 8621.662
-  tps: 5213.25497
+  dps: 8703.2335
+  tps: 5210.25177
   hps: 370.781
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-DeadlyGladiator'sSigilofStrife-42620"
  value: {
-  dps: 11205.88733
-  tps: 6933.42187
+  dps: 11325.47883
+  tps: 6939.42257
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-DeathKnight'sAnguish-38212"
  value: {
-  dps: 11245.89133
-  tps: 6972.79797
+  dps: 11345.741
+  tps: 6954.65113
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Deathbringer'sWill-50362"
  value: {
-  dps: 11761.40017
-  tps: 7263.7613
+  dps: 11873.95783
+  tps: 7268.71997
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Deathbringer'sWill-50363"
  value: {
-  dps: 11852.10583
-  tps: 7341.6094
+  dps: 11910.6215
+  tps: 7293.2234
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Defender'sCode-40257"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-DestructiveSkyflareDiamond"
  value: {
-  dps: 11460.228
-  tps: 7047.9592
+  dps: 11583.917
+  tps: 7051.9727
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-DislodgedForeignObject-50348"
  value: {
-  dps: 11471.024
-  tps: 7063.15803
+  dps: 11545.7535
+  tps: 7060.1589
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-DislodgedForeignObject-50353"
  value: {
-  dps: 11406.05583
-  tps: 7019.7892
+  dps: 11491.7115
+  tps: 6998.04997
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-EffulgentSkyflareDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-EmberSkyflareDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-EnigmaticSkyflareDiamond"
  value: {
-  dps: 11454.31683
-  tps: 7042.5656
+  dps: 11578.165
+  tps: 7047.37137
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-EnigmaticStarflareDiamond"
  value: {
-  dps: 11448.7395
-  tps: 7037.85827
+  dps: 11571.97533
+  tps: 7042.5015
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-EphemeralSnowflake-50260"
  value: {
-  dps: 11288.844
-  tps: 6970.4527
+  dps: 11394.08367
+  tps: 6965.81567
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-EssenceofGossamer-37220"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 400.6
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-EternalEarthsiegeDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-ExtractofNecromanticPower-40373"
  value: {
-  dps: 11301.39333
-  tps: 7013.79623
+  dps: 11396.2355
+  tps: 6997.9474
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-EyeoftheBroodmother-45308"
  value: {
-  dps: 11251.49833
-  tps: 6975.98357
+  dps: 11354.15067
+  tps: 6961.44553
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Figurine-SapphireOwl-42413"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-ForethoughtTalisman-40258"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-ForgeEmber-37660"
  value: {
-  dps: 11228.23533
-  tps: 6959.43583
+  dps: 11331.36333
+  tps: 6944.88207
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-ForlornSkyflareDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-ForlornStarflareDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-FuriousGladiator'sSigilofStrife-42621"
  value: {
-  dps: 11224.92567
-  tps: 6945.888
+  dps: 11344.582
+  tps: 6951.90017
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-FuryoftheFiveFlights-40431"
  value: {
-  dps: 11376.94417
-  tps: 7052.90463
+  dps: 11466.26267
+  tps: 7029.91087
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-FuturesightRune-38763"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-GlowingTwilightScale-54573"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-GlowingTwilightScale-54589"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-GnomishLightningGenerator-41121"
  value: {
-  dps: 11288.63017
-  tps: 7002.98423
+  dps: 11379.628
+  tps: 6983.67647
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-HatefulGladiator'sSigilofStrife-42619"
  value: {
-  dps: 11168.635
-  tps: 6905.92587
+  dps: 11288.238
+  tps: 6911.88137
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-IllustrationoftheDragonSoul-40432"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-ImpassiveSkyflareDiamond"
  value: {
-  dps: 11454.31683
-  tps: 7042.5656
+  dps: 11578.165
+  tps: 7047.37137
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-ImpassiveStarflareDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-IncisorFragment-37723"
  value: {
-  dps: 11349.47517
-  tps: 7021.58343
+  dps: 11442.21533
+  tps: 6998.59727
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-InsightfulEarthsiegeDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-InvigoratingEarthsiegeDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-LastWord-50179"
  value: {
-  dps: 11601.6685
-  tps: 7160.20147
+  dps: 11726.36917
+  tps: 7166.01657
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-LastWord-50708"
  value: {
-  dps: 11601.6685
-  tps: 7160.20147
+  dps: 11726.36917
+  tps: 7166.01657
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Lavanthor'sTalisman-37872"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-MajesticDragonFigurine-40430"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-MeteoriteWhetstone-37390"
  value: {
-  dps: 11408.71267
-  tps: 7064.2488
+  dps: 11548.81083
+  tps: 7076.63997
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-NevermeltingIceCrystal-50259"
  value: {
-  dps: 11271.72067
-  tps: 6991.7757
+  dps: 11363.98433
+  tps: 6970.25633
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-OfferingofSacrifice-37638"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-PersistentEarthshatterDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-PersistentEarthsiegeDiamond"
  value: {
-  dps: 11460.25283
-  tps: 7041.49787
+  dps: 11581.35567
+  tps: 7045.6235
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-PetrifiedScarab-21685"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-PetrifiedTwilightScale-54571"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-PetrifiedTwilightScale-54591"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-PowerfulEarthshatterDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-PowerfulEarthsiegeDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-PurifiedShardoftheGods"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-ReignoftheDead-47316"
  value: {
-  dps: 11196.67183
-  tps: 6934.2608
+  dps: 11286.275
+  tps: 6914.51143
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-ReignoftheDead-47477"
  value: {
-  dps: 11207.208
-  tps: 6942.68973
+  dps: 11296.85017
+  tps: 6922.97157
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-RelentlessEarthsiegeDiamond"
  value: {
-  dps: 11601.6685
-  tps: 7160.20147
+  dps: 11726.36917
+  tps: 7166.01657
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-RelentlessGladiator'sSigilofStrife-42622"
  value: {
-  dps: 11246.22133
-  tps: 6960.39347
+  dps: 11365.91683
+  tps: 6966.4487
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-RevitalizingSkyflareDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-RuneofRepulsion-40372"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SavageGladiator'sSigilofStrife-42618"
  value: {
-  dps: 11162.56467
-  tps: 6902.0556
+  dps: 11282.174
+  tps: 6907.99857
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-ScourgeborneBattlegear"
  value: {
-  dps: 9347.52117
-  tps: 5778.93453
-  hps: 344
+  dps: 9412.7445
+  tps: 5765.35283
+  hps: 340.84667
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-ScourgebornePlate"
  value: {
-  dps: 8593.20583
-  tps: 5206.75037
+  dps: 8695.92867
+  tps: 5218.16443
   hps: 355.6
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Scourgelord'sBattlegear"
  value: {
-  dps: 11392.233
-  tps: 7080.97993
+  dps: 11468.77067
+  tps: 7054.92557
   hps: 404
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Scourgelord'sPlate"
  value: {
-  dps: 9495.0045
-  tps: 5720.56707
+  dps: 9592.512
+  tps: 5720.7866
   hps: 429.4
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SealofthePantheon-36993"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Shadowmourne-49623"
  value: {
-  dps: 11601.6685
-  tps: 7160.20147
+  dps: 11726.36917
+  tps: 7166.01657
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-ShinyShardoftheGods"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SigilofDeflection-45144"
  value: {
-  dps: 11112.86183
-  tps: 6870.1652
+  dps: 11232.65317
+  tps: 6876.2383
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SigilofHauntedDreams-40715"
  value: {
-  dps: 11151.4575
-  tps: 6902.68653
+  dps: 11271.62067
+  tps: 6906.8119
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SigilofInsolence-47672"
  value: {
-  dps: 11112.86183
-  tps: 6870.1652
+  dps: 11232.65317
+  tps: 6876.2383
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SigiloftheBoneGryphon-50462"
  value: {
-  dps: 11112.86183
-  tps: 6870.1652
+  dps: 11232.65317
+  tps: 6876.2383
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SigiloftheHangedMan-50459"
  value: {
-  dps: 11653.3025
-  tps: 7204.9752
+  dps: 11778.215
+  tps: 7211.00137
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SigiloftheUnfalteringKnight-40714"
  value: {
-  dps: 11112.86183
-  tps: 6870.1652
+  dps: 11232.65317
+  tps: 6876.2383
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Sindragosa'sFlawlessFang-50361"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 416.6
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SliverofPureIce-50339"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SliverofPureIce-50346"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SoulPreserver-37111"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SouloftheDead-40382"
  value: {
-  dps: 11261.54183
-  tps: 6984.39117
+  dps: 11364.23817
+  tps: 6970.21273
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SparkofLife-37657"
  value: {
-  dps: 11222.4085
-  tps: 6867.32863
+  dps: 11343.695
+  tps: 6873.75803
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SphereofRedDragon'sBlood-37166"
  value: {
-  dps: 11308.988
-  tps: 6980.72127
+  dps: 11420.57833
+  tps: 6979.89447
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-StormshroudArmor"
  value: {
-  dps: 8336.86183
-  tps: 5099.5338
+  dps: 8361.392
+  tps: 5053.9427
   hps: 302.2
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SwiftSkyflareDiamond"
  value: {
-  dps: 11460.25283
-  tps: 7041.49787
+  dps: 11581.35567
+  tps: 7045.6235
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SwiftStarflareDiamond"
  value: {
-  dps: 11454.21867
-  tps: 7037.3768
+  dps: 11575.34933
+  tps: 7041.52057
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-SwiftWindfireDiamond"
  value: {
-  dps: 11441.67733
-  tps: 7028.57227
+  dps: 11562.80317
+  tps: 7032.72963
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-TalismanofTrollDivinity-37734"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-TearsoftheVanquished-47215"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Thassarian'sBattlegear"
  value: {
-  dps: 9830.04917
-  tps: 6033.31047
+  dps: 9913.27233
+  tps: 6028.9567
   hps: 360.4
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Thassarian'sPlate"
  value: {
-  dps: 8722.0785
-  tps: 5279.9638
+  dps: 8775.8395
+  tps: 5253.19423
   hps: 372.2
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-TheGeneral'sHeart-45507"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-TheTwinBladesofAzzinoth"
  value: {
-  dps: 10164.1105
-  tps: 6241.344
+  dps: 10262.32767
+  tps: 6257.6388
   hps: 375.6
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-ThunderingSkyflareDiamond"
  value: {
-  dps: 11505.98267
-  tps: 7051.6251
+  dps: 11622.23633
+  tps: 7066.13657
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-TinyAbominationinaJar-50351"
  value: {
-  dps: 11377.5145
-  tps: 7073.02827
+  dps: 11534.36883
+  tps: 7107.15313
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-TinyAbominationinaJar-50706"
  value: {
-  dps: 11393.466
-  tps: 7078.08267
+  dps: 11515.6675
+  tps: 7092.86013
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-TirelessSkyflareDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-TirelessStarflareDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-TomeofArcanePhenomena-36972"
  value: {
-  dps: 11210.39517
-  tps: 6915.13993
+  dps: 11363.14267
+  tps: 6952.46367
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-TrenchantEarthshatterDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-TrenchantEarthsiegeDiamond"
  value: {
-  dps: 11425.0585
-  tps: 7017.01293
+  dps: 11546.26233
+  tps: 7021.16483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-UndeadSlayer'sBlessedArmor"
  value: {
-  dps: 8656.15783
-  tps: 5319.5742
+  dps: 8696.018
+  tps: 5293.18747
   hps: 323.4
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-Val'anyr,HammerofAncientKings-46017"
  value: {
-  dps: 10666.62733
-  tps: 6515.8708
-  hps: 397.968
+  dps: 10766.53733
+  tps: 6502.9785
+  hps: 397.728
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-WingedTalisman-37844"
  value: {
-  dps: 11114.558
-  tps: 6867.93943
+  dps: 11204.57667
+  tps: 6845.51247
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-AllItems-WrathfulGladiator'sSigilofStrife-51417"
  value: {
-  dps: 11271.07983
-  tps: 6977.5868
+  dps: 11390.659
+  tps: 6983.5995
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-Average-Default"
  value: {
-  dps: 11643.88369
-  tps: 7192.427
-  hps: 385.85948
+  dps: 11754.35412
+  tps: 7191.88182
+  hps: 385.88553
  }
 }
 dps_results: {
  key: "TestUnholy-Settings-Human-p3_uh_dw-Basic-uh_2h_ss-FullBuffs-LongMultiTarget"
  value: {
-  dps: 15789.60083
-  tps: 10635.25627
+  dps: 15935.55933
+  tps: 10658.5379
   hps: 385.6
  }
 }
 dps_results: {
  key: "TestUnholy-Settings-Human-p3_uh_dw-Basic-uh_2h_ss-FullBuffs-LongSingleTarget"
  value: {
-  dps: 11409.39833
-  tps: 7128.54093
+  dps: 11528.6075
+  tps: 7134.1071
   hps: 385.6
  }
 }
 dps_results: {
  key: "TestUnholy-Settings-Human-p3_uh_dw-Basic-uh_2h_ss-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 15300.49667
-  tps: 7109.0245
+  dps: 15735.37833
+  tps: 7164.52217
   hps: 642.66667
  }
 }
@@ -1078,24 +1078,24 @@ dps_results: {
 dps_results: {
  key: "TestUnholy-Settings-Human-p3_uh_dw-Basic-uh_dnd_aoe-FullBuffs-LongMultiTarget"
  value: {
-  dps: 63938.98817
-  tps: 64689.78138
-  hps: 363.74933
+  dps: 64444.957
+  tps: 65311.8988
+  hps: 364.71333
  }
 }
 dps_results: {
  key: "TestUnholy-Settings-Human-p3_uh_dw-Basic-uh_dnd_aoe-FullBuffs-LongSingleTarget"
  value: {
-  dps: 11736.70833
-  tps: 8320.08744
-  hps: 377.56667
+  dps: 11834.43117
+  tps: 8323.1635
+  hps: 377.24533
  }
 }
 dps_results: {
  key: "TestUnholy-Settings-Human-p3_uh_dw-Basic-uh_dnd_aoe-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 15395.93333
-  tps: 8293.78668
+  dps: 15735.5775
+  tps: 8313.73408
   hps: 600.89333
  }
 }
@@ -1126,24 +1126,24 @@ dps_results: {
 dps_results: {
  key: "TestUnholy-Settings-Human-p3_uh_dw-Basic-unholy_dw_ss-FullBuffs-LongMultiTarget"
  value: {
-  dps: 39043.05717
-  tps: 45922.52296
-  hps: 362.464
+  dps: 38903.66233
+  tps: 45666.91681
+  hps: 362.78533
  }
 }
 dps_results: {
  key: "TestUnholy-Settings-Human-p3_uh_dw-Basic-unholy_dw_ss-FullBuffs-LongSingleTarget"
  value: {
-  dps: 11961.9805
-  tps: 8461.7801
-  hps: 362.464
+  dps: 11989.7345
+  tps: 8398.2061
+  hps: 362.78533
  }
 }
 dps_results: {
  key: "TestUnholy-Settings-Human-p3_uh_dw-Basic-unholy_dw_ss-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 15701.58417
-  tps: 8370.04098
+  dps: 15893.075
+  tps: 8261.09655
   hps: 526.98667
  }
 }
@@ -1174,24 +1174,24 @@ dps_results: {
 dps_results: {
  key: "TestUnholy-Settings-Orc-p3_uh_dw-Basic-uh_2h_ss-FullBuffs-LongMultiTarget"
  value: {
-  dps: 15999.01517
-  tps: 10681.186
+  dps: 16149.23983
+  tps: 10703.35483
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-Settings-Orc-p3_uh_dw-Basic-uh_2h_ss-FullBuffs-LongSingleTarget"
  value: {
-  dps: 11601.6685
-  tps: 7160.20147
+  dps: 11726.36917
+  tps: 7166.01657
   hps: 385.8
  }
 }
 dps_results: {
  key: "TestUnholy-Settings-Orc-p3_uh_dw-Basic-uh_2h_ss-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 15752.185
-  tps: 7162.5085
+  dps: 16207.59583
+  tps: 7219.97483
   hps: 643
  }
 }
@@ -1222,24 +1222,24 @@ dps_results: {
 dps_results: {
  key: "TestUnholy-Settings-Orc-p3_uh_dw-Basic-uh_dnd_aoe-FullBuffs-LongMultiTarget"
  value: {
-  dps: 64411.90917
-  tps: 65020.38698
-  hps: 363.938
+  dps: 64941.67183
+  tps: 65658.14378
+  hps: 364.9025
  }
 }
 dps_results: {
  key: "TestUnholy-Settings-Orc-p3_uh_dw-Basic-uh_dnd_aoe-FullBuffs-LongSingleTarget"
  value: {
-  dps: 11929.47583
-  tps: 8360.721
-  hps: 377.7625
+  dps: 12032.6665
+  tps: 8364.08846
+  hps: 377.441
  }
 }
 dps_results: {
  key: "TestUnholy-Settings-Orc-p3_uh_dw-Basic-uh_dnd_aoe-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 15841.45583
-  tps: 8362.11161
+  dps: 16197.93583
+  tps: 8382.32295
   hps: 601.205
  }
 }
@@ -1270,24 +1270,24 @@ dps_results: {
 dps_results: {
  key: "TestUnholy-Settings-Orc-p3_uh_dw-Basic-unholy_dw_ss-FullBuffs-LongMultiTarget"
  value: {
-  dps: 39381.71783
-  tps: 46167.52616
-  hps: 362.652
+  dps: 39250.94683
+  tps: 45913.56859
+  hps: 362.9735
  }
 }
 dps_results: {
  key: "TestUnholy-Settings-Orc-p3_uh_dw-Basic-unholy_dw_ss-FullBuffs-LongSingleTarget"
  value: {
-  dps: 12156.05433
-  tps: 8501.88836
-  hps: 362.652
+  dps: 12190.93983
+  tps: 8439.67589
+  hps: 362.9735
  }
 }
 dps_results: {
  key: "TestUnholy-Settings-Orc-p3_uh_dw-Basic-unholy_dw_ss-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 16146.18917
-  tps: 8430.17151
+  dps: 16361.93667
+  tps: 8327.35288
   hps: 527.26
  }
 }
@@ -1318,9 +1318,9 @@ dps_results: {
 dps_results: {
  key: "TestUnholy-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 11147.80183
-  tps: 6838.27627
-  hps: 378.727
+  dps: 11253.12333
+  tps: 6850.06447
+  hps: 380.3345
  }
 }
 ability_results: {
@@ -1329,11 +1329,11 @@ ability_results: {
   entries: {
    key: "pet:Army of the Dead|action|{OtherID: 3, Tag: 1}"
    value: {
-    casts: 679.7965
-    hits: 625.418
-    crit_pct: 8.91516
-    amount_per_hit: 149.46505
-    amount: 93478.1355
+    casts: 679.744
+    hits: 625.3445
+    crit_pct: 8.88614
+    amount_per_hit: 149.44378
+    amount: 93453.848
    }
   }
   entries: {
@@ -1351,11 +1351,11 @@ ability_results: {
   entries: {
    key: "pet:Gargoyle|action|{SpellID: 51963}"
    value: {
-    casts: 53.677
-    hits: 53.677
-    crit_pct: 16.08696
-    amount_per_hit: 6182.99667
-    amount: 331884.7125
+    casts: 53.667
+    hits: 53.667
+    crit_pct: 16.06294
+    amount_per_hit: 6189.63474
+    amount: 332179.1275
    }
   }
   entries: {
@@ -1373,21 +1373,27 @@ ability_results: {
   entries: {
    key: "pet:Ghoul|action|{OtherID: 3, Tag: 1}"
    value: {
-    casts: 399.5215
-    hits: 367.6
-    crit_pct: 8.93934
-    amount_per_hit: 975.89459
-    amount: 358738.853
+    casts: 436.021
+    hits: 401.218
+    crit_pct: 8.88806
+    amount_per_hit: 976.21772
+    amount: 391676.1225
    }
   }
   entries: {
    key: "pet:Ghoul|action|{SpellID: 47468}"
    value: {
     casts: 76.19
-    hits: 70.061
-    crit_pct: 8.15218
-    amount_per_hit: 1548.57694
-    amount: 108494.849
+    hits: 70.1565
+    crit_pct: 8.20451
+    amount_per_hit: 1549.48291
+    amount: 108706.298
+   }
+  }
+  entries: {
+   key: "pet:Ghoul|aura|{SpellID: 2825, Tag: -1}"
+   value: {
+    uptime_s: 39.99962
    }
   }
   entries: {
@@ -1421,9 +1427,15 @@ ability_results: {
    }
   }
   entries: {
+   key: "pet:Ghoul|aura|{SpellID: 57724}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
    key: "pet:Ghoul|aura|{SpellID: 63560}"
    value: {
-    uptime_s: 171.99113
+    uptime_s: 171.99096
    }
   }
   entries: {
@@ -1435,21 +1447,21 @@ ability_results: {
   entries: {
    key: "player|action|{OtherID: 3, Tag: 1}"
    value: {
-    casts: 232.206
-    hits: 203.478
-    crit_pct: 45.92118
-    amount_per_hit: 2823.56271
-    amount: 574532.894
+    casts: 232.1825
+    hits: 203.2595
+    crit_pct: 45.835
+    amount_per_hit: 2821.38384
+    amount: 573473.0695
    }
   }
   entries: {
    key: "player|action|{OtherID: 3, Tag: 2}"
    value: {
-    casts: 229.8045
-    hits: 201.226
-    crit_pct: 45.8487
-    amount_per_hit: 1769.421
-    amount: 356053.5095
+    casts: 229.772
+    hits: 201.3055
+    crit_pct: 45.93367
+    amount_per_hit: 1771.22349
+    amount: 356557.031
    }
   }
   entries: {
@@ -1479,11 +1491,11 @@ ability_results: {
   entries: {
    key: "player|action|{SpellID: 47632}"
    value: {
-    casts: 51.546
-    hits: 51.546
-    crit_pct: 35.99503
-    amount_per_hit: 6346.99468
-    amount: 327162.188
+    casts: 51.543
+    hits: 51.543
+    crit_pct: 35.969
+    amount_per_hit: 6343.95421
+    amount: 326986.432
    }
   }
   entries: {
@@ -1513,8 +1525,8 @@ ability_results: {
   entries: {
    key: "player|action|{SpellID: 49895}"
    value: {
-    casts: 51.546
-    hits: 51.546
+    casts: 51.543
+    hits: 51.543
    }
   }
   entries: {
@@ -1522,74 +1534,74 @@ ability_results: {
    value: {
     casts: 29.459
     hits: 29.459
-    crit_pct: 36.02974
-    amount_per_hit: 3520.06092
-    amount: 103697.4745
+    crit_pct: 36.08405
+    amount_per_hit: 3521.15107
+    amount: 103729.5895
    }
   }
   entries: {
    key: "player|action|{SpellID: 49921, Tag: 1}"
    value: {
-    casts: 28.601
-    hits: 28.601
-    crit_pct: 46.31132
-    amount_per_hit: 1972.51577
-    amount: 56415.9235
+    casts: 28.6015
+    hits: 28.6015
+    crit_pct: 46.13744
+    amount_per_hit: 1970.695
+    amount: 56364.833
    }
   }
   entries: {
    key: "player|action|{SpellID: 49930, Tag: 1}"
    value: {
-    casts: 54.807
-    hits: 54.807
-    crit_pct: 40.36528
-    amount_per_hit: 2167.7376
-    amount: 118807.1945
+    casts: 54.7965
+    hits: 54.7965
+    crit_pct: 40.394
+    amount_per_hit: 2168.47421
+    amount: 118824.797
    }
   }
   entries: {
    key: "player|action|{SpellID: 50463, Tag: 1}"
    value: {
-    casts: 60.9245
-    hits: 60.9245
-    amount_per_hit: 1244.76007
-    amount: 75836.385
+    casts: 60.8615
+    hits: 60.8615
+    amount_per_hit: 1244.99262
+    amount: 75772.1185
    }
   }
   entries: {
    key: "player|action|{SpellID: 50463, Tag: 2}"
    value: {
-    casts: 60.1545
-    hits: 60.1545
-    amount_per_hit: 1246.79879
-    amount: 75000.558
+    casts: 60.187
+    hits: 60.187
+    amount_per_hit: 1247.77013
+    amount: 75099.541
    }
   }
   entries: {
    key: "player|action|{SpellID: 50526}"
    value: {
-    casts: 69.6095
-    hits: 69.6095
-    amount_per_hit: 2204.87933
-    amount: 153480.548
+    casts: 69.632
+    hits: 69.632
+    amount_per_hit: 2205.90838
+    amount: 153601.8125
    }
   }
   entries: {
    key: "player|action|{SpellID: 50536}"
    value: {
-    casts: 51.044
-    hits: 51.044
-    amount_per_hit: 764.61009
-    amount: 39028.7575
+    casts: 51.031
+    hits: 51.031
+    amount_per_hit: 765.23431
+    amount: 39050.672
    }
   }
   entries: {
    key: "player|action|{SpellID: 51460}"
    value: {
-    casts: 404.704
-    hits: 404.704
-    amount_per_hit: 442.98879
-    amount: 179279.334
+    casts: 404.565
+    hits: 404.565
+    amount_per_hit: 442.89067
+    amount: 179178.0635
    }
   }
   entries: {
@@ -1601,40 +1613,40 @@ ability_results: {
   entries: {
    key: "player|action|{SpellID: 55078}"
    value: {
-    casts: 28.601
-    hits: 88.6455
-    crit_pct: 40.42619
-    amount_per_hit: 2243.3789
-    amount: 198865.444
+    casts: 28.6015
+    hits: 88.6615
+    crit_pct: 40.43074
+    amount_per_hit: 2244.05286
+    amount: 198961.0925
    }
   }
   entries: {
    key: "player|action|{SpellID: 55095}"
    value: {
     casts: 29.459
-    hits: 88.215
-    crit_pct: 40.0051
-    amount_per_hit: 2216.33643
-    amount: 195514.118
+    hits: 88.2
+    crit_pct: 39.99717
+    amount_per_hit: 2216.6382
+    amount: 195507.489
    }
   }
   entries: {
    key: "player|action|{SpellID: 55271, Tag: 1}"
    value: {
-    casts: 30.29
-    hits: 30.29
-    crit_pct: 46.24133
-    amount_per_hit: 3197.71283
-    amount: 96858.7215
+    casts: 30.288
+    hits: 30.288
+    crit_pct: 46.43093
+    amount_per_hit: 3203.39725
+    amount: 97024.496
    }
   }
   entries: {
    key: "player|action|{SpellID: 55271, Tag: 2}"
    value: {
-    casts: 30.2735
-    hits: 30.2735
-    amount_per_hit: 1621.75102
-    amount: 49096.0795
+    casts: 30.276
+    hits: 30.276
+    amount_per_hit: 1624.91011
+    amount: 49195.7785
    }
   }
   entries: {
@@ -1648,20 +1660,20 @@ ability_results: {
    value: {
     casts: 6
     hits: 6
-    amount_per_hit: 19286.30275
-    amount: 115717.8165
+    amount_per_hit: 19287.58875
+    amount: 115725.5325
    }
   }
   entries: {
    key: "player|aura|{ItemID: 40211}"
    value: {
-    uptime_s: 29.00108
+    uptime_s: 29.0008
    }
   }
   entries: {
    key: "player|aura|{SpellID: 16190, Tag: -1}"
    value: {
-    uptime_s: 11.99976
+    uptime_s: 11.99982
    }
   }
   entries: {
@@ -1673,7 +1685,7 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 33697}"
    value: {
-    uptime_s: 44.9998
+    uptime_s: 44.99986
    }
   }
   entries: {
@@ -1685,7 +1697,7 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 45529}"
    value: {
-    uptime_s: 100.01773
+    uptime_s: 100.01751
    }
   }
   entries: {
@@ -1703,13 +1715,13 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 48265}"
    value: {
-    uptime_s: 82.71378
+    uptime_s: 82.21865
    }
   }
   entries: {
    key: "player|aura|{SpellID: 48266}"
    value: {
-    uptime_s: 217.20983
+    uptime_s: 217.70495
    }
   }
   entries: {
@@ -1721,7 +1733,7 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 49206}"
    value: {
-    uptime_s: 59.99952
+    uptime_s: 59.99911
    }
   }
   entries: {
@@ -1745,13 +1757,13 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 53365}"
    value: {
-    uptime_s: 266.39108
+    uptime_s: 266.53384
    }
   }
   entries: {
    key: "player|aura|{SpellID: 54758}"
    value: {
-    uptime_s: 60.00089
+    uptime_s: 59.99974
    }
   }
   entries: {
@@ -1769,13 +1781,13 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 63560}"
    value: {
-    uptime_s: 343.98104
+    uptime_s: 343.98035
    }
   }
   entries: {
    key: "player|aura|{SpellID: 64772}"
    value: {
-    uptime_s: 65.13882
+    uptime_s: 65.13102
    }
   }
   entries: {
@@ -1787,19 +1799,19 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 67117}"
    value: {
-    uptime_s: 87.56918
+    uptime_s: 87.59565
    }
   }
   entries: {
    key: "player|aura|{SpellID: 67383}"
    value: {
-    uptime_s: 273.19411
+    uptime_s: 273.05808
    }
   }
   entries: {
    key: "player|aura|{SpellID: 67773}"
    value: {
-    uptime_s: 105.04475
+    uptime_s: 105.04546
    }
   }
   entries: {
@@ -1901,13 +1913,13 @@ ability_results: {
   entries: {
    key: "target0|aura|{SpellID: 50536}"
    value: {
-    uptime_s: 278.28588
+    uptime_s: 278.32765
    }
   }
   entries: {
    key: "target0|aura|{SpellID: 51161}"
    value: {
-    uptime_s: 599.62127
+    uptime_s: 599.62184
    }
   }
   entries: {
@@ -1919,13 +1931,13 @@ ability_results: {
   entries: {
    key: "target0|aura|{SpellID: 55078}"
    value: {
-    uptime_s: 298.00337
+    uptime_s: 297.99814
    }
   }
   entries: {
    key: "target0|aura|{SpellID: 55095}"
    value: {
-    uptime_s: 598.59721
+    uptime_s: 598.60142
    }
   }
   entries: {
