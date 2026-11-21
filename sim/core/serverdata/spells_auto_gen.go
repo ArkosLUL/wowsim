@@ -6991,7 +6991,7 @@ var spells = []Spell{
 	// Retribution Aura (Rank 7)
 	{
 		ID: 54043, Family: 10, FamilyFlags: [3]uint32{0x8, 0, 0x20}, SchoolMask: 2, DmgClass: DmgClassMagic, Flags: FlagBinary | FlagHasteGCD | FlagPositive,
-		Attributes: [8]uint32{0x9050000, 0, 0x11, 0x110000, 0x300000, 0, 0x40000000, 0x4}, AttributesCu: 0x100000,
+		Attributes: [8]uint32{0x9050000, 0, 0x11, 0x110000, 0x300000, 0, 0x40000000, 0x2000004}, AttributesCu: 0x100000,
 		GCDMs: 1500, GCDCategory: 133, DurationMs: -1, MaxDurationMs: -1,
 		ProcChance: 101, SpellLevel: 76, BaseLevel: 76,
 		Effects: [3]Effect{
@@ -7961,9 +7961,9 @@ var spells = []Spell{
 		ID: 57946, Family: 5, FamilyFlags: [3]uint32{0x40000}, SchoolMask: 32, DmgClass: DmgClassMagic, Flags: FlagBinary | FlagResetsAutoAttack | FlagHasteGCD | FlagPositive,
 		Attributes: [8]uint32{0x10000, 0x400, 0x2000000}, AttributesCu: 0x100000,
 		GCDMs: 1500, GCDCategory: 133,
-		ProcChance: 101, PowerType: -2, SpellLevel: 6, BaseLevel: 6, MaxLevel: 16,
+		ProcChance: 101, PowerType: -2, SpellLevel: 80, BaseLevel: 80, MaxLevel: 90,
 		Effects: [3]Effect{
-			{Effect: 3, BasePoints: 1999, DieSides: 1, DamageMultiplier: 1},
+			{Effect: 3, BasePoints: 1999, DieSides: 1, PointsPerLevel: 4, DamageMultiplier: 1},
 		},
 	},
 	// Water Shield (Rank 9)
@@ -10663,7 +10663,7 @@ var spells = []Spell{
 	// Rising Anger
 	{
 		ID: 66636, SchoolMask: 1, Flags: FlagBinary | FlagPositive,
-		Attributes: [8]uint32{0, 0, 0, 0, 0x1}, AttributesCu: 0x100000,
+		Attributes: [8]uint32{0, 0, 0, 0, 0x1}, AttributesCu: 0x500000,
 		DurationMs: -1, MaxDurationMs: -1, StackAmount: 99,
 		ProcChance: 101,
 		Effects: [3]Effect{

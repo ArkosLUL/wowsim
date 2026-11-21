@@ -6,6 +6,12 @@ import (
 	"github.com/wowsims/wotlk/sim/core"
 )
 
+// sealOfRighteousnessDamage is the base damage spell_pal_seal_of_righteousness hands 25742: weapon speed times
+// 2.2% attack power and 4.4% of the spell power's whole points, rounded.
+func sealOfRighteousnessDamage(weaponSpeed, attackPower, spellPower float64) float64 {
+	return math.Round(weaponSpeed * (.022*attackPower + .044*math.Floor(spellPower)))
+}
+
 func (paladin *Paladin) registerSealOfRighteousnessSpellAndAura() {
 	/*
 	 * Seal of Righteousness is an Spell/Aura that when active makes the paladin capable of procing
@@ -63,8 +69,7 @@ func (paladin *Paladin) registerSealOfRighteousnessSpellAndAura() {
 		ThreatSpellID: 25742,
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-			// spell_pal_seal_of_righteousness hands 25742 int(weapon speed x (2.2% AP + 4.4% whole spell power))
-			baseDamage := math.Floor(paladin.GetMHWeapon().SwingSpeed * (.022*spell.MeleeAttackPower() + .044*math.Floor(spell.SpellPower())))
+			baseDamage := sealOfRighteousnessDamage(paladin.GetMHWeapon().SwingSpeed, spell.MeleeAttackPower(), spell.SpellPower())
 			spell.CalcAndDealDamage(sim, target, baseDamage, spell.OutcomeAlwaysHit)
 		},
 	})
