@@ -98,6 +98,7 @@ G = changes goldens. FS = runs all 37 suites.
 | Z17b | EC-UPSTREAM2 (G, FS, live) | ✔ |
 | Z17c | EC-UPSTREAM3 (G, FS, live) | ✔ |
 | Z17d | EC-UPSTREAM4 (G, FS, live) | ✔ |
+| Z17e | EC-CLASS-FIX13 | |
 | Z18 | EC-CORE-FIX13 (G, FS) · EC-PET-FIX11 (live) · EC-CLASS-FIX12 (live) · EC-TOOLS6 | ✔ |
 
 F2 is an inserted wave, not a fifth item in F: the core swing and cast fixes of PAR-P7-0c have to land
@@ -200,13 +201,14 @@ healer haste caps. Z17c (the user, 2026-11-02), before Z18 too, syncs the server
 
 ## Current wave
 
-- Wave: Z18 next (Z15's follow-ups), on the user's go.
+- Wave: Z17e running (EC-CLASS-FIX13, the warrior T10 4pc; the user's call, 2026-11-21; the Raise Dead guardian
+  stays as the server has it). Then a prod rebuild and the full BiS chain with the rankings. Z18 next, on the user's go.
   Z17d landed (EC-UPSTREAM4, the e2e-coverage PLAN: the server's upstream merge `e98ba65bc`; the user's call,
   2026-11-21; base `effeaae5f`, args `waveZ17d-build.py`, run `wf_ac21db16-ba9`; master merged at start, a
   fast-forward to `c98359635`). Cross-review `.wave-loop\z17d-run1\xreview.md` (brief `waveZ17d-xreview-brief.md`);
   item notes `.wave-loop\z17d-run1\ec-upstream4-tmp`. Prod not rebuilt and the BiS chain not rerun (the user's call).
-  Open for the user: the Raise Dead guardian lost its owner stats and haste copy upstream (e7bf9cbfc), likely a
-  regression; the sim models it.
+  The Raise Dead guardian lost its owner stats and haste copy upstream (e7bf9cbfc), likely a regression; the sim
+  models it and the server stays as is (the user's call).
   Z17c landed (EC-UPSTREAM3, the e2e-coverage PLAN: the server's upstream merge `b116692d3`; base `1162bd159`, args
   `waveZ17c-build.py`, run `wf_e3e21d17-1e0`; master merged at start and before landing, `810ac7807`). Cross-review
   `.wave-loop\z17c-run1\xreview.md` (brief `waveZ17c-xreview-brief.md`); item notes `.wave-loop\z17c-run1\ec-upstream3-tmp`.

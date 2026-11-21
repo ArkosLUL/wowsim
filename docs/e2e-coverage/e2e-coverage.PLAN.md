@@ -62,6 +62,7 @@ The live e2e and the replays leave timing, costs, threat, pets, gear and buffs u
 | Z17b | EC-UPSTREAM2 (G, FS, live) | The server's 2026-10-24 upstream merge (the user's call) |
 | Z17c | EC-UPSTREAM3 (G, FS, live) | The server's 2026-11-02 upstream merge (the user's call) |
 | Z17d | EC-UPSTREAM4 (G, FS, live) | The server's 2026-11-16 upstream merge (the user's call) |
+| Z17e | EC-CLASS-FIX13 | The warrior T10 4pc, a Z17d follow-up (the user's call) |
 | Z18 | EC-CORE-FIX13 (G, FS) · EC-PET-FIX11 (live) · EC-CLASS-FIX12 (live) · EC-TOOLS6 | Z15's follow-ups |
 
 U is taken (the UI wave). Versus the INVESTIGATION's order, B7, A3 and A4 moved forward (cheap, independent) and
@@ -6136,6 +6137,25 @@ Cross-review (2026-11-21; report `.wave-loop\z17d-run1\xreview.md`):
 - Seal of Righteousness's test pins the spell power floor. The fight logs' README no longer says they carry a ghoul
   (none does).
 
+### EC-CLASS-FIX13 (Z17e; golden-neutral expected; stages: code)
+
+- Server: `spell_warr_extra_proc` (`spell_warrior.cpp`, on -29723 Sudden Death and -46913 Bloodsurge) with the T10
+  melee 4pc (70847, 20%):
+  - roll hits: remove 70849, 71069 and 71072, then cast 70849 (Extra Charge!: +1 charge, +100% duration on 52437 and
+    46916), the proc's aura (52437: 2 charges, 20 s; 46916 Slam!: 2 charges, 10 s) and its GCD aura (71069 Execute or
+    71072 Slam: -500 ms GCD, 15 s, 2 spellmod charges, one spent per cast, landed or not);
+  - roll misses: if the proc's GCD aura is up, nothing happens (no refresh); else 70849 goes and the plain aura
+    applies (1 charge, base duration), replacing a leftover one.
+  - Charges: 52437 drops on a landed Execute (hit phase), 46916 on Slam's finish phase (`spell_proc`).
+- Sim (`applySuddenDeath`, `applyBloodsurge`, `sim/warrior/talents.go`): one 2-stack `Ymirjar4pcProcAura` that any
+  proc refreshes without the roll; the 1 s GCD lasts the whole aura, not 2 casts and 15 s; both talents share the
+  field, so a warrior with both keeps one. Model the server, a unit test per rule; check what reads these auras
+  (`IsSuddenDeathActive`, `isBloodsurgeActive`, `BloodsurgeValidUntil`, `ShouldInstantSlam`, the APLs).
+- Execute's rage already matches: the 4pc's aura is 52437 itself, so `HasAura(52437)` holds for both charges (Z17d's
+  follow-up was wrong). Keep it.
+- **Owns:** the 4pc and Sudden Death and Bloodsurge proc handling in `sim/warrior/`, their tests, the warrior facts in
+  `docs/guide/class-mechanics.md`.
+- **Goldens:** none expected (the suites wear P1 gear); report any. The P4 and P5 presets feel it.
 
 ### EC-CORE-FIX13 (Z18; changes goldens, full suite; stages: code)
 
