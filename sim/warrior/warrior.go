@@ -33,7 +33,9 @@ type Warrior struct {
 	RendValidUntil       time.Duration
 	BloodsurgeValidUntil time.Duration
 	revengeProcAura      *core.Aura
-	Ymirjar4pcProcAura   *core.Aura
+	executeGCDAura       *core.Aura
+	slamGCDAura          *core.Aura
+	t10Melee4pc          bool
 
 	// Reaction time values
 	reactionTime       time.Duration

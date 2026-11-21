@@ -127,6 +127,13 @@ aura scales the bonus in max only): no damage taken event, no TMI entry.
   no damage counts) proc off a white swing or a spell with `SPELL_ATTR3_REQUIRES_MAIN_HAND_WEAPON`
   (`spell_warr_weapon_required_proc`, `requiresMainHandWeapon`): Bloodthirst, Devastate, Shield Slam and Victory
   Rush never do. 52437 procs at the hit phase; Execute keeps rage only while it is up.
+- **T10 melee 4pc** (70847, 20%) is `spell_warr_extra_proc` on a Sudden Death or Bloodsurge proc, after the
+  talent's own roll (`procWithT10`). A hit removes both GCD auras, then recasts the proc aura (52437: 10 s;
+  46916: 5 s) with 2 charges and double duration, and its GCD aura (71069 Execute, 71072 Slam: 1 s GCD, 2
+  charges, 15 s). A miss does nothing while the proc's GCD aura is up; else the plain aura (1 charge, base
+  duration) replaces any leftover. Charges: 52437 per landed Execute, 46916 per Slam, 71069 per Execute cast hit
+  or miss (no spell_proc row, `Player::RemoveSpellMods`), 71072 per landed Slam (default spell_proc row, hit phase,
+  spellmod required). The 4pc has no aura of its own (70847 is passive).
 
 ## Paladin
 
