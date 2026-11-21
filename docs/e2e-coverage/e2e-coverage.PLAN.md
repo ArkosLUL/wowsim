@@ -6021,7 +6021,7 @@ Cross-review (2026-11-02; report `.wave-loop\z17c-run1\xreview.md`):
   damage don't clamp a negative physical crit chance. A glance's float32 product isn't emulated (a point off now
   and then, where the damage times the percent lands on a whole number).
 
-### EC-UPSTREAM4 (Z17d; changes goldens, full suite; stages: capture, classes, live)
+### EC-UPSTREAM4 (Z17d, done; changes goldens, full suite; stages: capture, classes, live)
 
 - The live server moved from [ac] `b116692d3` to `e98ba65bc` (upstream merges `51e149c67`, `2f615476b`, then the
   user's `.group sated`, which clears Sated and Exhaustion; image rebuilt 2026-11-20 17:38 UTC; the DB import applied
