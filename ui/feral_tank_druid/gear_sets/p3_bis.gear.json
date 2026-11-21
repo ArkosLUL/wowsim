@@ -1,10 +1,10 @@
 {"items": [
-    {"id":48204,"enchant":3818,"gems":[41380,49110],"reforge":{"fromStatType":32,"toStatType":13}},
-    {"id":47133,"gems":[40119],"reforge":{"fromStatType":13,"toStatType":37}},
-    {"id":48207,"enchant":3837,"gems":[40119],"reforge":{"fromStatType":36,"toStatType":13}},
-    {"id":47545,"enchant":3730,"gems":[40119],"reforge":{"fromStatType":32,"toStatType":36}},
-    {"id":47004,"enchant":3832,"gems":[40119,36767,40119],"reforge":{"fromStatType":32,"toStatType":37}},
-    {"id":47155,"enchant":3757,"gems":[40119,40119,40119],"reforge":{"fromStatType":31,"toStatType":37}},
+    {"id":48204,"enchant":3818,"gems":[41380,49110],"reforge":{"fromStatType":32,"toStatType":36}},
+    {"id":47133,"gems":[40130],"reforge":{"fromStatType":13,"toStatType":36}},
+    {"id":48207,"enchant":3837,"gems":[36767],"reforge":{"fromStatType":36,"toStatType":37}},
+    {"id":47545,"enchant":3730,"gems":[40119],"reforge":{"fromStatType":32,"toStatType":37}},
+    {"id":47004,"enchant":3832,"gems":[40119,36767,36767],"reforge":{"fromStatType":32,"toStatType":37}},
+    {"id":47155,"enchant":3757,"gems":[40119,40130,40119],"reforge":{"fromStatType":31,"toStatType":36}},
     {"id":48203,"enchant":3860,"gems":[40119,40119],"reforge":{"fromStatType":32,"toStatType":37}},
     {"id":47112,"gems":[40119,40119,40119],"reforge":{"fromStatType":31,"toStatType":37}},
     {"id":46975,"enchant":3327,"gems":[40119,40119,40119],"reforge":{"fromStatType":31,"toStatType":37}},
@@ -13,7 +13,7 @@
     {"id":47955,"enchant":3791,"gems":[40119],"reforge":{"fromStatType":13,"toStatType":37}},
     {"id":47131},
     {"id":47088},
-    {"id":47130,"enchant":2673,"gems":[36767,36767],"reforge":{"fromStatType":36,"toStatType":37}},
+    {"id":47239,"enchant":2673,"gems":[40119,40119],"reforge":{"fromStatType":32,"toStatType":37}},
     {},
     {"id":45509}
 ]}

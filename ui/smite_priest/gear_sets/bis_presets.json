@@ -4,36 +4,36 @@
 		"build": "Smite Priest",
 		"phase": 1,
 		"effort": "Normal",
-		"racialTraits": "RaceHuman",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"racialTraits": "RaceOrc",
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p2_bis": {
 		"name": "P2 Smite",
 		"build": "Smite Priest",
 		"phase": 2,
 		"effort": "Normal",
-		"racialTraits": "RaceHuman",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"racialTraits": "RaceOrc",
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p3_bis": {
 		"name": "P3 Smite",
 		"build": "Smite Priest",
 		"phase": 3,
 		"effort": "Normal",
-		"racialTraits": "RaceTroll",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"racialTraits": "RaceGnome",
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p4_bis": {
 		"name": "P4 Smite",
 		"build": "Smite Priest",
 		"phase": 4,
 		"effort": "Normal",
-		"racialTraits": "RaceGnome",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"racialTraits": "RaceOrc",
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p5_bis": {
 		"name": "P5 Smite",
@@ -41,7 +41,7 @@
 		"phase": 5,
 		"effort": "Normal",
 		"racialTraits": "RaceOrc",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	}
 }

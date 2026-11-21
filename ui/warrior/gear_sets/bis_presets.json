@@ -5,8 +5,8 @@
 		"phase": 1,
 		"effort": "Normal",
 		"racialTraits": "RaceOrc",
-		"simCommit": "edbae9210",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p1_bis_fury": {
 		"name": "P1 Fury",
@@ -14,17 +14,17 @@
 		"phase": 1,
 		"effort": "Normal",
 		"racialTraits": "RaceTroll",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p2_bis_arms": {
 		"name": "P2 Arms",
 		"build": "Warrior Arms",
 		"phase": 2,
 		"effort": "Normal",
-		"racialTraits": "RaceTroll",
-		"simCommit": "edbae9210",
-		"catalogDate": "2026-10-14"
+		"racialTraits": "RaceOrc",
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p2_bis_fury": {
 		"name": "P2 Fury",
@@ -32,8 +32,8 @@
 		"phase": 2,
 		"effort": "Normal",
 		"racialTraits": "RaceTroll",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p3_bis_arms": {
 		"name": "P3 Arms",
@@ -41,8 +41,8 @@
 		"phase": 3,
 		"effort": "Normal",
 		"racialTraits": "RaceOrc",
-		"simCommit": "edbae9210",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p3_bis_fury": {
 		"name": "P3 Fury",
@@ -50,8 +50,8 @@
 		"phase": 3,
 		"effort": "Normal",
 		"racialTraits": "RaceTroll",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p4_bis_arms": {
 		"name": "P4 Arms",
@@ -59,8 +59,8 @@
 		"phase": 4,
 		"effort": "Normal",
 		"racialTraits": "RaceOrc",
-		"simCommit": "edbae9210",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p4_bis_fury": {
 		"name": "P4 Fury",
@@ -68,17 +68,17 @@
 		"phase": 4,
 		"effort": "Normal",
 		"racialTraits": "RaceTroll",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p5_bis_arms": {
 		"name": "P5 Arms",
 		"build": "Warrior Arms",
 		"phase": 5,
 		"effort": "Normal",
-		"racialTraits": "RaceTroll",
-		"simCommit": "edbae9210",
-		"catalogDate": "2026-10-14"
+		"racialTraits": "RaceOrc",
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p5_bis_fury": {
 		"name": "P5 Fury",
@@ -86,7 +86,7 @@
 		"phase": 5,
 		"effort": "Normal",
 		"racialTraits": "RaceTroll",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	}
 }

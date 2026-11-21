@@ -4,9 +4,9 @@
 		"build": "Warlock Affliction",
 		"phase": 1,
 		"effort": "Normal",
-		"racialTraits": "RaceTroll",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"racialTraits": "RaceOrc",
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p1_bis_demonology": {
 		"name": "P1 Demonology",
@@ -14,8 +14,8 @@
 		"phase": 1,
 		"effort": "Normal",
 		"racialTraits": "RaceOrc",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p1_bis_destruction": {
 		"name": "P1 Destruction",
@@ -23,17 +23,17 @@
 		"phase": 1,
 		"effort": "Normal",
 		"racialTraits": "RaceOrc",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p2_bis_affliction": {
 		"name": "P2 Affliction",
 		"build": "Warlock Affliction",
 		"phase": 2,
 		"effort": "Normal",
-		"racialTraits": "RaceTroll",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"racialTraits": "RaceOrc",
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p2_bis_demonology": {
 		"name": "P2 Demonology",
@@ -41,8 +41,8 @@
 		"phase": 2,
 		"effort": "Normal",
 		"racialTraits": "RaceOrc",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p2_bis_destruction": {
 		"name": "P2 Destruction",
@@ -50,17 +50,17 @@
 		"phase": 2,
 		"effort": "Normal",
 		"racialTraits": "RaceOrc",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p3_bis_affliction": {
 		"name": "P3 Affliction",
 		"build": "Warlock Affliction",
 		"phase": 3,
 		"effort": "Normal",
-		"racialTraits": "RaceOrc",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"racialTraits": "RaceTroll",
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p3_bis_demonology": {
 		"name": "P3 Demonology",
@@ -68,8 +68,8 @@
 		"phase": 3,
 		"effort": "Normal",
 		"racialTraits": "RaceOrc",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p3_bis_destruction": {
 		"name": "P3 Destruction",
@@ -77,17 +77,17 @@
 		"phase": 3,
 		"effort": "Normal",
 		"racialTraits": "RaceTroll",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p4_bis_affliction": {
 		"name": "P4 Affliction",
 		"build": "Warlock Affliction",
 		"phase": 4,
 		"effort": "Normal",
-		"racialTraits": "RaceOrc",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"racialTraits": "RaceTroll",
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p4_bis_demonology": {
 		"name": "P4 Demonology",
@@ -95,8 +95,8 @@
 		"phase": 4,
 		"effort": "Normal",
 		"racialTraits": "RaceOrc",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p4_bis_destruction": {
 		"name": "P4 Destruction",
@@ -104,17 +104,17 @@
 		"phase": 4,
 		"effort": "Normal",
 		"racialTraits": "RaceOrc",
-		"simCommit": "edbae9210",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p5_bis_affliction": {
 		"name": "P5 Affliction",
 		"build": "Warlock Affliction",
 		"phase": 5,
 		"effort": "Normal",
-		"racialTraits": "RaceOrc",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"racialTraits": "RaceTroll",
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p5_bis_demonology": {
 		"name": "P5 Demonology",
@@ -122,8 +122,8 @@
 		"phase": 5,
 		"effort": "Normal",
 		"racialTraits": "RaceOrc",
-		"simCommit": "0ddf696d9",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	},
 	"p5_bis_destruction": {
 		"name": "P5 Destruction",
@@ -131,7 +131,7 @@
 		"phase": 5,
 		"effort": "Normal",
 		"racialTraits": "RaceOrc",
-		"simCommit": "edbae9210",
-		"catalogDate": "2026-10-14"
+		"simCommit": "bb94cae826b26cf710e1ec6a82c79dc0945e0b5c",
+		"catalogDate": "2026-10-25"
 	}
 }
