@@ -54,9 +54,10 @@ aura scales the bonus in max only): no damage taken event, no TMI entry.
 - **Heart Strike** takes Rage of Rivendare and Tundra Stalker (`RoRTSBonus`) like Blood Strike, its chain hit
   too. Both talents count the Rune Weapon's diseases, as the server takes any caster's: `DrwFrostFever` and
   `DrwBloodPlague` carry the `FrostFever` and `BloodPlague` tags.
-- **Glyph of Disease**'s Pestilence refresh on the main target (`spell_dk_pestilence`, `refreshDiseaseDuration`)
-  restarts the duration and tick count, keeps the stored crit and % mods, and recomputes the tick's attack power
-  part from his current attack power (`TakeSnapshot` with rollover).
+- **Glyph of Disease**'s Pestilence refresh on the main target (`spell_dk_pestilence`, `refreshDisease`) is
+  `Aura::RefreshTimersWithMods` (`Dot.Rollover`): the duration goes back to the base, so Glyph of Scourge Strike's
+  extensions are lost and can be earned again; the tick count and haste on the tick interval restart; the stored
+  crit and % mods stay; the tick's attack power part is recomputed from his current attack power.
 - **Tundra Stalker** counts the raid's permanent Frost Fever debuff, standing in for another knight's
   (`HasAura(55095)`; `applyTundaStalker`), not the knight's own untagged slow aura. Ranks 2 and 3 (50127, 50128)
   leave Blood Plague out of their class mask, so its snapshot skips `RoRTSBonus` there

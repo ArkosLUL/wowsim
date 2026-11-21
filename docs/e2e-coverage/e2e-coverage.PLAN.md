@@ -6083,9 +6083,10 @@ Stage classes (offline; notes in `tmp/ec-upstream4-classes.md`, verdicts and the
   regenerated procs; `requiresMainHandWeapon` (`sim/warrior/talents.go`) adds `spell_warr_weapon_required_proc`: a white
   swing or `SPELL_ATTR3_REQUIRES_MAIN_HAND_WEAPON` only, so Bloodthirst, Devastate, Shield Slam and Victory Rush never
   proc either. Execute's rage keep already followed 52437. Test: `TestWeaponRequiredProcs`.
-- Glyph of Disease (c1b9af9c6): fixed. `refreshDiseaseDuration` takes a rollover snapshot after the refresh, so the tick's
-  attack power part follows his current attack power and the crit and % mods stay. Test:
-  `TestGlyphOfDiseaseRefreshTakesCurrentAttackPower`.
+- Glyph of Disease (c1b9af9c6): fixed. `refreshDisease` is `Dot.Rollover` (`Aura::RefreshTimersWithMods`): the tick's
+  attack power part follows his current attack power, the crit and % mods stay, the max duration goes back to the base
+  (Glyph of Scourge Strike's extensions are lost, the counters restart) and the tick interval re-reads haste. Tests:
+  `TestGlyphOfDiseaseRefreshTakesCurrentAttackPower`, `TestGlyphOfDiseaseRefreshDropsScourgeStrikeExtensions`.
 - Ghouls (e7bf9cbfc): fixed. The Master of Ghouls pet keeps the 70% strength and 30% stamina share and the haste copy but
   carries no `HasteCarrier`, so Bloodlust and other direct haste stack on the copy. Raise Dead's guardian gets only the
   30% intellect and spirit share (Master Spell 03): 331 strength, 361 stamina, 920 attack power, no copy, no
@@ -6124,6 +6125,16 @@ Stage live (server `e98ba65bc`, lock held 08:53 to 09:16 UTC, about 22 min; note
   record and log replays green on the new server: no sim number differed, so nothing was fixed or dropped. The Risen Ghoul
   26125 `knownStrikesMismatches` entry and its README row are gone.
 - Goldens: the same 12 suites as the classes stage, unchanged by the live stage (it moved no sim code).
+
+Cross-review (2026-11-21; report `.wave-loop\z17d-run1\xreview.md`):
+- Glyph of Disease's refresh was `RefreshDuration`'s, which keeps the max duration; c1b9af9c6 made it
+  `RefreshTimersWithMods`, which resets the max duration to the base and re-reads the tick interval (mod-spell-tweaks'
+  `spell_tweaks_disease_haste` runs again in `CalculatePeriodic`). `refreshDisease` now is `Dot.Rollover`: the Scourge
+  Strike glyph's extensions are lost and counted afresh, and a refresh takes the current haste for the interval, where
+  it kept the application's, Bloodlust's included. Goldens against the
+  merged ones: TestBlood Average -3.12% (disease hits 183 to 148), TestFrostUH Average -5.20%; no other suite moves.
+- Seal of Righteousness's test pins the spell power floor. The fight logs' README no longer says they carry a ghoul
+  (none does).
 
 
 ### EC-CORE-FIX13 (Z18; changes goldens, full suite; stages: code)

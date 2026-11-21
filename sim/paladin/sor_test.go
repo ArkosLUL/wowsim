@@ -12,6 +12,7 @@ func TestSealOfRighteousnessDamageRounds(t *testing.T) {
 		{3.0, 1001, 0, 66},
 		{3.5, 1000, 0, 77},
 		{2.0, 1000.6, 11, 45},
+		{2.0, 0, 5.9, 0},
 	} {
 		if got := sealOfRighteousnessDamage(tc.speed, tc.attackPower, tc.spellPower); got != tc.want {
 			t.Errorf("speed %v, attack power %v, spell power %v: %v, want %v", tc.speed, tc.attackPower, tc.spellPower, got, tc.want)
