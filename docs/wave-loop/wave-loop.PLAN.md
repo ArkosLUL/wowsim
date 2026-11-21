@@ -201,7 +201,9 @@ healer haste caps. Z17c (the user, 2026-11-02), before Z18 too, syncs the server
 ## Current wave
 
 - Wave: Z17d running (EC-UPSTREAM4, the e2e-coverage PLAN: the server's upstream merge `e98ba65bc`; the user's
-  call, 2026-11-21); master merged at start (fast-forward to `c98359635`). Then Z18 (Z15's follow-ups).
+  call, 2026-11-21); master merged at start (fast-forward to `c98359635`); base `effeaae5f`, args
+  `waveZ17d-build.py`, run `wf_ac21db16-ba9` (transcript `subagents\workflows\wf_ac21db16-ba9` in this session's
+  project dir). Then Z18 (Z15's follow-ups).
   Z17c landed (EC-UPSTREAM3, the e2e-coverage PLAN: the server's upstream merge `b116692d3`; base `1162bd159`, args
   `waveZ17c-build.py`, run `wf_e3e21d17-1e0`; master merged at start and before landing, `810ac7807`). Cross-review
   `.wave-loop\z17c-run1\xreview.md` (brief `waveZ17c-xreview-brief.md`); item notes `.wave-loop\z17c-run1\ec-upstream3-tmp`.
