@@ -6157,6 +6157,32 @@ Cross-review (2026-11-21; report `.wave-loop\z17d-run1\xreview.md`):
   `docs/guide/class-mechanics.md`.
 - **Goldens:** none expected (the suites wear P1 gear); report any. The P4 and P5 presets feel it.
 
+#### As built
+
+- `sim/warrior/t10_melee_4pc.go`: `procWithT10` (the server's `spell_warr_extra_proc`) and the GCD auras 71069
+  and 71072, each 15 s with 2 charges. `Ymirjar4pcProcAura` is gone; `SuddenDeathAura` and `BloodsurgeAura`
+  carry the charges (`MaxStacks` 2 only with the 4pc, so every other warrior is unchanged). Tests:
+  `sim/warrior/dps/t10_melee_4pc_test.go`; they fail on the old code (no 71069/71072).
+- Confirmed from the source and used: miss with the GCD aura up does nothing; a hit removes both GCD auras first;
+  a re-applied aura takes the current mods (2 charges, double duration, or 1 and base), not an addition; 46916's
+  charge goes at the finish phase on any Slam; 52437's at the hit phase on a landed Execute.
+- Spec correction: 71072 has a default `spell_proc` row (spelldump `procEntry`: phase hit, family Slam,
+  `PROC_ATTR_REQ_SPELLMOD`), so `Player::RemoveSpellMods` skips it and a Slam that misses keeps its charge. Only
+  71069 (procFlags 0, no row) is spent per cast, landed or not. Modeled that way.
+- The two talents no longer share one aura: a warrior with both keeps a proc aura each. Each hit roll removes
+  the other's GCD aura too, as on the server.
+- Execute's rage: unchanged (`HasAura(52437)` holds for both charges).
+- APLs: Fury's `auraIsActive` 46916 or 70847 still works, 46916 now covers the 4pc; 70847 resolves to nothing
+  (dropped like it is without the 4pc). Dropping it from the APL json would move db.json: not done.
+  `ShouldInstantSlam`, `isBloodsurgeActive` and `IsSuddenDeathActive` read the talent auras.
+- Measured, 4000 iterations, seeds 101/202/303 agree (scratch run, deleted), old to new DPS: Fury P4 17423 to
+  17434 (+0.07%), Fury P5 18166 to 18179 (+0.07%), Fury P4 sunder 17365 to 17374 (+0.05%), Arms P4 15571 to 15575
+  (+0.02%), Arms P5 has no 4pc (unchanged). A 4pc warrior with both talents over the point budget: +4%. Slam!
+  uptime on Fury P4: 49.5 s to 80.9 s (stacks and double duration now count in the one aura).
+- Goldens: the P1 suites hold, but the item-set rows wear the 4pc: `TestFury-AllItems-YmirjarLord'sBattlegear` dps
+  8912.04 to 8928.30 (+0.182%), `TestArms-AllItems-YmirjarLord'sBattlegear` 9041.65 to 9040.76 (-0.010%); not
+  promoted. Both match the scratch runs. db.json: unchanged.
+
 ### EC-CORE-FIX13 (Z18; changes goldens, full suite; stages: code)
 
 Scratch paths below are under `G:\DevStuff\GitHub\.wave-loop\`.

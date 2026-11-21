@@ -235,7 +235,7 @@ func (warrior *Warrior) applyTrauma() {
 }
 
 func (warrior *Warrior) isBloodsurgeActive() bool {
-	return warrior.BloodsurgeAura.IsActive() || (warrior.Talents.Bloodsurge > 0 && warrior.Ymirjar4pcProcAura.IsActive())
+	return warrior.BloodsurgeAura.IsActive()
 }
 
 func (warrior *Warrior) applyBloodsurge() {
@@ -245,12 +245,13 @@ func (warrior *Warrior) applyBloodsurge() {
 
 	procChance := []float64{0, 0.07, 0.13, 0.2}[warrior.Talents.Bloodsurge]
 
-	ymirjar4Set := warrior.HasSetBonus(ItemSetYmirjarLordsBattlegear, 4)
+	warrior.t10Melee4pc = warrior.HasSetBonus(ItemSetYmirjarLordsBattlegear, 4)
 
 	warrior.BloodsurgeAura = warrior.RegisterAura(core.Aura{
-		Label:    "Bloodsurge Proc",
-		ActionID: core.ActionID{SpellID: 46916},
-		Duration: time.Second * 5,
+		Label:     "Bloodsurge Proc",
+		ActionID:  core.ActionID{SpellID: 46916},
+		Duration:  time.Second * 5,
+		MaxStacks: core.TernaryInt32(warrior.t10Melee4pc, 2, 0),
 		OnGain: func(aura *core.Aura, sim *core.Simulation) {
 			warrior.Slam.DefaultCast.CastTime = 0
 		},
@@ -258,37 +259,14 @@ func (warrior *Warrior) applyBloodsurge() {
 			warrior.Slam.DefaultCast.CastTime = warrior.slamCastTime()
 		},
 		OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-			if spell == warrior.Slam { // removed even if slam doesn't land
-				aura.Deactivate(sim)
+			if spell == warrior.Slam { // taken even if slam doesn't land
+				spendProcCharge(sim, aura)
 			}
 		},
 	})
 
-	if ymirjar4Set {
-		warrior.Ymirjar4pcProcAura = warrior.RegisterAura(core.Aura{
-			Label:     "Ymirjar 4pc (Bloodsurge) Proc",
-			ActionID:  core.ActionID{SpellID: 70847},
-			Duration:  time.Second * 10,
-			MaxStacks: 2,
-			OnGain: func(aura *core.Aura, sim *core.Simulation) {
-				if warrior.BloodsurgeAura.IsActive() {
-					warrior.BloodsurgeAura.Deactivate(sim)
-				}
-
-				aura.SetStacks(sim, aura.MaxStacks)
-				warrior.Slam.DefaultCast.CastTime = 0
-				warrior.Slam.DefaultCast.GCD = core.GCDMin
-			},
-			OnExpire: func(aura *core.Aura, sim *core.Simulation) {
-				warrior.Slam.DefaultCast.CastTime = warrior.slamCastTime()
-				warrior.Slam.DefaultCast.GCD = core.GCDDefault
-			},
-			OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-				if spell == warrior.Slam {
-					aura.RemoveStack(sim)
-				}
-			},
-		})
+	if warrior.t10Melee4pc {
+		warrior.registerT10GCDAuras()
 	}
 
 	warrior.RegisterAura(core.Aura{
@@ -310,20 +288,11 @@ func (warrior *Warrior) applyBloodsurge() {
 				return
 			}
 
-			warrior.lastBloodsurgeProc = sim.CurrentTime
-
-			// as per https://www.wowhead.com/wotlk/spell=70847/item-warrior-t10-melee-4p-bonus#comments,
-			//  the improved aura is not overwritten by the regular one, but simply refreshed
-			if ymirjar4Set && (sim.RandomFloat("Ymirjar 4pc") < 0.2 || warrior.Ymirjar4pcProcAura.IsActive()) {
-				warrior.BloodsurgeAura.Deactivate(sim)
-				warrior.Ymirjar4pcProcAura.Activate(sim)
-
-				warrior.BloodsurgeValidUntil = sim.CurrentTime + warrior.Ymirjar4pcProcAura.Duration
-				return
+			warrior.procWithT10(sim, warrior.BloodsurgeAura, warrior.slamGCDAura, time.Second*5)
+			if warrior.BloodsurgeAura.RefreshedNow(sim) {
+				warrior.lastBloodsurgeProc = sim.CurrentTime
+				warrior.BloodsurgeValidUntil = sim.CurrentTime + warrior.BloodsurgeAura.Duration
 			}
-
-			warrior.BloodsurgeValidUntil = sim.CurrentTime + warrior.BloodsurgeAura.Duration
-			warrior.BloodsurgeAura.Activate(sim)
 		},
 	})
 }
@@ -615,7 +584,7 @@ func (warrior *Warrior) applyWreckingCrew() {
 }
 
 func (warrior *Warrior) IsSuddenDeathActive() bool {
-	return warrior.SuddenDeathAura.IsActive() || (warrior.Talents.SuddenDeath > 0 && warrior.Ymirjar4pcProcAura.IsActive())
+	return warrior.SuddenDeathAura.IsActive()
 }
 
 func (warrior *Warrior) applySuddenDeath() {
@@ -629,46 +598,26 @@ func (warrior *Warrior) applySuddenDeath() {
 	procChance := []float64{0, 0.03, 0.06, 0.09}[warrior.Talents.SuddenDeath]
 	serverProc := core.ServerProcFor([]int32{0, 29723, 29725, 29724}[warrior.Talents.SuddenDeath])
 
+	warrior.t10Melee4pc = warrior.HasSetBonus(ItemSetYmirjarLordsBattlegear, 4)
+
 	warrior.SuddenDeathAura = warrior.RegisterAura(core.Aura{
-		Label:    "Sudden Death Proc",
-		ActionID: core.ActionID{SpellID: 29724},
-		Duration: time.Second * 10,
+		Label:     "Sudden Death Proc",
+		ActionID:  core.ActionID{SpellID: 29724},
+		Duration:  time.Second * 10,
+		MaxStacks: core.TernaryInt32(warrior.t10Melee4pc, 2, 0),
 		OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-			if !result.Landed() || spell != warrior.Execute { // removed only when landed
+			if !result.Landed() || spell != warrior.Execute { // taken only when landed
 				return
 			}
 			if rageRefund := minRageKept - warrior.CurrentRage(); rageRefund > 0 { // refund only when below minRageKept
 				warrior.AddRage(sim, rageRefund, rageMetrics)
 			}
-			aura.Deactivate(sim)
+			spendProcCharge(sim, aura)
 		},
 	})
 
-	ymirjar4Set := warrior.HasSetBonus(ItemSetYmirjarLordsBattlegear, 4)
-
-	if ymirjar4Set {
-		warrior.Ymirjar4pcProcAura = warrior.RegisterAura(core.Aura{
-			Label:     "Ymirjar 4pc (Sudden Death) Proc",
-			ActionID:  core.ActionID{SpellID: 70847},
-			Duration:  time.Second * 20,
-			MaxStacks: 2,
-			OnGain: func(aura *core.Aura, sim *core.Simulation) {
-				aura.SetStacks(sim, aura.MaxStacks)
-				warrior.Execute.DefaultCast.GCD = core.GCDMin
-			},
-			OnExpire: func(aura *core.Aura, sim *core.Simulation) {
-				warrior.Execute.DefaultCast.GCD = core.GCDDefault
-			},
-			OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-				if !result.Landed() || spell != warrior.Execute {
-					return
-				}
-				if rageRefund := minRageKept - warrior.CurrentRage(); rageRefund > 0 {
-					warrior.AddRage(sim, rageRefund, rageMetrics)
-				}
-				aura.RemoveStack(sim)
-			},
-		})
+	if warrior.t10Melee4pc {
+		warrior.registerT10GCDAuras()
 	}
 
 	warrior.RegisterAura(core.Aura{
@@ -686,16 +635,7 @@ func (warrior *Warrior) applySuddenDeath() {
 				return
 			}
 
-			// as per https://www.wowhead.com/wotlk/spell=70847/item-warrior-t10-melee-4p-bonus#comments,
-			//  the improved aura is not overwritten by the regular one, but simply refreshed
-			if ymirjar4Set && (warrior.Ymirjar4pcProcAura.IsActive() || sim.RandomFloat("Ymirjar 4pc") < 0.2) {
-				warrior.SuddenDeathAura.Deactivate(sim)
-
-				warrior.Ymirjar4pcProcAura.Activate(sim)
-				return
-			}
-
-			warrior.SuddenDeathAura.Activate(sim)
+			warrior.procWithT10(sim, warrior.SuddenDeathAura, warrior.executeGCDAura, time.Second*10)
 		},
 	})
 }
