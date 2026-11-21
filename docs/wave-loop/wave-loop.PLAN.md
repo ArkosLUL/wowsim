@@ -98,7 +98,7 @@ G = changes goldens. FS = runs all 37 suites.
 | Z17b | EC-UPSTREAM2 (G, FS, live) | ✔ |
 | Z17c | EC-UPSTREAM3 (G, FS, live) | ✔ |
 | Z17d | EC-UPSTREAM4 (G, FS, live) | ✔ |
-| Z17e | EC-CLASS-FIX13 | |
+| Z17e | EC-CLASS-FIX13 (G) | ✔ |
 | Z18 | EC-CORE-FIX13 (G, FS) · EC-PET-FIX11 (live) · EC-CLASS-FIX12 (live) · EC-TOOLS6 | ✔ |
 
 F2 is an inserted wave, not a fifth item in F: the core swing and cast fixes of PAR-P7-0c have to land
@@ -201,8 +201,12 @@ healer haste caps. Z17c (the user, 2026-11-02), before Z18 too, syncs the server
 
 ## Current wave
 
-- Wave: Z17e running (EC-CLASS-FIX13, the warrior T10 4pc; the user's call, 2026-11-21; the Raise Dead guardian
-  stays as the server has it). Then a prod rebuild and the full BiS chain with the rankings. Z18 next, on the user's go.
+- Wave: Z18 next (Z15's follow-ups), on the user's go.
+  Z17e landed (EC-CLASS-FIX13, the warrior T10 4pc; the user's call, 2026-11-21; base `f6b38c866`, args
+  `waveZ17e-build.py`, run `wf_65aeec9a-05b`). No cross-review (one small item, its own review found nothing) and no
+  BiS re-baseline (no DPS suite moved beyond the Ymirjar rows). Follow-up: `fury.apl.json` and `fury_sunder.apl.json`
+  still test aura 70847, which no longer exists (harmless; dropping it moves `db.json`). Then a prod rebuild and the
+  full BiS chain with the rankings (the user's call).
   Z17d landed (EC-UPSTREAM4, the e2e-coverage PLAN: the server's upstream merge `e98ba65bc`; the user's call,
   2026-11-21; base `effeaae5f`, args `waveZ17d-build.py`, run `wf_ac21db16-ba9`; master merged at start, a
   fast-forward to `c98359635`). Cross-review `.wave-loop\z17d-run1\xreview.md` (brief `waveZ17d-xreview-brief.md`);
@@ -967,6 +971,7 @@ crashed before F2, so its column starts there.
 | wave Z17c cross-review | direct | `ebc796343` | the spell crit cut follows the spell that deals the damage (Explosive Trap, Penance), the glance checks fail a sim that never glances at the creature's level, the UI's melee crit cap at 4.8% and 24%; the hunter suites within 0.011% (`f9a2a4105`) |
 | EC-UPSTREAM4 | merged | `e33520bfc` | the server's upstream merge `e98ba65bc`: Sword Specialization and Sudden Death proc only off main-hand weapon abilities, Pestilence's refresh re-takes the disease tick's attack power, the Raise Dead guardian lost its owner stats and haste copy while the Master of Ghouls pet takes direct haste, Life Tap and Seal of Righteousness round, Retribution Aura can't miss; spelldump, simval records, strikes and three DK fight logs recaptured live; 12 of 37 suites move (Blood -4.15%, BloodTank -2.33%, Unholy +0.95%, Frost -0.58%, the rest within 0.6%) (`5e80cb0fb`) |
 | wave Z17d cross-review | direct | `608e5b3f3` | Pestilence's refresh puts the disease's max duration back to the base (Glyph of Scourge Strike's extensions lost) and re-reads haste for the tick interval; the Seal of Righteousness test pins the spell power floor; TestBlood -3.12%, TestFrostUH -5.20% (`163ec2338`) |
+| EC-CLASS-FIX13 | merged | `f0f7f0526` | the warrior T10 4pc rolls its 20% on every Sudden Death or Bloodsurge proc and gives the 1 s GCD for two casts in 15 s (71069, 71072), as `spell_warr_extra_proc`; only the two Ymirjar item-set rows move (Fury +0.18%, Arms -0.01%) (`8fbc80014`) |
 
 
 Later WIs are added as their wave starts.

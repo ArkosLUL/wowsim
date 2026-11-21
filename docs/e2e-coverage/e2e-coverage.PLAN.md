@@ -62,7 +62,7 @@ The live e2e and the replays leave timing, costs, threat, pets, gear and buffs u
 | Z17b | EC-UPSTREAM2 (G, FS, live) | The server's 2026-10-24 upstream merge (the user's call) |
 | Z17c | EC-UPSTREAM3 (G, FS, live) | The server's 2026-11-02 upstream merge (the user's call) |
 | Z17d | EC-UPSTREAM4 (G, FS, live) | The server's 2026-11-16 upstream merge (the user's call) |
-| Z17e | EC-CLASS-FIX13 | The warrior T10 4pc, a Z17d follow-up (the user's call) |
+| Z17e | EC-CLASS-FIX13 (G) | The warrior T10 4pc, a Z17d follow-up (the user's call) |
 | Z18 | EC-CORE-FIX13 (G, FS) · EC-PET-FIX11 (live) · EC-CLASS-FIX12 (live) · EC-TOOLS6 | Z15's follow-ups |
 
 U is taken (the UI wave). Versus the INVESTIGATION's order, B7, A3 and A4 moved forward (cheap, independent) and
@@ -6137,7 +6137,7 @@ Cross-review (2026-11-21; report `.wave-loop\z17d-run1\xreview.md`):
 - Seal of Righteousness's test pins the spell power floor. The fight logs' README no longer says they carry a ghoul
   (none does).
 
-### EC-CLASS-FIX13 (Z17e; golden-neutral expected; stages: code)
+### EC-CLASS-FIX13 (Z17e, done; changes goldens; stages: code)
 
 - Server: `spell_warr_extra_proc` (`spell_warrior.cpp`, on -29723 Sudden Death and -46913 Bloodsurge) with the T10
   melee 4pc (70847, 20%):
