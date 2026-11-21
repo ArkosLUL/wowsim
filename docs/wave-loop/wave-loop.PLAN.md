@@ -200,10 +200,13 @@ healer haste caps. Z17c (the user, 2026-11-02), before Z18 too, syncs the server
 
 ## Current wave
 
-- Wave: Z17d running (EC-UPSTREAM4, the e2e-coverage PLAN: the server's upstream merge `e98ba65bc`; the user's
-  call, 2026-11-21); master merged at start (fast-forward to `c98359635`); base `effeaae5f`, args
-  `waveZ17d-build.py`, run `wf_ac21db16-ba9` (transcript `subagents\workflows\wf_ac21db16-ba9` in this session's
-  project dir). Then Z18 (Z15's follow-ups).
+- Wave: Z18 next (Z15's follow-ups), on the user's go.
+  Z17d landed (EC-UPSTREAM4, the e2e-coverage PLAN: the server's upstream merge `e98ba65bc`; the user's call,
+  2026-11-21; base `effeaae5f`, args `waveZ17d-build.py`, run `wf_ac21db16-ba9`; master merged at start, a
+  fast-forward to `c98359635`). Cross-review `.wave-loop\z17d-run1\xreview.md` (brief `waveZ17d-xreview-brief.md`);
+  item notes `.wave-loop\z17d-run1\ec-upstream4-tmp`. Prod not rebuilt and the BiS chain not rerun (the user's call).
+  Open for the user: the Raise Dead guardian lost its owner stats and haste copy upstream (e7bf9cbfc), likely a
+  regression; the sim models it.
   Z17c landed (EC-UPSTREAM3, the e2e-coverage PLAN: the server's upstream merge `b116692d3`; base `1162bd159`, args
   `waveZ17c-build.py`, run `wf_e3e21d17-1e0`; master merged at start and before landing, `810ac7807`). Cross-review
   `.wave-loop\z17c-run1\xreview.md` (brief `waveZ17c-xreview-brief.md`); item notes `.wave-loop\z17c-run1\ec-upstream3-tmp`.
@@ -233,12 +236,13 @@ healer haste caps. Z17c (the user, 2026-11-02), before Z18 too, syncs the server
   presetgen, statweights' capture and the rankings, so the BiS chain optimizes under bot rules.
   Live stages stay short: the user finds hours of recordings not worth it (2026-10-16).
   The server runs [ac] `e98ba65bc` with mod-sim-validation `f362dfb` (image rebuilt 2026-11-20 17:38 UTC, DB import
-  ran), upstream merges over `b116692d3` that Z17d syncs; `b116692d3` (Z17c) merged over `ea83cc94b`; `ea83cc94b` (Z17b) merged over `62fb09c68`, the merge of 338 commits over `3d89793c7`.
+  ran), upstream merges over `b116692d3` that Z17d synced; `b116692d3` (Z17c) merged over `ea83cc94b`; `ea83cc94b` (Z17b) merged over `62fb09c68`, the merge of 338 commits over `3d89793c7`.
   Other sessions rebuild its image for mod-playerbots; a rebuild compiles every module's working tree as it stands,
   so a wave's uncommitted module C++ goes live with it.
-  EC-UPSTREAM2 recaptured the eight dual-wield fight logs on `ea83cc94b`; EC-UPSTREAM3 the spelldump, `simval.jsonl`,
-  `damage.jsonl`, `mobs.jsonl`, `pets.jsonl` and the DeathknightBlood and ShamanEnhancement logs on `b116692d3`. The
-  other committed records and fight logs predate both.
+  EC-UPSTREAM2 recaptured the eight dual-wield fight logs on `ea83cc94b`; EC-UPSTREAM3 `mobs.jsonl`, `pets.jsonl` and
+  the ShamanEnhancement log on `b116692d3`; EC-UPSTREAM4 the spelldump, `simval.jsonl`,
+  `damage.jsonl`, `strikes.jsonl` and the DeathknightBlood, DeathknightFrost and DeathknightUnholy logs on
+  `e98ba65bc`. The other committed records and fight logs are older.
   Z15's reports: `.wave-loop\z15-run1\*.json` and `xreview.md`; item notes
   `.wave-loop\{ec-core-fix12,ec-pet-fix10,ec-class-fix11,ec-tools5}-tmp`. Briefs to copy: `waveZ15-build.py`, the
   script `wave-loop-z14-wf_05383cd2-e97.js` (session `workflows\scripts`: an item's stages up to its first quiet live
@@ -354,6 +358,7 @@ Reckoning that way), but J isn't DPS: see below.
 | HL3 | 8645.8, +214 / +211 | 10809.7, +865 / +875 | 5009.8, +100 / +85 | 14006.9, +104 / +89 | 5744.3, +2045 / +1970 | 1846.3, +6 / +129 |
 | Z17b | 8742.8, +210 / +227 | 10813.7, +650 / +696 | 5009.8, +100 / +85 | 14006.9, +104 / +89 | 5744.3, +2045 / +1970 | 1846.3, +6 / +129 |
 | Z17c | 8848.7, +193 / +221 | 10809.1, +652 / +670 | 5007.9, +63 / +75 | 14048.8, +141 / +150 | 5645.7, +2090 / +2132 | 1838.5, -17 / +127 |
+| Z17d | 8848.7, +193 / +221 | 10809.1, +652 / +670 | 5007.9, +63 / +75 | 14048.8, +141 / +150 | 5655.0, +1456 / +2437 | 1838.5, -17 / +127 |
 
 Quick / Normal. Ret P4 ran at Quick only in wave D, after the glyph fix; its wave C numbers
 (12821.9, +54 / +73) came from a seed that wore the glyph. The two tanks arrive with
@@ -497,6 +502,10 @@ goldens' crit loss: Fury 7879.3 (-3.7%), Combat Rogue 11282.8 (-2.5%), Fire Mage
 Prot Pal 4403.5 (-2.4%), Feral Tank 4236.2 (-2.6%). The normalizers fell with them (Fury -4.8%, Ret -2.9%), so Fury's J
 rose 1.2% and Ret's 0.3%, the others' fell up to 1.7% (Prot Pal). Feral Tank's Quick pick scores under the preset (-17;
 Normal +127; Z12's Quick was -74).
+In Z17d (`163ec2338`, logs `.wave-loop/logs/z17d-rebaseline`) eleven of twelve pass; five specs repeat Z17c's numbers.
+Prot Pal's `dps_preset` rose 0.05% (4405.5; Retribution Aura no longer misses) and its J 0.16%. Its Quick fails the
+4 se guard: Trinket 2's alternative 47949 scores +296.1 ± 65.3 over the pick, and the gain fell to +1456 while
+Normal's rose to +2437 and passes.
 
 ## Sim throughput
 
@@ -955,6 +964,7 @@ crashed before F2, so its column starts there.
 | EC-UPSTREAM3 | merged | `4e325b36d` | the server's upstream merge `b116692d3` (727721cf8): boss crit suppression 4.8% (0.12% a defense point, +3% from 15), 2.1% off harmful spells' crit at +3, glancing 24% from the creature's level with its own 20 to 30% roll per glance; spelldump, spell groups, the simval records and two fight logs recaptured live; 33 of 37 suites lose 1.0 to 4.6% (ProtectionWarrior -4.58%, Fury -3.75%, Smite -1.00%), healing suites unchanged (`6409aab80`) |
 | wave Z17c cross-review | direct | `ebc796343` | the spell crit cut follows the spell that deals the damage (Explosive Trap, Penance), the glance checks fail a sim that never glances at the creature's level, the UI's melee crit cap at 4.8% and 24%; the hunter suites within 0.011% (`f9a2a4105`) |
 | EC-UPSTREAM4 | merged | `e33520bfc` | the server's upstream merge `e98ba65bc`: Sword Specialization and Sudden Death proc only off main-hand weapon abilities, Pestilence's refresh re-takes the disease tick's attack power, the Raise Dead guardian lost its owner stats and haste copy while the Master of Ghouls pet takes direct haste, Life Tap and Seal of Righteousness round, Retribution Aura can't miss; spelldump, simval records, strikes and three DK fight logs recaptured live; 12 of 37 suites move (Blood -4.15%, BloodTank -2.33%, Unholy +0.95%, Frost -0.58%, the rest within 0.6%) (`5e80cb0fb`) |
+| wave Z17d cross-review | direct | `608e5b3f3` | Pestilence's refresh puts the disease's max duration back to the base (Glyph of Scourge Strike's extensions lost) and re-reads haste for the tick interval; the Seal of Righteousness test pins the spell power floor; TestBlood -3.12%, TestFrostUH -5.20% (`163ec2338`) |
 
 
 Later WIs are added as their wave starts.
