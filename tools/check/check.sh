@@ -111,7 +111,7 @@ collect() {
 # tsconfig.json's exclude list, plus the dot dirs and files its wildcards skip.
 in_ts_scope() {
 	case /$1 in
-	/node_modules/* | /dist/* | /binary_dist/* | /.history/* | /ui/core/index.ts | /ui/core/proto/* | /tools/uitest/* | */.*) return 1 ;;
+	/node_modules/* | /dist/* | /binary_dist/* | /tmp/* | /.history/* | /ui/core/index.ts | /ui/core/proto/* | /tools/uitest/* | */.*) return 1 ;;
 	esac
 }
 
@@ -325,8 +325,8 @@ wait_for_slot() {
 	done
 }
 
-# stream's last step before docker run: hand the container its file lists and eslint baselines (named
-# .txt, since a stray .ts under tmp/ breaks a mounted tsc), then take a slot.
+# stream's last step before docker run: hand the container its file lists and eslint baselines, then take
+# a slot.
 box_prepare() {
 	local f
 	printf '%s\n' "${gofmt_files[@]}" >"$out/gofmt.files"

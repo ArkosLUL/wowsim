@@ -41,8 +41,7 @@ Every line prints what it expects next to what it got, so a run is read rather t
 Three things bite:
 - esbuild picks up the repo tsconfig, whose `jsx: preserve` it can't bundle, hence the local
   `tsconfig.json` with `jsx: react` and `jsxFactory: element`.
-- `dock.sh tsc` type-checks everything under the repo root, `tmp/` included, so the bundles go to
-  `tmp/acore_harness/*.cjs` and no scratch TypeScript may live there.
+- The bundles go to `tmp/acore_harness/`, which `tsconfig.json` excludes.
 - `sim.db` is null until `await sim.waitForInit()`, and the `Sim` constructor builds a worker pool, so
   `run.cjs` stubs `window.Worker` along with the rest of the browser.
 

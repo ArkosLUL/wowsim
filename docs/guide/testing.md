@@ -153,8 +153,8 @@ and eslint for the changed files, in one call. The commands below are for target
 - Type-check: `npx tsc --noEmit`.
 - `npm run lint:js` already fails on master (`bulk_tab.ts`, `equipped_item.ts`, `importers.ts`), so the
   check's eslint compares each changed file's findings per rule against its baseline.
-- `tsconfig.json` includes `.` with `allowJs`, so a stray `.ts`, `.js` or `.cjs` file under `tmp/` fails a
-  mounted type-check and `make dist`: name scratch copies `.txt`.
+- `tsconfig.json` includes `.` with `allowJs`, minus `tmp/`: a stray `.ts`, `.js` or `.cjs` file anywhere else
+  can fail the type-check and `make dist`, so keep scratch scripts under `tmp/`.
 - Add a new import to the existing import line for that module (`import/no-duplicates`).
 - `npm run build` and `npm test` call bazel and don't work.
 

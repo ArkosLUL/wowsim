@@ -2,6 +2,7 @@
 node_modules
 dist
 binary_dist
+tmp
 wowsimwotlk*
 wowsimcli*
 *.results.tmp
