@@ -31,8 +31,9 @@ The live server: where it runs, how to reach it, what's installed. For table and
   in each query.
 - Rebuild, only with the user's OK: `cd [ac] && docker compose build ac-db-import ac-worldserver &&
   docker compose up -d`. It's ready when "World Initialized" appears in `docker logs ac-worldserver`.
-  Build both: only `ac-db-import` applies module SQL, and a worldserver missing a module's table crash-loops.
-  `ac-db-import` reads `[ac]/modules` live, so even a plain `up -d` applies changed module SQL: check the modules'
+  Build both: `ac-db-import` applies module SQL to the auth, characters and world DBs, and a worldserver missing a
+  module's table crash-loops. The worldserver itself applies mod-playerbots' `acore_playerbots` SQL at startup. Both
+  read `[ac]/modules` live, so a plain `up -d` or worldserver restart applies changed module SQL: check the modules'
   working trees for unfinished edits before any restart. Module C++ goes live only with a worldserver rebuild,
   which compiles the module working trees as they stand, uncommitted edits included.
 - To compile-check C++ without a rebuild, use image `acore/ac-wotlk-build:master`: mount [ac]'s `src/` over its
