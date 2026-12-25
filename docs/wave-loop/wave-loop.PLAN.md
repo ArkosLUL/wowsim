@@ -205,7 +205,7 @@ healer haste caps. Z17c (the user, 2026-11-02), before Z18 too, syncs the server
 - Wave: Z18 next (Z15's follow-ups), on the user's go.
   Z17f landed (EC-UPSTREAM5, the e2e-coverage PLAN: the server's upstream merges up to `cf27b0149`; the user's call,
   2026-12-25), outside the loop: branch `ec-upstream5` off `7db1af013`, fast-forwarded into `master`, so `integration`
-  gets it with the next merge of `master`. Prod not rebuilt and the BiS chain not rerun (the user's call).
+  gets it with the next merge of `master`. Prod rebuilt from it on 2026-12-25; the BiS chain not rerun (the user's call).
   Z17e landed (EC-CLASS-FIX13, the warrior T10 4pc; the user's call, 2026-11-21; base `f6b38c866`, args
   `waveZ17e-build.py`, run `wf_65aeec9a-05b`). No cross-review (one small item, its own review found nothing) and no
   BiS re-baseline (no DPS suite moved beyond the Ymirjar rows). Follow-up: `fury.apl.json` and `fury_sunder.apl.json`
