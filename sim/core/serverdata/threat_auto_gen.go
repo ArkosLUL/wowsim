@@ -327,6 +327,7 @@ var threats = []Threat{
 	{SpellID: 49530, Targets: ThreatTargetsCaster},                                         // Sudden Doom (Rank 3)
 	{SpellID: 49542, Targets: ThreatTargetsCaster},                                         // Bloodworms (Rank 2)
 	{SpellID: 49543, Targets: ThreatTargetsCaster},                                         // Bloodworms (Rank 3)
+	{SpellID: 49622, Targets: ThreatTargetsCaster},                                         // Bonus Mana Regen
 	{SpellID: 49623, Targets: ThreatTargetsCaster},                                         // Effervescence
 	{SpellID: 49796, Targets: ThreatTargetsCaster},                                         // Deathchill
 	{SpellID: 49941, Targets: ThreatTargetsEnemyArea},                                      // Blood Boil (Rank 4)
@@ -460,7 +461,6 @@ var threats = []Threat{
 	{SpellID: 57960, Targets: ThreatTargetsCaster},                                         // Water Shield (Rank 9)
 	{SpellID: 57961, Targets: ThreatTargetsCaster},                                         // Water Shield
 	{SpellID: 57993, Targets: ThreatTargetsCaster},                                         // Envenom (Rank 4)
-	{SpellID: 58410, Targets: ThreatTargetsCaster},                                         // Master Poisoner (Rank 3)
 	{SpellID: 58413, Targets: ThreatTargetsCaster},                                         // Savage Combat (Rank 2)
 	{SpellID: 58426, Targets: ThreatTargetsCaster},                                         // Overkill
 	{SpellID: 58433, Targets: ThreatTargetsEnemyArea},                                      // Volley (Rank 6)
@@ -510,9 +510,12 @@ var threats = []Threat{
 	{SpellID: 60482, Targets: ThreatTargetsCaster},                                         // Pendulum of Telluric Currents
 	{SpellID: 60486, Targets: ThreatTargetsCaster},                                         // Illustration of the Dragon Soul
 	{SpellID: 60487, Targets: ThreatTargetsCaster},                                         // Extract of Necromatic Power
+	{SpellID: 60490, Targets: ThreatTargetsCaster},                                         // Embrace of the Spider
 	{SpellID: 60492, Targets: ThreatTargetsCaster},                                         // Embrace of the Spider
 	{SpellID: 60493, Targets: ThreatTargetsCaster},                                         // Dying Curse
 	{SpellID: 60494, Targets: ThreatTargetsCaster},                                         // Dying Curse
+	{SpellID: 60510, Targets: ThreatTargetsCaster},                                         // Soul Preserver
+	{SpellID: 60519, Targets: ThreatTargetsCaster},                                         // Spark of Life
 	{SpellID: 60520, Targets: ThreatTargetsCaster},                                         // Spark of Life
 	{SpellID: 60525, Targets: ThreatTargetsCaster},                                         // Majestic Dragon Figurine
 	{SpellID: 60529, Targets: ThreatTargetsCaster},                                         // Forethought Talisman
@@ -631,6 +634,7 @@ var threats = []Threat{
 	{SpellID: 65004, Targets: ThreatTargetsCaster},                                         // Alacrity of the Elements
 	{SpellID: 65005, Targets: ThreatTargetsCaster},                                         // Alacrity of the Elements
 	{SpellID: 65006, Targets: ThreatTargetsCaster},                                         // Eye of the Broodmother
+	{SpellID: 65007, Targets: ThreatTargetsCaster},                                         // Eye of the Broodmother
 	{SpellID: 65013, Targets: ThreatTargetsCaster},                                         // Pyrite Infusion
 	{SpellID: 65014, Targets: ThreatTargetsCaster},                                         // Pyrite Infusion
 	{SpellID: 65019, Targets: ThreatTargetsCaster},                                         // Mjolnir Runestone
@@ -710,11 +714,12 @@ var threats = []Threat{
 	{SpellID: 70806, Targets: ThreatTargetsCaster},                                         // Rapid Currents
 	{SpellID: 70831, Targets: ThreatTargetsCaster},                                         // Maelstrom Power
 	{SpellID: 70840, Targets: ThreatTargetsCaster},                                         // Devious Minds
-	{SpellID: 70847, Targets: ThreatTargetsCaster},                                         // Item - Warrior T10 Melee 4P Bonus
 	{SpellID: 70855, Targets: ThreatTargetsCaster},                                         // Blood Drinker
 	{SpellID: 70893, Targets: ThreatTargetsCaster},                                         // Culling the Herd
 	{SpellID: 70940, Targets: ThreatTargetsCaster},                                         // Divine Guardian
 	{SpellID: 71007, Targets: ThreatTargetsCaster},                                         // Stinger
+	{SpellID: 71069, Targets: ThreatTargetsCaster},                                         // Execute GCD Reduced
+	{SpellID: 71072, Targets: ThreatTargetsCaster},                                         // Slam GCD Reduced
 	{SpellID: 71165, Targets: ThreatTargetsCaster},                                         // Molten Core
 	{SpellID: 71175, Targets: ThreatTargetsCaster},                                         // Agile
 	{SpellID: 71177, Targets: ThreatTargetsCaster},                                         // Vicious

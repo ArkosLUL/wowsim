@@ -106,8 +106,8 @@ func (druid *Druid) registerLifebloomSpell() {
 			Tick:          core.SpellEffect{Effect: 0, Min: 53, Max: 53, SP: 0.09518},
 			// AuraEffect::CalculateAmount works out one stack's whole amount, then multiplies it by the stacks
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, _ bool) {
-				dot.SnapshotBaseDamage = wholeHot(sim, target, dot, periodic, tickFlat) * float64(druid.lifeblooms[target.UnitIndex].stacks)
-				dot.SnapshotHotMultiplier(1)
+				dot.SnapshotHot(hotBase(sim, target, dot), periodic, tickFlat)
+				dot.SnapshotBaseDamage *= float64(druid.lifeblooms[target.UnitIndex].stacks)
 			},
 			OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 				taken := scaleFlatTaken(target, druid.lifeblooms[target.UnitIndex].stacks)

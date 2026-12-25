@@ -79,23 +79,25 @@ aura scales the bonus in max only): no damage taken event, no TMI entry.
   swings, own casts, dot ticks, `NOT_A_PROC` triggered spells and an on-use item's damage, which
   `Player::CastItemUseSpell` casts untriggered (`onUseItemDamage`: the explosives, Pyro Rocket, Gnomish
   Lightning Generator; the sapper's hit on the DK too).
-  - It's int32(int32(damage × percent) × the healing taken percents): 50475 has no damage class, so no healing
-    done percent reaches it, Strength of Wrynn's included (`Unit.HealingTakenPctMultiplier`).
+  - It's int32(int32(damage × percent) × the healing done and taken percents), Strength of Wrynn's included.
   - Only off a target that gives XP or honor (`PROC_ATTR_REQ_EXP_OR_HONOR`; `givesXPOrHonor`): above the gray
     level and without `proto.Target.no_xp`, the creature's `NO_XP` flag.
   - Improved Blood Presence adds 5% healing taken a point, in Blood Presence only.
 - **Death Strike**'s heal (45470) is 5% of max health a disease, whole, plus Improved Death Strike's effect 2,
-  25% a point (`spell_dk_death_strike`). It and **Death Pact**'s (48743) have no damage class either: only the
-  healing taken percents reach them (`gainHealingTakenOnly`).
+  25% a point (`spell_dk_death_strike`), then the healing done and taken percents, as **Death Pact**'s (48743).
+- **Raise Dead**'s cooldown is on hold while its ghoul is out and starts in full as it leaves, by Death Pact too.
 - **Improved Unholy Presence** scales the rune cooldown after the grace cut, in whole ms.
 - **Death Coil** and **Rune Strike** are refundable ([miss cost](#miss-cost)). Sudden Doom's Death Coil pays
   nothing.
 - **Rune Strike**'s window (56817, `RuneStrikeAura`) lasts 10 s with one charge, which only a landed main-hand
-  strike takes (spell_proc's default hit mask): a miss keeps the window.
+  strike takes (spell_proc's default hit mask): a miss keeps the window. Threat of Thassarian's off-hand copy (66217)
+  procs neither Necrosis nor Blood-Caked Blade.
   - The press needs the window and 20 runic power (`Spell::prepare`'s CheckCast) and queues the strike for the
     next main-hand swing, which clears the queue (`runeStrikeAtSwing`): a castable strike replaces the swing;
     with the window gone the swing is lost, as CheckCast reads the aura before the power; short of runic power
     it goes white. Combat's end clears it too (`Unit::AttackStop`; `TankDeathknight.Reset`).
+- **Killing Machine** rolls off main-hand white swings alone: its proc flags leave out Rune Strike,
+  `spell_gen_no_offhand_proc` the off hand.
 - **Icebound Fortitude:** 30 + int32((full defense skill − 400) × 0.15) percent, at least 40 with the glyph,
   uncapped. From 467 over 400 it's 100% or more and every hit is 0: aura 87's `AddPct` takes the taken
   multiplier to 0 or below, and `MeleeDamageBonusTaken` and `SpellDamageBonusTaken` clamp at 0. The sim scales
@@ -260,8 +262,10 @@ aura scales the bonus in max only): no damage taken event, no TMI entry.
 - **Honor Among Thieves** procs at the finish phase (spell_proc 51701), one roll a cast, so crit ticks give no
   combo point. Fan of Knives rolls once per hand; Mutilate's hands, poisons and Killing Spree are triggered
   casts of their own, each rolling (`CAN_PROC_FROM_PROCS`).
-- **Master Poisoner** (`SPELL_AURA_MOD_CRIT_CHANCE_FOR_CASTER`) raises only its rogue's crit against a poisoned
-  target, so the sim gives it to that rogue as a buff, not to the raid as a debuff.
+- **Master Poisoner** puts 45176 on the target for 15 s at each landed Deadly or Wound Poison: every attacker's crit
+  chance on it goes up 1% a point (aura 197), not stacking with Heart of the Crusader or Totem of Wrath (spell_group
+  1058; `MasterPoisonerDebuff`).
+- **Tricks of the Trade** takes the first melee or ranged hit that deals damage, or Rupture or Garrote going on.
 - **Glyph of Backstab:** a landed Backstab adds 2 s to Rupture (`extendRupture`).
   - With `GlyphOfBackstabTicks`: 6 s a Rupture cast, to the max duration too, so the seconds tick, at the
     interval Rupture went on with (haste isn't read again). 5 points: 11 ticks unhasted.
@@ -291,8 +295,8 @@ aura scales the bonus in max only): no damage taken event, no TMI entry.
 - **Hunting Party** rolls on each crit tick of Explosive Shot (53352, in spell_proc -53290's mask with
   `TRIGGERED_CAN_PROC`), never on its cast, at 33/66/100%.
 - **Thrill of the Hunt** returns 40% of the shot's truncated base cost, a free Lock and Load shot's too.
-- **Pin** (53548) is a root, so armor cuts its ticks. **Savage Rend** (53582) is a bleed: armor cuts the first
-  hit, not the ticks (`Unit::IsDamageReducedByArmor` finds the bleed per effect only).
+- **Pin** (53548) is a root, so armor cuts its ticks. **Savage Rend** (53582) is a
+  [bleed](damage-and-healing.md#damage), so armor cuts neither its first hit nor its ticks.
 - **Explosive Trap** arms 1 s after it's laid and goes off on the next update after that (`GameObject::Update`).
   The delay counts only with the hunter in combat at the trap's first update, so one whose first update comes
   before the pull arms at once and waits for it (`sim/hunter/explosive_trap.go`).

@@ -87,7 +87,7 @@ type Character struct {
 	// This character's index within its party [0-4].
 	PartyIndex int
 
-	defensiveTrinketCD *Timer
+	healthTrinketCD    *Timer
 	offensiveTrinketCD *Timer
 	conjuredCD         *Timer
 
@@ -711,8 +711,8 @@ func (character *Character) GetMetricsProto() *proto.UnitMetrics {
 	return metrics
 }
 
-func (character *Character) GetDefensiveTrinketCD() *Timer {
-	return character.GetOrInitTimer(&character.defensiveTrinketCD)
+func (character *Character) GetHealthTrinketCD() *Timer {
+	return character.GetOrInitTimer(&character.healthTrinketCD)
 }
 func (character *Character) GetOffensiveTrinketCD() *Timer {
 	return character.GetOrInitTimer(&character.offensiveTrinketCD)

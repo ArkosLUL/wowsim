@@ -178,14 +178,14 @@ func TestImprovedBloodPresenceHealingTaken(t *testing.T) {
 	}
 }
 
-// 50475 has no damage class and no spell_bonus_data row, so it takes no healing done percent: Strength of
-// Wrynn's 30% leaves it alone, where Improved Blood Presence's healing taken still counts.
-func TestBloodPresenceHealSkipsStrengthOfWrynn(t *testing.T) {
+// Unit::SpellHealingBonusDone gives a heal of no damage class the healing done percents too, so 50475 takes
+// Strength of Wrynn's 30% on top of Improved Blood Presence's healing taken.
+func TestBloodPresenceHealTakesStrengthOfWrynn(t *testing.T) {
 	wrynn := &proto.RaidBuffs{StrengthOfWrynn: true}
 	for points, taken := range []float64{1, 1.05, 1.10} {
 		player := parityPlayer(improvedBloodPresence(FrostTalents, points), "p3_frost", swingRotation(48266))
 		entries := runParityIn(t, player, wrynn, func(*proto.Target) {}, 1)
-		if healed := checkPresenceHeals(t, entries, 4, taken); healed["{OtherID: 3, Tag: 1}"] == 0 {
+		if healed := checkPresenceHeals(t, entries, 4, taken*1.3); healed["{OtherID: 3, Tag: 1}"] == 0 {
 			t.Errorf("%d points: no swing healed", points)
 		}
 	}
@@ -247,18 +247,25 @@ func TestBloodPresenceHealNeedsAnXPTarget(t *testing.T) {
 	}
 }
 
-var deathStrikeHealLine = regexp.MustCompile(`^Gained ([\d.]+) health from \{SpellID: 49924\}`)
+// Death Strike's heal (45470) and Death Pact's (48743) have no damage class either: Strength of Wrynn counts twice, as
+// its 30% more health, which the heals are a share of, and as its healing done.
+func TestDeathStrikeHealTakesStrengthOfWrynn(t *testing.T) {
+	healTakesWrynnTwice(t, 49924, FrostTalents, "p3_frost", `{"spellId": 49924, "tag": 1}`)
+}
 
-// Death Strike's heal (45470) has no damage class and no spell_bonus_data row either, so Strength of Wrynn's
-// healing done doesn't reach it: only its 30% more health, which the heal is a share of, does.
-func TestDeathStrikeHealSkipsStrengthOfWrynn(t *testing.T) {
-	rotation := presenceHealRotation(48266, []string{`{"spellId": 49909}`, `{"spellId": 49921, "tag": 1}`},
-		[]string{`{"spellId": 49924, "tag": 1}`})
+func TestDeathPactTakesStrengthOfWrynn(t *testing.T) {
+	healTakesWrynnTwice(t, 48743, UnholyTalents, "p3_uh_dw", `{"spellId": 48743}`, `{"spellId": 49930, "tag": 1}`)
+}
+
+func healTakesWrynnTwice(t *testing.T, healID int, talents, gear string, casts ...string) {
+	t.Helper()
+	healed := regexp.MustCompile(`^Gained ([\d.]+) health from \{SpellID: ` + strconv.Itoa(healID) + `\}`)
+	rotation := presenceHealRotation(48266, []string{`{"spellId": 49909}`, `{"spellId": 49921, "tag": 1}`}, casts)
 	heals := func(buffs *proto.RaidBuffs) []float64 {
-		player := parityPlayer(FrostTalents, "p3_frost", rotation)
+		player := parityPlayer(talents, gear, rotation)
 		var amounts []float64
 		for _, e := range runParityIn(t, player, buffs, func(*proto.Target) {}, 1) {
-			if m := deathStrikeHealLine.FindStringSubmatch(e.text); m != nil {
+			if m := healed.FindStringSubmatch(e.text); m != nil {
 				if amount, _ := strconv.ParseFloat(m[1], 64); amount > 0 {
 					amounts = append(amounts, amount)
 				}
@@ -268,14 +275,14 @@ func TestDeathStrikeHealSkipsStrengthOfWrynn(t *testing.T) {
 	}
 	plain, wrynn := heals(nil), heals(&proto.RaidBuffs{StrengthOfWrynn: true})
 	if len(plain) == 0 {
-		t.Fatal("no Death Strike healed")
+		t.Fatalf("%d never healed", healID)
 	}
 	if len(wrynn) != len(plain) {
 		t.Fatalf("%d heals under Strength of Wrynn, %d without", len(wrynn), len(plain))
 	}
 	for i := range plain {
-		if ratio := wrynn[i] / plain[i]; ratio < 1.29 || ratio > 1.31 {
-			t.Errorf("heal %d: %v under Strength of Wrynn, %v without, want x1.3 for the health", i, wrynn[i], plain[i])
+		if ratio := wrynn[i] / plain[i]; ratio < 1.68 || ratio > 1.7 {
+			t.Errorf("heal %d: %v under Strength of Wrynn, %v without, want x1.3 twice", i, wrynn[i], plain[i])
 		}
 	}
 }

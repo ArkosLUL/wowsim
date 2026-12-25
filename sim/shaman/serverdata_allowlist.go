@@ -32,7 +32,7 @@ func init() {
 		totem(58774), // Mana Spring
 
 		core.ServerConflictAllowance{Spell: core.ActionID{SpellID: 12470}, Field: core.ServerCD, Sim: 0, Server: 9500, KeepSim: true,
-			Why: "a creature only starts a cooldown from a pet bar or PetAI cast (Creature::AddSpellCooldown), and " +
+			Why: "a creature only starts a cooldown from a pet bar or PetAI cast (Spell::SendSpellCooldown), and " +
 				"npc_pet_shaman_fire_elemental casts off its own event timers"},
 
 		core.ServerConflictAllowance{Spell: core.ActionID{SpellID: 2825}, Field: core.ServerCD, Sim: 600000, Server: 300000, KeepSim: true,

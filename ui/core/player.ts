@@ -719,7 +719,7 @@ export class Player<SpecType extends Spec> {
 		let debuffCrit = 0.0;
 
 		const debuffs = this.sim.raid.getDebuffs();
-		if (debuffs.totemOfWrath || debuffs.heartOfTheCrusader) {
+		if (debuffs.totemOfWrath || debuffs.heartOfTheCrusader || debuffs.masterPoisoner) {
 			debuffCrit = 3.0;
 		}
 

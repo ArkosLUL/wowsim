@@ -854,6 +854,9 @@ func (mage *Mage) registerColdSnapCD() {
 			if mage.SummonWaterElemental != nil {
 				mage.SummonWaterElemental.CD.Reset()
 			}
+			if mage.DeepFreeze != nil {
+				mage.DeepFreeze.CD.Reset()
+			}
 		},
 	})
 
@@ -902,7 +905,7 @@ func (mage *Mage) applyFingersOfFrost() {
 	bonusCrit := []float64{0, 17, 34, 50}[mage.Talents.Shatter] * core.CritRatingPerCritChance
 	iceLanceMultiplier := core.TernaryFloat64(mage.HasMajorGlyph(proto.MageMajorGlyph_GlyphOfIceLance), 4, 3)
 
-	var shatterSpells, castChargeSpells, hitChargeSpells []*core.Spell
+	var shatterSpells, chargeSpells []*core.Spell
 
 	mage.FingersOfFrostAura = mage.RegisterAura(core.Aura{
 		Label:     "Fingers of Frost Proc",
@@ -914,16 +917,11 @@ func (mage *Mage) applyFingersOfFrost() {
 				if inMageMask(spell, fofShatterMask) {
 					shatterSpells = append(shatterSpells, spell)
 				}
-				if !inMageMask(spell, fofChargeMask) || spell.ServerSpell().SchoolMask&fofChargeSchools == 0 {
-					continue
-				}
-				// spell_mage_fingers_of_frost: a cast pays at its cast phase, a channel never, and a triggered
-				// spell (missile, tick, explosion) skips the cast phase and pays per landed hit
-				switch {
-				case !spell.Flags.Matches(core.SpellFlagAPL):
-					hitChargeSpells = append(hitChargeSpells, spell)
-				case !spell.Flags.Matches(core.SpellFlagChanneled):
-					castChargeSpells = append(castChargeSpells, spell)
+				// spell_mage_fingers_of_frost: every cast pays, a triggered one (missile, tick, explosion) too, but
+				// not a channel's own
+				if inMageMask(spell, fofChargeMask) && spell.ServerSpell().SchoolMask&fofChargeSchools != 0 &&
+					!spell.Flags.Matches(core.SpellFlagChanneled) {
+					chargeSpells = append(chargeSpells, spell)
 				}
 			}
 		},
@@ -939,13 +937,12 @@ func (mage *Mage) applyFingersOfFrost() {
 			}
 			mage.IceLance.DamageMultiplier /= iceLanceMultiplier
 		},
-		// a tick's proc from Improved Blizzard comes after this (blizzard.go)
-		OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-			if result.Landed() && slices.Contains(hitChargeSpells, spell) {
-				aura.RemoveStack(sim)
-			}
-		},
 	})
+	mage.payFingersOfFrost = func(sim *core.Simulation, spell *core.Spell) {
+		if mage.FingersOfFrostAura.IsActive() && slices.Contains(chargeSpells, spell) {
+			mage.FingersOfFrostAura.RemoveStack(sim)
+		}
+	}
 
 	procChance := []float64{0, .07, .15}[mage.Talents.FingersOfFrost]
 	mage.procFingersOfFrost = func(sim *core.Simulation) {
@@ -962,10 +959,10 @@ func (mage *Mage) applyFingersOfFrost() {
 		},
 		// The charge goes before the roll, as the proc system takes charges before it triggers anything, so a
 		// cast that procs keeps both. spell_proc 44545 rolls at the cast, hit or miss (Cone of Cold too, which
-		// the sim lacks); Improved Blizzard rolls its own on each landed tick (blizzard.go).
+		// the sim lacks); a Blizzard tick pays and rolls in blizzard.go.
 		OnCastComplete: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell) {
-			if mage.FingersOfFrostAura.IsActive() && slices.Contains(castChargeSpells, spell) {
-				mage.FingersOfFrostAura.RemoveStack(sim)
+			if spell != mage.blizzardTick {
+				mage.payFingersOfFrost(sim, spell)
 			}
 			if spell == mage.Frostbolt || spell == mage.FrostfireBolt {
 				mage.procFingersOfFrost(sim)

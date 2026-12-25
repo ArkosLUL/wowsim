@@ -259,15 +259,15 @@ dps_results: {
 dps_results: {
  key: "TestProtection-AllItems-DislodgedForeignObject-50348"
  value: {
-  dps: 3354.51883
-  tps: 8180.87567
+  dps: 3329.89617
+  tps: 8117.49693
  }
 }
 dps_results: {
  key: "TestProtection-AllItems-DislodgedForeignObject-50353"
  value: {
-  dps: 3339.31933
-  tps: 8147.3934
+  dps: 3319.76633
+  tps: 8097.06398
  }
 }
 dps_results: {
@@ -322,8 +322,8 @@ dps_results: {
 dps_results: {
  key: "TestProtection-AllItems-EyeoftheBroodmother-45308"
  value: {
-  dps: 3309.145
-  tps: 8098.56443
+  dps: 3303.96717
+  tps: 8085.23669
  }
 }
 dps_results: {
@@ -477,8 +477,8 @@ dps_results: {
 dps_results: {
  key: "TestProtection-AllItems-Lavanthor'sTalisman-37872"
  value: {
-  dps: 3260.426
-  tps: 7981.73677
+  dps: 3261.88217
+  tps: 7985.48494
  }
 }
 dps_results: {
@@ -750,8 +750,8 @@ dps_results: {
 dps_results: {
  key: "TestProtection-AllItems-SparkofLife-37657"
  value: {
-  dps: 3339.603
-  tps: 8174.93344
+  dps: 3282.289
+  tps: 8031.96993
  }
 }
 dps_results: {

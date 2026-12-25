@@ -70,9 +70,10 @@ func LoadCatalogRows(db *sql.DB, dbcDir string) (*CatalogRows, error) {
 		rows.Areas = append(rows.Areas, AreaRow{ID: id, Map: cdbc.areas[id]})
 	}
 	for _, id := range sortedKeys(cdbc.spells) {
-		s := cdbc.spells[id]
-		s.Profession = createSpellProfession(cdbc.skillAbilities, id)
-		rows.Spells = append(rows.Spells, s)
+		if s, ok := cdbc.spells[id].createSpell(id); ok {
+			s.Profession = createSpellProfession(cdbc.skillAbilities, id)
+			rows.Spells = append(rows.Spells, s)
+		}
 	}
 	return rows, nil
 }
@@ -121,6 +122,18 @@ func selectFrom(table string, columns ...string) string {
 		parts[i] = fmt.Sprintf("COALESCE(`%s`, %s)", column, zero)
 	}
 	return "SELECT " + strings.Join(parts, ", ") + " FROM " + table
+}
+
+func (c *catalogDBC) overrideCreateSpell(id int32, name string, numbers []sql.NullInt32) {
+	spell := c.spells[id]
+	if spell == nil {
+		spell = &createSpellColumns{}
+		c.spells[id] = spell
+	}
+	if name != "" {
+		spell.name = name
+	}
+	overrideNumbers(spell.numbers(), numbers)
 }
 
 // applyCatalogDBCOverrides applies the acore_world *_dbc tables, which replace same-id DBC records.
@@ -189,37 +202,20 @@ func applyCatalogDBCOverrides(db *sql.DB, c *catalogDBC) error {
 			c.areas[id] = mapID
 			return err
 		}},
-		{"spell_dbc", selectFrom("spell_dbc", append(append(append(append([]string{"ID", "Name_Lang_enUS"},
+		{"spell_dbc", "SELECT " + quotedColumns(append(append(append(append([]string{"ID", "Name_Lang_enUS"},
 			columnList("Effect_", 1, 3)...), columnList("EffectItemType_", 1, 3)...),
-			columnList("Reagent_", 1, spellReagentSlots)...), columnList("ReagentCount_", 1, spellReagentSlots)...)...), func(r *sql.Rows) error {
+			columnList("Reagent_", 1, spellReagentSlots)...), columnList("ReagentCount_", 1, spellReagentSlots)...)) + " FROM spell_dbc", func(r *sql.Rows) error {
 			var id int32
-			var name string
-			var effects, itemTypes [3]int32
-			var reagents, counts [spellReagentSlots]int32
+			var name sql.NullString
+			numbers := make([]sql.NullInt32, 2*3+2*spellReagentSlots)
 			dest := []any{&id, &name}
-			for i := range effects {
-				dest = append(dest, &effects[i])
-			}
-			for i := range itemTypes {
-				dest = append(dest, &itemTypes[i])
-			}
-			for i := range reagents {
-				dest = append(dest, &reagents[i])
-			}
-			for i := range counts {
-				dest = append(dest, &counts[i])
+			for i := range numbers {
+				dest = append(dest, &numbers[i])
 			}
 			if err := r.Scan(dest...); err != nil {
 				return err
 			}
-			if name == "" {
-				name = c.spells[id].Name
-			}
-			if s, ok := createSpell(id, name, effects, itemTypes, reagents, counts); ok {
-				c.spells[id] = s
-			} else {
-				delete(c.spells, id)
-			}
+			c.overrideCreateSpell(id, name.String, numbers)
 			return nil
 		}},
 	}

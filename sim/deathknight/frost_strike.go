@@ -32,20 +32,14 @@ func (dk *Deathknight) newFrostStrikeHitSpell(isMH bool) *core.Spell {
 			IgnoreHaste: true,
 		},
 
-		BonusCritRating:  (dk.annihilationCritBonus() + dk.darkrunedBattlegearCritBonus()) * core.CritRatingPerCritChance,
-		DamageMultiplier: dk.bloodOfTheNorthCoeff(),
-		CritMultiplier:   dk.bonusCritMultiplier(dk.Talents.GuileOfGorefiend),
-		ThreatMultiplier: 1,
+		BonusCritRating:    (dk.annihilationCritBonus() + dk.darkrunedBattlegearCritBonus()) * core.CritRatingPerCritChance,
+		DamageMultiplier:   dk.bloodOfTheNorthCoeff(),
+		TotalPctMultiplier: core.TernaryFloat64(isMH, 1, dk.nervesOfColdSteelBonus()),
+		CritMultiplier:     dk.bonusCritMultiplier(dk.Talents.GuileOfGorefiend),
+		ThreatMultiplier:   1,
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-			var baseDamage float64
-			if isMH {
-				baseDamage = core.ApplyPct(normalizedStrikeBase(sim, spell, true, spell.Direct.Roll(sim)), spell.Direct.WeaponPct)
-			} else {
-				// Spell::EffectWeaponDmg applies the hand's TOTAL_PCT to physical strikes only, so this Frost
-				// one skips the off hand's half and Nerves of Cold Steel, on the weapon and the fixed bonus alike.
-				baseDamage = core.ApplyPct(normalizedStrikeBase(sim, spell, false, spell.Direct.Roll(sim)), spell.Direct.WeaponPct)
-			}
+			baseDamage := core.ApplyPct(normalizedStrikeBase(sim, spell, isMH, spell.Direct.Roll(sim)), spell.Direct.WeaponPct)
 			donePct := dk.glacielRotBonus(target) *
 				dk.RoRTSBonus(target) *
 				dk.mercilessCombatBonus(sim)

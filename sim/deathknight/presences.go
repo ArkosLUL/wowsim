@@ -1,7 +1,6 @@
 package deathknight
 
 import (
-	"math"
 	"slices"
 	"time"
 
@@ -123,11 +122,7 @@ func (dk *Deathknight) registerBloodPresenceHeal() {
 		if pct == 0 || damage <= 0 || !dk.givesXPOrHonor(target) {
 			return
 		}
-		// the script hands the heal a whole amount, and the healing taken percent truncates again. 50475 has
-		// no damage class and no spell_bonus_data row, so Unit::SpellHealingBonusDone hands it back before
-		// any healing done percent: Strength of Wrynn's doesn't reach it
-		heal := math.Trunc(damage * pct / 100)
-		dk.GainHealth(sim, math.Trunc(heal*dk.HealingTakenPctMultiplier()), healthMetrics)
+		dk.GainHealing(sim, damage*pct/100, healthMetrics)
 	}
 
 	aura := core.MakePermanent(dk.RegisterAura(core.Aura{
@@ -148,13 +143,6 @@ func (dk *Deathknight) registerBloodPresenceHeal() {
 			dk.bloodPresenceHeal(sim, result.Target, result.Damage)
 		},
 	})
-}
-
-// gainHealingTakenOnly is a heal of a spell with no damage class and no spell_bonus_data row (Death Strike's
-// 45470, Death Pact's 48743): Unit::SpellHealingBonusDone hands the amount back, so no healing done percent
-// reaches it, Strength of Wrynn's included, only the healing taken percents.
-func (dk *Deathknight) gainHealingTakenOnly(sim *core.Simulation, amount float64, metrics *core.ResourceMetrics) {
-	dk.GainHealth(sim, math.Trunc(math.Trunc(amount)*dk.HealingTakenPctMultiplier()), metrics)
 }
 
 // givesXPOrHonor is Player::isHonorOrXPTarget, which 63611's proc asks for (PROC_ATTR_REQ_EXP_OR_HONOR): the

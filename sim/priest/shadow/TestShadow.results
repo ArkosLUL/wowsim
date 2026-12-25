@@ -266,8 +266,8 @@ dps_results: {
 dps_results: {
  key: "TestShadow-AllItems-EphemeralSnowflake-50260"
  value: {
-  dps: 8332.62617
-  tps: 5744.54519
+  dps: 8343.337
+  tps: 5753.20954
  }
 }
 dps_results: {
@@ -294,8 +294,8 @@ dps_results: {
 dps_results: {
  key: "TestShadow-AllItems-EyeoftheBroodmother-45308"
  value: {
-  dps: 8472.84383
-  tps: 5840.63275
+  dps: 8471.11333
+  tps: 5839.4214
  }
 }
 dps_results: {
@@ -385,8 +385,8 @@ dps_results: {
 dps_results: {
  key: "TestShadow-AllItems-GnomishLightningGenerator-41121"
  value: {
-  dps: 8276.5575
-  tps: 5705.29689
+  dps: 8288.39517
+  tps: 5713.46825
  }
 }
 dps_results: {
@@ -420,8 +420,8 @@ dps_results: {
 dps_results: {
  key: "TestShadow-AllItems-IncisorFragment-37723"
  value: {
-  dps: 8127.31067
-  tps: 5601.01502
+  dps: 8142.9325
+  tps: 5611.86327
  }
 }
 dps_results: {
@@ -455,8 +455,8 @@ dps_results: {
 dps_results: {
  key: "TestShadow-AllItems-Lavanthor'sTalisman-37872"
  value: {
-  dps: 8127.31067
-  tps: 5601.01502
+  dps: 8142.9325
+  tps: 5611.86327
  }
 }
 dps_results: {
@@ -476,8 +476,8 @@ dps_results: {
 dps_results: {
  key: "TestShadow-AllItems-NevermeltingIceCrystal-50259"
  value: {
-  dps: 8461.071
-  tps: 5831.2712
+  dps: 8489.3615
+  tps: 5851.42576
  }
 }
 dps_results: {
@@ -665,15 +665,15 @@ dps_results: {
 dps_results: {
  key: "TestShadow-AllItems-SparkofLife-37657"
  value: {
-  dps: 8226.4055
-  tps: 5669.97156
+  dps: 8228.05733
+  tps: 5671.32439
  }
 }
 dps_results: {
  key: "TestShadow-AllItems-SphereofRedDragon'sBlood-37166"
  value: {
-  dps: 8145.29033
-  tps: 5613.77852
+  dps: 8157.95683
+  tps: 5622.31227
  }
 }
 dps_results: {
@@ -756,8 +756,8 @@ dps_results: {
 dps_results: {
  key: "TestShadow-AllItems-TomeofArcanePhenomena-36972"
  value: {
-  dps: 8351.0205
-  tps: 5756.09394
+  dps: 8368.26217
+  tps: 5768.28424
  }
 }
 dps_results: {
@@ -791,8 +791,8 @@ dps_results: {
 dps_results: {
  key: "TestShadow-AllItems-WingedTalisman-37844"
  value: {
-  dps: 8261.54733
-  tps: 5694.72349
+  dps: 8267.168
+  tps: 5698.74188
  }
 }
 dps_results: {

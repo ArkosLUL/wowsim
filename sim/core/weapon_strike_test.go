@@ -64,7 +64,7 @@ func TestStrikeDamageRollsWholeValues(t *testing.T) {
 
 // The off hand's half and Dual Wield Specialization are its TOTAL_PCT, which a physical strike's weapon and
 // fixed bonus take before truncating: the probe's Mutilate, int(181 × 0.78) = 141. A strike off the physical
-// school takes neither (Lava Lash, Frost Strike).
+// school takes only those two of it, after its weapon's roll (Lava Lash, Frost Strike).
 func TestStrikeHandPercent(t *testing.T) {
 	sim := SetupFakeSim()
 	unit, target := strikeTestUnits()
@@ -88,12 +88,28 @@ func TestStrikeHandPercent(t *testing.T) {
 	}
 
 	lavaLash := &Spell{Unit: unit, ProcMask: ProcMaskMeleeOHSpecial, SpellSchool: SpellSchoolFire, TotalPctMultiplier: 1}
-	if got := lavaLash.StrikeFixed(181, OffHand); got != 181 {
-		t.Errorf("a fire strike's fixed bonus %v, want 181", got)
+	if got := lavaLash.StrikeFixed(181, OffHand); got != 90 {
+		t.Errorf("a fire strike's fixed bonus %v, want 90", got)
 	}
-	// int(153 + 177.4)
-	if got := lavaLash.OHNormalizedStrikeDamage(sim, 1461); got != 330 {
-		t.Errorf("a fire strike's off-hand weapon damage %v, want 330", got)
+	// int(int(153 + 177.4) × 0.5)
+	if got := lavaLash.OHNormalizedStrikeDamage(sim, 1461); got != 165 {
+		t.Errorf("a fire strike's off-hand weapon damage %v, want 165", got)
+	}
+	if got := lavaLash.StrikeAverageDamage(unit.AutoAttacks.OH(), OffHand, 1.7, 1400, 0); got != (153+170)*0.5 {
+		t.Errorf("a fire strike's expected off-hand weapon damage %v, want %v", got, (153+170)*0.5)
+	}
+
+	frostStrike := &Spell{Unit: unit, ProcMask: ProcMaskMeleeOHSpecial, SpellSchool: SpellSchoolFrost, TotalPctMultiplier: 1.25}
+	if got := frostStrike.StrikeFixed(250, OffHand); got != 156 {
+		t.Errorf("a frost strike's fixed bonus with a 25%% off-hand aura %v, want 156", got)
+	}
+	// int(330 × 0.625)
+	if got := frostStrike.OHNormalizedStrikeDamage(sim, 1461); got != 206 {
+		t.Errorf("a frost strike's off-hand weapon damage with a 25%% off-hand aura %v, want 206", got)
+	}
+	unit.AutoAttacks.mh.Weapon = unit.AutoAttacks.oh.Weapon
+	if got := frostStrike.MHNormalizedStrikeDamage(sim, 1461); got != 330 {
+		t.Errorf("a frost strike's main-hand weapon damage %v, want 330", got)
 	}
 }
 

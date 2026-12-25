@@ -53,8 +53,7 @@ func (druid *Druid) empoweredRejuvenation() []core.SpellMod {
 }
 
 // hotSnapshot is a hot's amount as AuraEffect::CalculateAmount takes it: the roll and the healing power with the
-// SPELLMOD_DOT percents, but not the healing done percents, which each tick takes. The spell's DamageMultiplier is
-// its direct heal's.
+// healing done and SPELLMOD_DOT percents. The spell's DamageMultiplier is its direct heal's.
 func hotSnapshot(periodic float64) core.OnSnapshot {
 	return hotSnapshotWith(periodic, 0, nil)
 }
@@ -67,8 +66,7 @@ func hotSnapshotWith(periodic float64, flat float64, extra func(target *core.Uni
 		if extra != nil {
 			multiplier *= extra(target)
 		}
-		dot.SnapshotBaseDamage = dot.Tick.Roll(sim) + core.PowerBonus(dot.Tick.SP, dot.Spell.HealingPower(target)) + flat/multiplier
-		dot.SnapshotHotMultiplier(multiplier)
+		dot.SnapshotHot(hotBase(sim, target, dot), multiplier, flat)
 	}
 }
 
@@ -76,10 +74,8 @@ func tickHot(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 	dot.CalcAndDealPeriodicSnapshotHealing(sim, target, dot.OutcomeTick)
 }
 
-// wholeHot is a hot's whole amount for one stack, what SpellHealingBonusDone returns for it, a flat SPELLMOD_DOT
-// added after the percents.
-func wholeHot(sim *core.Simulation, target *core.Unit, dot *core.Dot, periodic float64, flat float64) float64 {
-	return max(0, math.Trunc((dot.Tick.Roll(sim)+core.PowerBonus(dot.Tick.SP, dot.Spell.HealingPower(target)))*periodic+flat))
+func hotBase(sim *core.Simulation, target *core.Unit, dot *core.Dot) float64 {
+	return dot.Tick.Roll(sim) + core.PowerBonus(dot.Tick.SP, dot.Spell.HealingPower(target))
 }
 
 func (druid *Druid) registerHealingTouchSpell() {
@@ -355,16 +351,16 @@ func (druid *Druid) registerSwiftmendSpell() {
 				return
 			}
 			// Spell::EffectHeal: the effect's 1 plus the ticks of the hot as the target would take one, and no
-			// healing done or taken of Swiftmend's own
-			done := hot.HotTickHealing()
-			// the server's tick takes the hot caster's whole healing done, Strength of Wrynn's included. Its
-			// stand-in sits in the target's HealingTakenMultiplier, which TickHealingTaken skips
+			// healing done or taken of Swiftmend's own. The hot's amount has its caster's healing done percents,
+			// and EffectHeal multiplies it by them once more, Strength of Wrynn's included, whose stand-in sits in
+			// the target's HealingTakenMultiplier
+			again := float64(hot.Spell.Unit.HealingDonePctMultiplier())
 			if pct := target.HealingTakenPctMultiplier(); pct > 0 {
 				// whole percents, so float drift in the multipliers can't cost a point
 				wrynn := math.Round((target.PseudoStats.HealingTakenMultiplier/pct - 1) * 100)
-				done = math.Trunc(done * (1 + wrynn/100))
+				again *= 1 + wrynn/100
 			}
-			tick := hot.TickHealingTaken(target, done)
+			tick := hot.TickHealingTaken(target, float64(int32(float32(hot.HotTickHealing()*again))))
 			baseHealing := spell.Direct.Roll(sim) + float64(ticks)*tick
 			if t8 {
 				baseHealing = math.Trunc(float64(float32(baseHealing) * t8Mod))

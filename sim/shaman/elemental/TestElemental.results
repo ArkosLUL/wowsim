@@ -392,8 +392,8 @@ dps_results: {
 dps_results: {
  key: "TestElemental-AllItems-EyeoftheBroodmother-45308"
  value: {
-  dps: 7776.405
-  tps: 4464.79347
+  dps: 7775.3875
+  tps: 4464.22192
  }
 }
 dps_results: {
@@ -812,8 +812,8 @@ dps_results: {
 dps_results: {
  key: "TestElemental-AllItems-SparkofLife-37657"
  value: {
-  dps: 7583.86733
-  tps: 4381.165
+  dps: 7576.5965
+  tps: 4379.12398
  }
 }
 dps_results: {

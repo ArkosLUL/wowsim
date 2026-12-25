@@ -47,8 +47,13 @@ func (druid *Druid) registerTyphoonSpell() {
 			baseDamage := spell.Direct.Roll(sim) + core.PowerBonus(spell.Direct.SP, spell.SpellPower())
 			spell.AoECapUnits = len(sim.Encounter.Targets)
 			results := make([]*core.SpellResult, len(sim.Encounter.TargetUnits))
+			crit := false
 			for i, aoeTarget := range sim.Encounter.TargetUnits {
 				results[i] = spell.CalcDamage(sim, aoeTarget, baseDamage, spell.OutcomeMagicHitAndCrit)
+				crit = crit || results[i].DidCrit()
+			}
+			if crit {
+				druid.rollNaturesGrace(sim)
 			}
 			spell.WaitTravelTime(sim, func(sim *core.Simulation) {
 				for _, result := range results {

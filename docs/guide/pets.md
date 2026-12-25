@@ -97,9 +97,8 @@ The files: [sim architecture](sim-architecture.md#classes-items-encounters).
   the target is in range. The Gargoyle casts from its summon spot, 3 yd off the DK's front left, its straight
   drop from 15 yd up nudged 0.2 yd along his facing (`PointMovementGenerator::DoInitialize`;
   `gargoyleSpotDistance`): 27.76 yd from a target 30 yd off the DK. The Rune Weapon casts from the DK's spot.
-- A hunter pet's reach is 1.5 × its family's scale (`hunterPetReach`; `Pet::GetNativeObjectScale` from level
-  60: CreatureFamily.dbc's maxScale, 1 for the families it pins), so its `ScaleBonus` starts at that scale − 1
-  and a scale aura adds to it: a crocolisk's 0.9, a serpent's 1.2.
+- A hunter pet's reach is 1.5 for every family (`hunterPetReach`): its creature's DisplayScale is 1, whatever
+  CreatureFamily.dbc's maxScale, and a scale aura adds to it.
 - A hunter pet stops at the target's reach plus its own before any scale aura (`standAtReachOf`), and keeps that
   spot under Bloodlust: PetAI's angled path to the spot behind mostly comes back INCOMPLETE or NOPATH, so it
   walks to `GetNearPoint2D`'s ring point, both reaches out. Live, about a third of stops land at exactly the
@@ -113,11 +112,21 @@ The files: [sim architecture](sim-architecture.md#classes-items-encounters).
 ## Guardian AIs
 
 A scripted AI casts off event timers on the guardian's own updates, counted from the update before it engages
-(`Pet.AIClockStart`), with no GCD. A script cast starts no creature cooldown (`Creature::AddSpellCooldown` is
-PetAI's and the pet bar's), so its DBC recovery time never runs. `TestPetsCastsRecords` replays recorded
+(`Pet.AIClockStart`), with no GCD. A script cast starts no creature cooldown (`Spell::SendSpellCooldown` needs a
+CharmInfo: PetAI's and the pet bar's casts), so its DBC recovery time never runs. `TestPetsCastsRecords` replays recorded
 Fire Elemental lives and Mirror Image summons, `pets_casts.jsonl`, against both AIs
 ([simval README](../../tools/simval/README.md#damage-probe)).
 
+- **Hunter pets** (PetAI): the autocast skips an ability with no direct damage while its aura is up on the target
+  (Poison Spit, Scorpid Poison, Spore Cloud). Under the Playerbot switch Roar of Recovery waits for 20% mana.
+- **Army of the Dead** (`npc_pet_dk_army_of_the_dead`, a CombatAI; `sim/deathknight/army_of_the_dead.go`): a ghoul
+  rises defensive and stands there until something engages it, then rolls Claw (47468) every 5 to 10 s, the first
+  after such a wait too. Its Leap (47482) deals no damage.
+  - The ghouls that are out engage on their owner's first attack after the channel, on a hit he takes, and on a raid
+    boss's combat pulse at 0, 5, 10 s… of the fight (`BossAI::_JustEngagedWith`, `CreatureAI::DoZoneInCombat`; read
+    from the source, not measured). The boss dummy doesn't pulse, so a recording has only the first two.
+  - Not modelled: beside a plain mob that fights back they engage about 1 s after they rise; the core path is
+    unknown.
 - **Greater Fire Elemental** (`npc_pet_shaman_fire_elemental`; `FireElemental.runEvents`): Fire Nova 5–20 s
   in, then every 8–15 s; Fire Blast (57984) 5–20 s in, then every 4–8 s, in whole ms.
   - Fire Nova is magic class, so its 2 s cast scales with cast speed: 1904 ms under Wrath of Air.

@@ -101,15 +101,15 @@ func TestReadCreateSpells(t *testing.T) {
 	aura[spellFieldID] = 3
 	aura[spellFieldEffect] = SpellEffectApplyAura
 
-	got := readCreateSpells(mustParse(t, buildDBC(234, [][]uint32{cut, randomLoot, aura}, "\x00Bold Cardinal Ruby\x00")))
-	s := got[66447]
+	columns := readCreateSpellColumns(mustParse(t, buildDBC(234, [][]uint32{cut, randomLoot, aura}, "\x00Bold Cardinal Ruby\x00")))
+	s, _ := columns[66447].createSpell(66447)
 	if s.Name != "Bold Cardinal Ruby" || len(s.Creates) != 1 || s.Creates[0] != 40111 || len(s.Reagents) != 1 || s.Reagents[0] != 36919 {
 		t.Errorf("cut = %+v", s)
 	}
-	if !got[2].SpellLoot || len(got[2].Creates) != 0 {
-		t.Errorf("random item spell = %+v", got[2])
+	if s, _ := columns[2].createSpell(2); !s.SpellLoot || len(s.Creates) != 0 {
+		t.Errorf("random item spell = %+v", s)
 	}
-	if _, ok := got[3]; ok {
+	if _, ok := columns[3].createSpell(3); ok {
 		t.Error("kept a spell that creates nothing")
 	}
 }

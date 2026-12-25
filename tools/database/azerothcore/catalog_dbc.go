@@ -87,7 +87,7 @@ type catalogDBC struct {
 	maps            map[int32]CatalogMapRow
 	mapDifficulties map[int32]MapDifficultyRow // by MapDifficulty id
 	skillAbilities  map[int32]int32            // spell -> skill line
-	spells          map[int32]CreateSpellRow
+	spells          map[int32]*createSpellColumns
 	achievements    map[int32]AchievementRewardRow // name and map only
 	areas           map[int32]int32                // area -> map
 	taxiPathMaps    map[int32]int32                // taxi path -> map of its first node
@@ -106,7 +106,7 @@ func readCatalogDBC(files map[string]*DBCFile) (*catalogDBC, error) {
 		maps:            readMaps(files["Map.dbc"]),
 		mapDifficulties: readMapDifficulties(files["MapDifficulty.dbc"]),
 		skillAbilities:  readSkillAbilities(files["SkillLineAbility.dbc"]),
-		spells:          readCreateSpells(files["Spell.dbc"]),
+		spells:          readCreateSpellColumns(files["Spell.dbc"]),
 		achievements:    readAchievements(files["Achievement.dbc"]),
 		areas:           readAreas(files["AreaTable.dbc"]),
 		taxiPathMaps:    readTaxiPathMaps(files["TaxiPathNode.dbc"]),
@@ -195,36 +195,45 @@ func readSkillAbilities(f *DBCFile) map[int32]int32 {
 	return out
 }
 
-// readCreateSpells keeps spells that create an item or roll spell loot.
-func readCreateSpells(f *DBCFile) map[int32]CreateSpellRow {
-	out := map[int32]CreateSpellRow{}
+type createSpellColumns struct {
+	name               string
+	effects, itemTypes [3]int32
+	reagents, counts   [spellReagentSlots]int32
+}
+
+func (c *createSpellColumns) numbers() (fields []*int32) {
+	for _, columns := range [][]int32{c.effects[:], c.itemTypes[:], c.reagents[:], c.counts[:]} {
+		for i := range columns {
+			fields = append(fields, &columns[i])
+		}
+	}
+	return fields
+}
+
+func readCreateSpellColumns(f *DBCFile) map[int32]*createSpellColumns {
+	out := make(map[int32]*createSpellColumns, f.RecordCount)
 	for row := 0; row < f.RecordCount; row++ {
-		var effects, itemTypes [3]int32
-		for i := 0; i < 3; i++ {
-			effects[i] = f.Int32(row, spellFieldEffect+i)
-			itemTypes[i] = f.Int32(row, spellFieldEffectItemType+i)
+		c := &createSpellColumns{name: f.String(row, spellFieldName)}
+		for i := range c.effects {
+			c.effects[i] = f.Int32(row, spellFieldEffect+i)
+			c.itemTypes[i] = f.Int32(row, spellFieldEffectItemType+i)
 		}
-		var reagents, counts [spellReagentSlots]int32
-		for i := 0; i < spellReagentSlots; i++ {
-			reagents[i] = f.Int32(row, spellFieldReagent+i)
-			counts[i] = f.Int32(row, spellFieldReagentCount+i)
+		for i := range c.reagents {
+			c.reagents[i] = f.Int32(row, spellFieldReagent+i)
+			c.counts[i] = f.Int32(row, spellFieldReagentCount+i)
 		}
-		if s, ok := createSpell(f.Int32(row, spellFieldID), f.String(row, spellFieldName), effects, itemTypes, reagents, counts); ok {
-			out[s.ID] = s
-		}
+		out[f.Int32(row, spellFieldID)] = c
 	}
 	return out
 }
 
-// createSpell builds a CreateSpellRow from Spell.dbc (or spell_dbc) columns, or reports that the
-// spell creates nothing.
-func createSpell(id int32, name string, effects, itemTypes [3]int32, reagents, counts [spellReagentSlots]int32) (CreateSpellRow, bool) {
-	s := CreateSpellRow{ID: id, Name: name}
+func (c *createSpellColumns) createSpell(id int32) (CreateSpellRow, bool) {
+	s := CreateSpellRow{ID: id, Name: c.name}
 	for i := 0; i < 3; i++ {
-		switch effects[i] {
+		switch c.effects[i] {
 		case SpellEffectCreateItem, SpellEffectCreateItem2:
-			if itemTypes[i] > 0 {
-				s.Creates = append(s.Creates, itemTypes[i])
+			if c.itemTypes[i] > 0 {
+				s.Creates = append(s.Creates, c.itemTypes[i])
 			} else {
 				s.SpellLoot = true
 			}
@@ -236,8 +245,8 @@ func createSpell(id int32, name string, effects, itemTypes [3]int32, reagents, c
 		return s, false
 	}
 	for i := 0; i < spellReagentSlots; i++ {
-		if reagents[i] > 0 && counts[i] > 0 {
-			s.Reagents = append(s.Reagents, reagents[i])
+		if c.reagents[i] > 0 && c.counts[i] > 0 {
+			s.Reagents = append(s.Reagents, c.reagents[i])
 		}
 	}
 	return s, true

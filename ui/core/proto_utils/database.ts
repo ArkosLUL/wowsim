@@ -39,6 +39,7 @@ const ANY_REFORGING: Reforging = { enabled: true, percentage: REFORGE_MAX_PERCEN
 // 13377 is the fire elemental's Fire Shield aura; Wowhead only has its damage tick, 13376.
 const spellTooltipRedirects: Record<number, number> = {
 	13377: 13376,
+	45176: 58410,
 };
 
 const dbUrlJson = '/wotlk/assets/database/db.json';

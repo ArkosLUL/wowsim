@@ -93,10 +93,9 @@ func (priest *Priest) registerPrayerOfHealingSpell() {
 				TickLength:    time.Second * 3,
 				TicksCanCrit:  false,
 				OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, _ bool) {
-					// int32(CalculatePct(int32(heal), 20) / GetMaxTicks()); each tick then takes the healing done
+					// int32(CalculatePct(int32(heal), 20) / GetMaxTicks()); the hot then takes the healing done
 					// percents and the target's healing taken again
-					dot.SnapshotBaseDamage = float64(int32(core.ApplyPct(glyphHeal, 0.2)) / 2)
-					dot.SnapshotHotMultiplier(1)
+					dot.SnapshotHot(float64(int32(core.ApplyPct(glyphHeal, 0.2))/2), 1, 0)
 				},
 				OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 					dot.CalcAndDealPeriodicSnapshotHealing(sim, target, dot.OutcomeTick)

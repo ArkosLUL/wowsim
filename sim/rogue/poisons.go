@@ -1,7 +1,6 @@
 package rogue
 
 import (
-	"math"
 	"strconv"
 	"time"
 
@@ -22,28 +21,15 @@ func (rogue *Rogue) registerPoisonAuras() {
 		})
 	}
 	if rogue.Talents.MasterPoisoner > 0 {
-		rogue.masterPoisonerAura = core.MasterPoisonerAura(&rogue.Unit, rogue.Talents.MasterPoisoner)
-		// gainMasterPoisoner/loseMasterPoisoner activate and deactivate this aura by hand, so its own
-		// timer must never run out from under them: it needs to hold for as long as the ref count
-		// says a poison is up, not just its first 15s.
-		rogue.masterPoisonerAura.Duration = core.NeverExpires
+		rogue.masterPoisonerDebuffAuras = rogue.NewEnemyAuraArray(func(target *core.Unit) *core.Aura {
+			return core.MasterPoisonerDebuff(target, rogue.Talents.MasterPoisoner)
+		})
 	}
 }
 
-// gainMasterPoisoner and loseMasterPoisoner reference-count the rogue's own Deadly/Wound Poison
-// instances, since the crit aura lives on the rogue, not per target: it stays up as long as any of
-// them is.
-func (rogue *Rogue) gainMasterPoisoner(sim *core.Simulation) {
-	rogue.masterPoisonerActiveCount++
-	if rogue.masterPoisonerActiveCount == 1 {
-		rogue.masterPoisonerAura.Activate(sim)
-	}
-}
-
-func (rogue *Rogue) loseMasterPoisoner(sim *core.Simulation) {
-	rogue.masterPoisonerActiveCount--
-	if rogue.masterPoisonerActiveCount == 0 {
-		rogue.masterPoisonerAura.Deactivate(sim)
+func (rogue *Rogue) applyMasterPoisoner(sim *core.Simulation, target *core.Unit) {
+	if rogue.Talents.MasterPoisoner > 0 {
+		rogue.masterPoisonerDebuffAuras.Get(target).Activate(sim)
 	}
 }
 
@@ -106,17 +92,11 @@ func (rogue *Rogue) registerDeadlyPoisonSpell() {
 					if rogue.Talents.SavageCombat > 0 {
 						rogue.savageCombatDebuffAuras.Get(aura.Unit).Activate(sim)
 					}
-					if rogue.Talents.MasterPoisoner > 0 {
-						rogue.gainMasterPoisoner(sim)
-					}
 					gainRoguePoisonPresent(sim, aura.Unit)
 				},
 				OnExpire: func(aura *core.Aura, sim *core.Simulation) {
 					if rogue.Talents.SavageCombat > 0 {
 						rogue.savageCombatDebuffAuras.Get(aura.Unit).Deactivate(sim)
-					}
-					if rogue.Talents.MasterPoisoner > 0 {
-						rogue.loseMasterPoisoner(sim)
 					}
 					loseRoguePoisonPresent(sim, aura.Unit)
 				},
@@ -126,13 +106,13 @@ func (rogue *Rogue) registerDeadlyPoisonSpell() {
 			AffectedByCastSpeed: rogue.deadlyPoisonAddsTicks(),
 			TickHaste:           core.MeleeHasteAddsTicks,
 			TicksCanCrit:        canCrit,
-			Tick:                core.SpellEffect{Effect: 0, Min: 74, Max: 74, AP: 0.03},
+			Tick:                core.SpellEffect{Effect: 0, Min: 74, Max: 74, AP: 0.027},
 
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, _ bool) {
 				if stacks := dot.GetStacks(); stacks > 0 {
 					// AuraEffect::CalculateAmount works out one dose, AP part in whole points, then
 					// multiplies by the doses
-					dot.SnapshotBaseDamage, dot.SnapshotStacks = dot.Tick.Roll(sim)+math.Floor(dot.Tick.AP*dot.Spell.MeleeAttackPower()), stacks
+					dot.SnapshotBaseDamage, dot.SnapshotStacks = dot.Tick.Roll(sim)+core.PowerBonus(dot.Tick.AP, dot.Spell.MeleeAttackPower()), stacks
 					attackTable := dot.Spell.Unit.AttackTables[target.UnitIndex]
 					dot.SnapshotAttackerMultiplier = dot.Spell.AttackerDamageMultiplier(attackTable)
 					if canCrit {
@@ -159,6 +139,7 @@ func (rogue *Rogue) registerDeadlyPoisonSpell() {
 			if !result.Landed() {
 				return
 			}
+			rogue.applyMasterPoisoner(sim, target)
 
 			dot := spell.Dot(target)
 			if !dot.IsActive() {
@@ -288,10 +269,10 @@ func (rogue *Rogue) makeInstantPoison(procSource PoisonProcSource) *core.Spell {
 		CritMultiplier:   rogue.SpellCritMultiplier(),
 		ThreatMultiplier: 1,
 
-		Direct: core.SpellEffect{Effect: 0, Min: 300, Max: 400, AP: 0.1},
+		Direct: core.SpellEffect{Effect: 0, Min: 300, Max: 400, AP: 0.09},
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-			baseDamage := spell.Direct.Roll(sim) + math.Floor(spell.Direct.AP*spell.MeleeAttackPower())
+			baseDamage := spell.Direct.Roll(sim) + core.PowerBonus(spell.Direct.AP, spell.MeleeAttackPower())
 			if isShivProc {
 				spell.CalcAndDealDamage(sim, target, baseDamage, spell.OutcomeMagicHit)
 			} else {
@@ -313,10 +294,10 @@ func (rogue *Rogue) makeWoundPoison(procSource PoisonProcSource) *core.Spell {
 		CritMultiplier:   rogue.SpellCritMultiplier(),
 		ThreatMultiplier: 1,
 
-		Direct: core.SpellEffect{Effect: 1, Min: 231, Max: 231, AP: 0.04},
+		Direct: core.SpellEffect{Effect: 1, Min: 231, Max: 231, AP: 0.036},
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-			baseDamage := spell.Direct.Roll(sim) + math.Floor(spell.Direct.AP*spell.MeleeAttackPower())
+			baseDamage := spell.Direct.Roll(sim) + core.PowerBonus(spell.Direct.AP, spell.MeleeAttackPower())
 
 			var result *core.SpellResult
 			if isShivProc {
@@ -326,6 +307,7 @@ func (rogue *Rogue) makeWoundPoison(procSource PoisonProcSource) *core.Spell {
 			}
 
 			if result.Landed() {
+				rogue.applyMasterPoisoner(sim, target)
 				rogue.woundPoisonDebuffAuras.Get(target).Activate(sim)
 			}
 		},
@@ -343,17 +325,11 @@ func (rogue *Rogue) registerWoundPoisonSpell() {
 			if rogue.Talents.SavageCombat > 0 {
 				rogue.savageCombatDebuffAuras.Get(aura.Unit).Activate(sim)
 			}
-			if rogue.Talents.MasterPoisoner > 0 {
-				rogue.gainMasterPoisoner(sim)
-			}
 			gainRoguePoisonPresent(sim, aura.Unit)
 		},
 		OnExpire: func(aura *core.Aura, sim *core.Simulation) {
 			if rogue.Talents.SavageCombat > 0 {
 				rogue.savageCombatDebuffAuras.Get(aura.Unit).Deactivate(sim)
-			}
-			if rogue.Talents.MasterPoisoner > 0 {
-				rogue.loseMasterPoisoner(sim)
 			}
 			loseRoguePoisonPresent(sim, aura.Unit)
 		},

@@ -104,21 +104,28 @@ func TestPinTicksMeetArmor(t *testing.T) {
 	}
 }
 
-// Savage Rend (53582) has the bleed mechanic, so armor skips its ticks. The first hit still meets it:
-// Unit::CalculateSpellDamageTaken asks without an effect index, and only an effect's own check finds the bleed.
-func TestSavageRendTicksSkipArmor(t *testing.T) {
-	direct, ticks := runPetAbility(t, proto.Hunter_Options_Raptor, 53582, nil)
-	if len(direct) == 0 || len(ticks) == 0 {
-		t.Fatalf("Savage Rend hit %d times and ticked %d, want both", len(direct), len(ticks))
-	}
-	for _, hit := range direct {
-		if hit.armor != hit.petArmor || hit.armor >= 1 {
-			t.Fatalf("armor left x%v of Savage Rend's hit, want the pet's x%v", hit.armor, hit.petArmor)
+// Savage Rend (53582) and the pet's Rake (59886) have a bleed effect, so armor skips the whole spell, first hit
+// included (Unit::IsDamageReducedByArmor).
+func TestPetBleedsSkipArmor(t *testing.T) {
+	for _, special := range []struct {
+		name    string
+		pet     proto.Hunter_Options_PetType
+		spellID int32
+	}{
+		{"Savage Rend", proto.Hunter_Options_Raptor, 53582},
+		{"Rake", proto.Hunter_Options_Cat, 59886},
+	} {
+		direct, ticks := runPetAbility(t, special.pet, special.spellID, nil)
+		if len(direct) == 0 || len(ticks) == 0 {
+			t.Fatalf("%s hit %d times and ticked %d, want both", special.name, len(direct), len(ticks))
 		}
-	}
-	for _, tick := range ticks {
-		if tick.armor != 1 {
-			t.Fatalf("armor left x%v of a Savage Rend tick, want all of it", tick.armor)
+		for _, hit := range append(direct, ticks...) {
+			if hit.petArmor >= 1 {
+				t.Fatalf("armor leaves x%v of the pet's hits", hit.petArmor)
+			}
+			if hit.armor != 1 {
+				t.Fatalf("armor left x%v of a %s hit or tick, want all of it", hit.armor, special.name)
+			}
 		}
 	}
 }
@@ -203,21 +210,20 @@ func spitTravel(t *testing.T, petType proto.Hunter_Options_PetType, spellID int3
 	return travel, spot
 }
 
-// The pet stops both reaches out from the target's centre, its own 1.5 times its family's scale (1.2 for a serpent),
-// and a spit flies from there less that reach, 5 yd at least (Spell::AddUnitTarget): the boss dummy's 2.5 leaves the
-// floor, a reach of 10 leaves 10. A 30% scale aura like Bloodlust's adds to the family's scale
-// (Unit::RecalculateObjectScale), so the reach grows by 0.45 whatever the family, and from the same spot a spit
-// against a reach of 10 flies 9.55.
+// The pet stops both reaches out from the target's centre, its own 1.5 whatever its family (Creature::SetObjectScale:
+// the scale is the tamed creature's DisplayScale, 1 on every beast but Shadra), and a spit flies from there less that
+// reach, 5 yd at least (Spell::AddUnitTarget): the boss dummy's 2.5 leaves the floor, a reach of 10 leaves 10. A 30%
+// scale aura like Bloodlust's grows the reach by 0.45, and from the same spot a spit against a reach of 10 flies 9.55.
 func TestSpitsFlyFromTheTargetsReach(t *testing.T) {
 	for _, spit := range []struct {
 		name    string
 		pet     proto.Hunter_Options_PetType
 		spellID int32
 		speed   float64
-		reach   float64
 	}{
-		{"Acid Spit", proto.Hunter_Options_Worm, 55754, 24, 1.5},
-		{"Poison Spit", proto.Hunter_Options_Serpent, 55557, 40, 1.2},
+		{"Acid Spit", proto.Hunter_Options_Worm, 55754, 24},
+		// CreatureFamily.dbc scales a serpent to 0.8
+		{"Poison Spit", proto.Hunter_Options_Serpent, 55557, 40},
 	} {
 		for _, reach := range []float64{0, 10} {
 			yards, centre := 5.0, core.BossDummyCombatReach
@@ -229,9 +235,9 @@ func TestSpitsFlyFromTheTargetsReach(t *testing.T) {
 			if got != want {
 				t.Errorf("%s against a reach of %v flies %v, want %v", spit.name, reach, got, want)
 			}
-			if math.Abs(spot-centre-spit.reach) > 1e-6 {
+			if math.Abs(spot-centre-1.5) > 1e-6 {
 				t.Errorf("%s against a reach of %v goes from %v yd off the centre, want %v", spit.name, reach, spot,
-					centre+spit.reach)
+					centre+1.5)
 			}
 		}
 		want := time.Duration(math.Floor(9.55/spit.speed*1000)) * time.Millisecond
@@ -296,30 +302,5 @@ func TestPoisonSpitTicksAsItGoesOn(t *testing.T) {
 	}
 	if len(first) != 5 || first[0] != landed[0] {
 		t.Errorf("the spit landing at %v ticked at %v, want five from the landing on", landed[0], first)
-	}
-}
-
-// Pet::GetNativeObjectScale: a level 80 pet takes its family's maxScale, or 1 for the families it pins there, and
-// Creature::SetObjectScale gives a pet 1.5 times that.
-func TestHunterPetReachIsItsFamilysScale(t *testing.T) {
-	for petType := range PetConfigs {
-		if _, ok := hunterPetScales[petType]; !ok {
-			t.Errorf("no scale for the %v", petType)
-		}
-	}
-	for _, c := range []struct {
-		pet   proto.Hunter_Options_PetType
-		reach float64
-	}{
-		{proto.Hunter_Options_Crocolisk, 0.9},
-		{proto.Hunter_Options_Serpent, 1.2},
-		{proto.Hunter_Options_Worm, 1.5},
-		{proto.Hunter_Options_Cat, 1.65},
-		// maxScale 0.5, pinned to 1
-		{proto.Hunter_Options_CoreHound, 1.5},
-	} {
-		if got := hunterPetReach(c.pet); math.Abs(got-c.reach) > 1e-6 {
-			t.Errorf("the %v's reach is %v, want %v", c.pet, got, c.reach)
-		}
 	}
 }

@@ -100,8 +100,7 @@ type Rogue struct {
 	HonorAmongThieves    *core.Aura
 	StealthAura          *core.Aura
 
-	masterPoisonerAura        *core.Aura
-	masterPoisonerActiveCount int32
+	masterPoisonerDebuffAuras core.AuraArray
 	savageCombatDebuffAuras   core.AuraArray
 	woundPoisonDebuffAuras    core.AuraArray
 

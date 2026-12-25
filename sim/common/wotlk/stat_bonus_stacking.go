@@ -23,6 +23,8 @@ type StackingStatBonusEffect struct {
 	Harmful    bool
 	ProcChance float64
 
+	ProcSpellID int32
+
 	AnyPeriodic bool
 }
 
@@ -53,6 +55,7 @@ func newStackingStatBonusEffect(config StackingStatBonusEffect) {
 			Outcome:     config.Outcome,
 			Harmful:     config.Harmful,
 			ProcChance:  config.ProcChance,
+			ProcSpellID: config.ProcSpellID,
 			AnyPeriodic: config.AnyPeriodic,
 			Handler: func(sim *core.Simulation, _ *core.Spell, _ *core.SpellResult) {
 				procAura.Activate(sim)
@@ -63,20 +66,20 @@ func newStackingStatBonusEffect(config StackingStatBonusEffect) {
 }
 
 type StackingStatBonusCD struct {
-	Name        string
-	ID          int32
-	AuraID      int32
-	Bonus       stats.Stats
-	Duration    time.Duration
-	MaxStacks   int32
-	CD          time.Duration
-	Callback    core.AuraCallback
-	ProcMask    core.ProcMask
-	SpellFlags  core.SpellFlag
-	Outcome     core.HitOutcome
-	Harmful     bool
-	ProcChance  float64
-	IsDefensive bool
+	Name       string
+	ID         int32
+	AuraID     int32
+	Bonus      stats.Stats
+	Duration   time.Duration
+	MaxStacks  int32
+	CD         time.Duration
+	Callback   core.AuraCallback
+	ProcMask   core.ProcMask
+	SpellFlags core.SpellFlag
+	Outcome    core.HitOutcome
+	Harmful    bool
+	ProcChance float64
+	NoSharedCD bool
 
 	// Stacking, when set, adds the stacks instead of the ProcTrigger the fields above describe
 	Stacking func(character *core.Character, buffAura *core.Aura)
@@ -117,11 +120,9 @@ func newStackingStatBonusCD(config StackingStatBonusCD) {
 			})
 		}
 
-		var sharedTimer *core.Timer
-		if config.IsDefensive {
-			sharedTimer = character.GetDefensiveTrinketCD()
-		} else {
-			sharedTimer = character.GetOffensiveTrinketCD()
+		var sharedCD core.Cooldown
+		if !config.NoSharedCD {
+			sharedCD = core.Cooldown{Timer: character.GetOffensiveTrinketCD(), Duration: config.Duration}
 		}
 
 		spell := character.RegisterSpell(core.SpellConfig{
@@ -133,10 +134,7 @@ func newStackingStatBonusCD(config StackingStatBonusCD) {
 					Timer:    character.NewTimer(),
 					Duration: config.CD,
 				},
-				SharedCD: core.Cooldown{
-					Timer:    sharedTimer,
-					Duration: config.Duration,
-				},
+				SharedCD: sharedCD,
 			},
 
 			ApplyEffects: func(sim *core.Simulation, _ *core.Unit, spell *core.Spell) {
@@ -230,13 +228,15 @@ func init() {
 		ProcChance: 0.5,
 	})
 	newStackingStatBonusEffect(StackingStatBonusEffect{
-		Name:      "Eye of the Broodmother",
-		ID:        45308,
-		AuraID:    65006,
-		Duration:  time.Second * 10,
-		MaxStacks: 5,
-		Bonus:     stats.Stats{stats.SpellPower: 25},
-		Callback:  core.CallbackOnHealDealt | core.CallbackOnSpellHitDealt | core.CallbackOnPeriodicHealDealt | core.CallbackOnPeriodicDamageDealt,
+		Name:        "Eye of the Broodmother",
+		ID:          45308,
+		AuraID:      65006,
+		Duration:    time.Second * 10,
+		MaxStacks:   5,
+		Bonus:       stats.Stats{stats.SpellPower: 25},
+		Callback:    core.CallbackOnCastComplete,
+		ProcMask:    core.ProcMaskSpellHealing | core.ProcMaskSpellDamage,
+		ProcSpellID: 65007,
 	})
 
 	core.AddEffectsToTest = false
@@ -338,15 +338,15 @@ func init() {
 	// Stacking CD effects
 
 	newStackingStatBonusCD(StackingStatBonusCD{
-		Name:        "Meteorite Crystal",
-		ID:          46051,
-		AuraID:      65000,
-		Duration:    time.Second * 20,
-		MaxStacks:   20,
-		Bonus:       stats.Stats{stats.MP5: 75},
-		CD:          time.Minute * 2,
-		IsDefensive: true,
-		Stacking:    meteoricInspiration,
+		Name:       "Meteorite Crystal",
+		ID:         46051,
+		AuraID:     65000,
+		Duration:   time.Second * 20,
+		MaxStacks:  20,
+		Bonus:      stats.Stats{stats.MP5: 75},
+		CD:         time.Minute * 2,
+		NoSharedCD: true,
+		Stacking:   meteoricInspiration,
 	})
 	newStackingStatBonusCD(StackingStatBonusCD{
 		Name:      "Victor's Call",
@@ -395,28 +395,28 @@ func init() {
 		ProcMask:  core.ProcMaskSpellOrProc | core.ProcMaskWeaponProc | core.ProcMaskSuppressedProc,
 	})
 	newStackingStatBonusCD(StackingStatBonusCD{
-		Name:        "Fervor of the Frostborn",
-		ID:          47727,
-		AuraID:      67727,
-		Duration:    time.Second * 20,
-		MaxStacks:   5,
-		Bonus:       stats.Stats{stats.Armor: 1265},
-		CD:          time.Minute * 2,
-		Callback:    core.CallbackOnSpellHitTaken,
-		Outcome:     core.OutcomeLanded,
-		IsDefensive: true,
+		Name:       "Fervor of the Frostborn",
+		ID:         47727,
+		AuraID:     67727,
+		Duration:   time.Second * 20,
+		MaxStacks:  5,
+		Bonus:      stats.Stats{stats.Armor: 1265},
+		CD:         time.Minute * 2,
+		Callback:   core.CallbackOnSpellHitTaken,
+		Outcome:    core.OutcomeLanded,
+		NoSharedCD: true,
 	})
 	newStackingStatBonusCD(StackingStatBonusCD{
-		Name:        "Ferver of the Frostborn H",
-		ID:          47949,
-		AuraID:      67741,
-		Duration:    time.Second * 20,
-		MaxStacks:   5,
-		Bonus:       stats.Stats{stats.Armor: 1422},
-		CD:          time.Minute * 2,
-		Callback:    core.CallbackOnSpellHitTaken,
-		Outcome:     core.OutcomeLanded,
-		IsDefensive: true,
+		Name:       "Ferver of the Frostborn H",
+		ID:         47949,
+		AuraID:     67741,
+		Duration:   time.Second * 20,
+		MaxStacks:  5,
+		Bonus:      stats.Stats{stats.Armor: 1422},
+		CD:         time.Minute * 2,
+		Callback:   core.CallbackOnSpellHitTaken,
+		Outcome:    core.OutcomeLanded,
+		NoSharedCD: true,
 	})
 	newStackingStatBonusCD(StackingStatBonusCD{
 		Name:       "Binding Light",
@@ -509,28 +509,28 @@ func init() {
 		Outcome:   core.OutcomeLanded,
 	})
 	newStackingStatBonusCD(StackingStatBonusCD{
-		Name:        "Eitrigg's Oath",
-		ID:          47882,
-		AuraID:      67727,
-		Duration:    time.Second * 20,
-		MaxStacks:   5,
-		Bonus:       stats.Stats{stats.Armor: 1265},
-		CD:          time.Minute * 2,
-		Callback:    core.CallbackOnSpellHitTaken,
-		Outcome:     core.OutcomeLanded,
-		IsDefensive: true,
+		Name:       "Eitrigg's Oath",
+		ID:         47882,
+		AuraID:     67727,
+		Duration:   time.Second * 20,
+		MaxStacks:  5,
+		Bonus:      stats.Stats{stats.Armor: 1265},
+		CD:         time.Minute * 2,
+		Callback:   core.CallbackOnSpellHitTaken,
+		Outcome:    core.OutcomeLanded,
+		NoSharedCD: true,
 	})
 	newStackingStatBonusCD(StackingStatBonusCD{
-		Name:        "Eitrigg's Oath H",
-		ID:          48021,
-		AuraID:      67741,
-		Duration:    time.Second * 20,
-		MaxStacks:   5,
-		Bonus:       stats.Stats{stats.Armor: 1422},
-		CD:          time.Minute * 2,
-		Callback:    core.CallbackOnSpellHitTaken,
-		Outcome:     core.OutcomeLanded,
-		IsDefensive: true,
+		Name:       "Eitrigg's Oath H",
+		ID:         48021,
+		AuraID:     67741,
+		Duration:   time.Second * 20,
+		MaxStacks:  5,
+		Bonus:      stats.Stats{stats.Armor: 1422},
+		CD:         time.Minute * 2,
+		Callback:   core.CallbackOnSpellHitTaken,
+		Outcome:    core.OutcomeLanded,
+		NoSharedCD: true,
 	})
 
 	core.AddEffectsToTest = true

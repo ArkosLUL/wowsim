@@ -20,6 +20,7 @@ type serverDerived struct {
 	weapon, normalized bool
 	ticksAsCasts       bool
 	bleed              bool
+	ignoresArmor       bool
 	// takenCoefficient's, direct then periodic
 	taken         [2]float32
 	takenByStacks [2]bool
@@ -47,6 +48,7 @@ func (spell *Spell) derived() *serverDerived {
 	d.ticksAsCasts = ticksAsCastsOn(sd)
 	d.bleed = spell.hasBleedMechanic(sd, d.weapon)
 	if sd != nil {
+		d.ignoresArmor = sd.AttributesCu&attrCuIgnoreArmor != 0
 		for i, isPeriodic := range [2]bool{false, true} {
 			d.taken[i], d.takenByStacks[i] = spell.takenCoefficient(sd, isPeriodic)
 		}
@@ -98,6 +100,15 @@ func (spell *Spell) takesBleedBonus(isPeriodic bool) bool {
 		return isPeriodic && spell.SpellSchool.Matches(SpellSchoolPhysical)
 	}
 	return spell.derived().bleed
+}
+
+const attrCuIgnoreArmor = 0x00008000
+
+func (spell *Spell) skipsArmor(isPeriodic bool) bool {
+	if spell.ServerSpell() == nil {
+		return isPeriodic
+	}
+	return spell.derived().ignoresArmor
 }
 
 // flatDamageTaken is a SPELL_AURA_MOD_DAMAGE_TAKEN amount on a hit: all of it on a weapon hit

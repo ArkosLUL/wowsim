@@ -46,2083 +46,2083 @@ character_stats_results: {
 dps_results: {
  key: "TestAssassination-AllItems-Althor'sAbacus-50359"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-Althor'sAbacus-50366"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-AshtongueTalismanofLethality-32492"
  value: {
-  dps: 7727.07417
-  tps: 5705.04366
+  dps: 7201.46733
+  tps: 5328.09539
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-AustereEarthsiegeDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-Bandit'sInsignia-40371"
  value: {
-  dps: 7938.88283
-  tps: 5857.18506
+  dps: 7402.24717
+  tps: 5471.72216
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-BaubleofTrueBlood-50354"
  value: {
-  dps: 7695.3345
-  tps: 5682.86575
-  hps: 94.35683
+  dps: 7177.10433
+  tps: 5310.47074
+  hps: 93.9935
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-BaubleofTrueBlood-50726"
  value: {
-  dps: 7695.3345
-  tps: 5682.86575
-  hps: 94.35683
+  dps: 7177.10433
+  tps: 5310.47074
+  hps: 93.9935
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-BeamingEarthsiegeDiamond"
  value: {
-  dps: 7891.7425
-  tps: 5823.48268
+  dps: 7411.21683
+  tps: 5479.28537
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-BlessedRegaliaofUndeadCleansing"
  value: {
-  dps: 5896.94533
-  tps: 4374.06719
+  dps: 5556.07817
+  tps: 4131.40075
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-BonescytheBattlegear"
  value: {
-  dps: 7290.81467
-  tps: 5388.49341
+  dps: 6864.32767
+  tps: 5081.82389
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-BracingEarthsiegeDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5700.44643
+  dps: 7386.33317
+  tps: 5357.65662
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-ChaoticSkyflareDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-CorpseTongueCoin-50349"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-CorpseTongueCoin-50352"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-CorrodedSkeletonKey-50356"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
   hps: 64
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-DarkmoonCard:Berserker!-42989"
  value: {
-  dps: 7859.11067
-  tps: 5800.05907
+  dps: 7332.98067
+  tps: 5423.07194
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-DarkmoonCard:Death-42990"
  value: {
-  dps: 7912.32217
-  tps: 5838.34832
+  dps: 7403.26483
+  tps: 5473.29937
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-DarkmoonCard:Greatness-44255"
  value: {
-  dps: 7846.73683
-  tps: 5788.84265
+  dps: 7383.92183
+  tps: 5459.72575
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-Death'sChoice-47464"
  value: {
-  dps: 8303.92283
-  tps: 6116.52188
+  dps: 7787.469
+  tps: 5746.94732
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-DeathKnight'sAnguish-38212"
  value: {
-  dps: 7800.3835
-  tps: 5757.13129
+  dps: 7352.27067
+  tps: 5437.86984
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-Deathbringer'sWill-50362"
  value: {
-  dps: 8145.42383
-  tps: 6004.75084
+  dps: 7664.39383
+  tps: 5660.72437
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-Deathbringer'sWill-50363"
  value: {
-  dps: 8211.951
-  tps: 6052.19954
+  dps: 7715.3625
+  tps: 5697.67996
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-Defender'sCode-40257"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-DestructiveSkyflareDiamond"
  value: {
-  dps: 7885.7765
-  tps: 5819.39973
+  dps: 7432.14433
+  tps: 5494.99823
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-DislodgedForeignObject-50348"
  value: {
-  dps: 8017.497
-  tps: 5920.1687
+  dps: 7490.75617
+  tps: 5541.83663
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-DislodgedForeignObject-50353"
  value: {
-  dps: 7993.58717
-  tps: 5903.07881
+  dps: 7476.43217
+  tps: 5532.21034
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-EffulgentSkyflareDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-EmberSkyflareDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-EnigmaticSkyflareDiamond"
  value: {
-  dps: 7891.7425
-  tps: 5823.48268
+  dps: 7411.21683
+  tps: 5479.28537
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-EnigmaticStarflareDiamond"
  value: {
-  dps: 7881.1485
-  tps: 5815.83019
+  dps: 7408.32467
+  tps: 5477.78818
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-EphemeralSnowflake-50260"
  value: {
-  dps: 7819.21833
-  tps: 5773.61085
+  dps: 7362.98467
+  tps: 5447.79128
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-EssenceofGossamer-37220"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-EternalEarthsiegeDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-ExtractofNecromanticPower-40373"
  value: {
-  dps: 7914.02917
-  tps: 5840.92404
+  dps: 7388.1445
+  tps: 5463.68726
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-EyeoftheBroodmother-45308"
  value: {
-  dps: 7844.06467
-  tps: 5789.97883
+  dps: 7344.61233
+  tps: 5432.17159
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-Figurine-SapphireOwl-42413"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-ForethoughtTalisman-40258"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-ForgeEmber-37660"
  value: {
-  dps: 7819.97783
-  tps: 5772.52026
+  dps: 7324.96983
+  tps: 5418.04342
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-ForlornSkyflareDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-ForlornStarflareDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-FuryoftheFiveFlights-40431"
  value: {
-  dps: 7989.562
-  tps: 5891.76727
+  dps: 7447.646
+  tps: 5502.55533
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-FuturesightRune-38763"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-Gladiator'sVestments"
  value: {
-  dps: 7735.27033
-  tps: 5689.0326
+  dps: 7348.95033
+  tps: 5414.3939
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-GlowingTwilightScale-54573"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-GlowingTwilightScale-54589"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-GnomishLightningGenerator-41121"
  value: {
-  dps: 7885.87017
-  tps: 5819.57615
+  dps: 7338.66867
+  tps: 5426.5015
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-Heartpierce-49982"
  value: {
-  dps: 8029.72867
-  tps: 5921.16785
+  dps: 7553.931
+  tps: 5581.42176
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-Heartpierce-50641"
  value: {
-  dps: 8029.72867
-  tps: 5921.16785
+  dps: 7553.931
+  tps: 5581.42176
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-IllustrationoftheDragonSoul-40432"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-ImpassiveSkyflareDiamond"
  value: {
-  dps: 7891.7425
-  tps: 5823.48268
+  dps: 7411.21683
+  tps: 5479.28537
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-ImpassiveStarflareDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-IncisorFragment-37723"
  value: {
-  dps: 7886.31183
-  tps: 5818.45965
+  dps: 7360.17383
+  tps: 5440.62026
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-InsightfulEarthsiegeDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-InvigoratingEarthsiegeDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-Lavanthor'sTalisman-37872"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7183.64633
+  tps: 5315.28573
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-MajesticDragonFigurine-40430"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-MeteoriteWhetstone-37390"
  value: {
-  dps: 7966.05683
-  tps: 5879.33285
+  dps: 7464.99483
+  tps: 5521.45192
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-NevermeltingIceCrystal-50259"
  value: {
-  dps: 7733.59767
-  tps: 5708.91284
+  dps: 7241.67483
+  tps: 5356.80171
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-OfferingofSacrifice-37638"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-PersistentEarthshatterDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-PersistentEarthsiegeDiamond"
  value: {
-  dps: 7914.46967
-  tps: 5839.41355
+  dps: 7423.40467
+  tps: 5488.86331
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-PetrifiedScarab-21685"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-PetrifiedTwilightScale-54571"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-PetrifiedTwilightScale-54591"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-PowerfulEarthshatterDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-PowerfulEarthsiegeDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-PurifiedShardoftheGods"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-ReignoftheDead-47316"
  value: {
-  dps: 7905.65083
-  tps: 5832.49368
+  dps: 7353.9935
+  tps: 5436.12838
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-ReignoftheDead-47477"
  value: {
-  dps: 7930.68233
-  tps: 5850.26604
+  dps: 7376.23017
+  tps: 5451.91642
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-RelentlessEarthsiegeDiamond"
  value: {
-  dps: 8029.72867
-  tps: 5921.16785
+  dps: 7553.931
+  tps: 5581.42176
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-RevitalizingSkyflareDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-RuneofRepulsion-40372"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-SealofthePantheon-36993"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-Shadowblade'sBattlegear"
  value: {
-  dps: 9400.99433
-  tps: 6909.70631
+  dps: 8953.4315
+  tps: 6591.8252
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-ShinyShardoftheGods"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-Sindragosa'sFlawlessFang-50361"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-Slayer'sArmor"
  value: {
-  dps: 5883.38933
-  tps: 4367.68543
+  dps: 5509.55583
+  tps: 4099.53181
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-SliverofPureIce-50339"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-SliverofPureIce-50346"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-SoulPreserver-37111"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-SouloftheDead-40382"
  value: {
-  dps: 7853.66017
-  tps: 5796.87705
+  dps: 7327.56283
+  tps: 5419.48428
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-SparkofLife-37657"
  value: {
-  dps: 7796.19367
-  tps: 5756.60725
+  dps: 7323.31517
+  tps: 5418.13277
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-SphereofRedDragon'sBlood-37166"
  value: {
-  dps: 7838.2115
-  tps: 5784.96758
+  dps: 7364.7575
+  tps: 5446.79908
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-StormshroudArmor"
  value: {
-  dps: 6434.55367
-  tps: 4780.58794
+  dps: 6016.1955
+  tps: 4479.39697
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-SwiftSkyflareDiamond"
  value: {
-  dps: 7914.46967
-  tps: 5839.41355
+  dps: 7423.40467
+  tps: 5488.86331
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-SwiftStarflareDiamond"
  value: {
-  dps: 7906.86317
-  tps: 5834.01293
+  dps: 7415.9155
+  tps: 5483.546
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-SwiftWindfireDiamond"
  value: {
-  dps: 7897.11017
-  tps: 5827.0883
+  dps: 7405.47833
+  tps: 5476.13562
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-TalismanofTrollDivinity-37734"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-TearsoftheVanquished-47215"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-TerrorbladeBattlegear"
  value: {
-  dps: 7661.51517
-  tps: 5655.59735
+  dps: 7216.478
+  tps: 5337.60521
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-TheGeneral'sHeart-45507"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7176.836
+  tps: 5310.28023
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-ThunderingSkyflareDiamond"
  value: {
-  dps: 7972.72417
-  tps: 5882.92166
+  dps: 7460.89267
+  tps: 5516.51296
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-TinyAbominationinaJar-50351"
  value: {
-  dps: 8036.2885
-  tps: 5940.08867
+  dps: 7539.89633
+  tps: 5584.18573
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-TinyAbominationinaJar-50706"
  value: {
-  dps: 8057.2385
-  tps: 5956.40659
+  dps: 7579.97783
+  tps: 5614.75326
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-TirelessSkyflareDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-TirelessStarflareDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-TomeofArcanePhenomena-36972"
  value: {
-  dps: 7749.9315
-  tps: 5722.83137
+  dps: 7278.87117
+  tps: 5386.05053
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-TrenchantEarthshatterDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-TrenchantEarthsiegeDiamond"
  value: {
-  dps: 7876.26667
-  tps: 5812.28942
+  dps: 7386.33317
+  tps: 5462.54255
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-UndeadSlayer'sBlessedArmor"
  value: {
-  dps: 6306.785
-  tps: 4668.35977
+  dps: 5920.14033
+  tps: 4391.28022
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-VanCleef'sBattlegear"
  value: {
-  dps: 7451.221
-  tps: 5502.06241
+  dps: 7001.63917
+  tps: 5180.47697
  }
 }
 dps_results: {
  key: "TestAssassination-AllItems-WingedTalisman-37844"
  value: {
-  dps: 7695.17083
-  tps: 5682.74954
+  dps: 7183.64633
+  tps: 5315.28573
  }
 }
 dps_results: {
  key: "TestAssassination-Average-Default"
  value: {
-  dps: 8006.62665
-  tps: 5903.33392
+  dps: 7512.96746
+  tps: 5549.80642
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-mutilate-FullBuffs-LongMultiTarget"
  value: {
-  dps: 8896.36483
-  tps: 6566.5752
+  dps: 8385.71117
+  tps: 6202.62084
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-mutilate-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8896.36483
-  tps: 6566.5752
+  dps: 8385.71117
+  tps: 6202.62084
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-mutilate-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 10470.87833
-  tps: 7729.24862
+  dps: 9847.87667
+  tps: 7284.30743
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-mutilate-NoBuffs-LongMultiTarget"
  value: {
-  dps: 4273.16733
-  tps: 3233.18614
+  dps: 4153.01
+  tps: 3147.87443
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-mutilate-NoBuffs-LongSingleTarget"
  value: {
-  dps: 4273.16733
-  tps: 3233.18614
+  dps: 4153.01
+  tps: 3147.87443
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-mutilate-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4444.48917
-  tps: 3365.67689
+  dps: 4326.48333
+  tps: 3281.89275
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-mutilate_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 8428.66183
-  tps: 6224.82273
+  dps: 7952.11033
+  tps: 5884.59884
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-mutilate_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8428.66183
-  tps: 6224.82273
+  dps: 7952.11033
+  tps: 5884.59884
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-mutilate_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 10013.14333
-  tps: 7395.20718
+  dps: 9389.56583
+  tps: 6948.30424
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-mutilate_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 4136.72367
-  tps: 3127.35022
+  dps: 4020.45733
+  tps: 3044.80112
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-mutilate_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 4136.72367
-  tps: 3127.35022
+  dps: 4020.45733
+  tps: 3044.80112
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-mutilate_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4194.97833
-  tps: 3173.45587
+  dps: 4082.935
+  tps: 3093.9051
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-rupture_mutilate-FullBuffs-LongMultiTarget"
  value: {
-  dps: 8689.344
-  tps: 6406.64799
+  dps: 8189.783
+  tps: 6049.85043
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-rupture_mutilate-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8689.344
-  tps: 6406.64799
+  dps: 8189.783
+  tps: 6049.85043
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-rupture_mutilate-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 10308.93333
-  tps: 7604.026
+  dps: 9763.09333
+  tps: 7215.40752
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-rupture_mutilate-NoBuffs-LongMultiTarget"
  value: {
-  dps: 4146.997
-  tps: 3132.78979
+  dps: 4031.97033
+  tps: 3051.12085
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-rupture_mutilate-NoBuffs-LongSingleTarget"
  value: {
-  dps: 4146.997
-  tps: 3132.78979
+  dps: 4031.97033
+  tps: 3051.12085
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-rupture_mutilate-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4256.015
-  tps: 3220.52523
+  dps: 4143.96167
+  tps: 3140.96737
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-rupture_mutilate_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 8029.72867
-  tps: 5921.16785
+  dps: 7553.931
+  tps: 5581.42176
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-rupture_mutilate_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8029.72867
-  tps: 5921.16785
+  dps: 7553.931
+  tps: 5581.42176
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-rupture_mutilate_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 9614.57667
-  tps: 7091.28277
+  dps: 9000.8025
+  tps: 6653.34936
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-rupture_mutilate_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 3841.969
-  tps: 2899.63457
+  dps: 3734.1405
+  tps: 2823.07634
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-rupture_mutilate_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 3841.969
-  tps: 2899.63457
+  dps: 3734.1405
+  tps: 2823.07634
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-Assassination-rupture_mutilate_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 3929.68333
-  tps: 2970.39433
+  dps: 3824.60917
+  tps: 2895.79167
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-mutilate-FullBuffs-LongMultiTarget"
  value: {
-  dps: 6019.29667
-  tps: 4446.20113
+  dps: 5736.71467
+  tps: 4243.54966
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-mutilate-FullBuffs-LongSingleTarget"
  value: {
-  dps: 6019.29667
-  tps: 4446.20113
+  dps: 5736.71467
+  tps: 4243.54966
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-mutilate-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 7124.9825
-  tps: 5267.10008
+  dps: 6782.6025
+  tps: 5021.65694
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-mutilate-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2862.88283
-  tps: 2171.59098
+  dps: 2818.51933
+  tps: 2140.09289
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-mutilate-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2862.88283
-  tps: 2171.59098
+  dps: 2818.51933
+  tps: 2140.09289
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-mutilate-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 3037.34
-  tps: 2307.95015
+  dps: 2994.65
+  tps: 2277.64025
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-mutilate_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 5678.086
-  tps: 4197.39589
+  dps: 5433.47283
+  tps: 4022.64221
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-mutilate_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 5678.086
-  tps: 4197.39589
+  dps: 5433.47283
+  tps: 4022.64221
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-mutilate_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 6794.51917
-  tps: 5026.08903
+  dps: 6460.14583
+  tps: 4786.62438
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-mutilate_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2797.96433
-  tps: 2118.84009
+  dps: 2753.65467
+  tps: 2087.38023
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-mutilate_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2797.96433
-  tps: 2118.84009
+  dps: 2753.65467
+  tps: 2087.38023
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-mutilate_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 2898.6075
-  tps: 2198.74008
+  dps: 2856.12583
+  tps: 2168.57809
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-rupture_mutilate-FullBuffs-LongMultiTarget"
  value: {
-  dps: 6024.532
-  tps: 4443.16747
+  dps: 5735.25233
+  tps: 4235.97099
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-rupture_mutilate-FullBuffs-LongSingleTarget"
  value: {
-  dps: 6024.532
-  tps: 4443.16747
+  dps: 5735.25233
+  tps: 4235.97099
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-rupture_mutilate-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 7151.94583
-  tps: 5280.10488
+  dps: 6837.29583
+  tps: 5056.49629
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-rupture_mutilate-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2836.734
-  tps: 2146.58406
+  dps: 2792.234
+  tps: 2114.98906
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-rupture_mutilate-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2836.734
-  tps: 2146.58406
+  dps: 2792.234
+  tps: 2114.98906
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-rupture_mutilate-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 2958.61917
-  tps: 2245.61919
+  dps: 2915.8325
+  tps: 2215.24066
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-rupture_mutilate_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 5552.44967
-  tps: 4096.69743
+  dps: 5286.44333
+  tps: 3906.50827
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-rupture_mutilate_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 5552.44967
-  tps: 4096.69743
+  dps: 5286.44333
+  tps: 3906.50827
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-rupture_mutilate_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 6679.47167
-  tps: 4934.16155
+  dps: 6316.14083
+  tps: 4672.36541
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-rupture_mutilate_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2650.738
-  tps: 2002.5584
+  dps: 2606.75583
+  tps: 1971.33106
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-rupture_mutilate_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2650.738
-  tps: 2002.5584
+  dps: 2606.75583
+  tps: 1971.33106
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Deadly OH Deadly-rupture_mutilate_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 2757.90833
-  tps: 2090.42325
+  dps: 2715.57
+  tps: 2060.36303
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-mutilate-FullBuffs-LongMultiTarget"
  value: {
-  dps: 8438.94917
-  tps: 6189.06341
+  dps: 7954.799
+  tps: 5843.85554
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-mutilate-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8438.94917
-  tps: 6189.06341
+  dps: 7954.799
+  tps: 5843.85554
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-mutilate-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 9855.51833
-  tps: 7227.93552
+  dps: 9296.51917
+  tps: 6830.03361
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-mutilate-NoBuffs-LongMultiTarget"
  value: {
-  dps: 4048.42633
-  tps: 3031.58836
+  dps: 3940.19667
+  tps: 2954.7453
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-mutilate-NoBuffs-LongSingleTarget"
  value: {
-  dps: 4048.42633
-  tps: 3031.58836
+  dps: 3940.19667
+  tps: 2954.7453
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-mutilate-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4165.40333
-  tps: 3119.35762
+  dps: 4062.09833
+  tps: 3046.01107
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-mutilate_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 7982.382
-  tps: 5855.99872
+  dps: 7520.063
+  tps: 5524.88273
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-mutilate_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 7982.382
-  tps: 5855.99872
+  dps: 7520.063
+  tps: 5524.88273
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-mutilate_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 9408.0325
-  tps: 6902.10099
+  dps: 8835.4025
+  tps: 6491.43661
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-mutilate_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 3909.85083
-  tps: 2924.77601
+  dps: 3805.38167
+  tps: 2850.6029
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-mutilate_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 3909.85083
-  tps: 2924.77601
+  dps: 3805.38167
+  tps: 2850.6029
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-mutilate_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 3917.33083
-  tps: 2930.38781
+  dps: 3819.81667
+  tps: 2861.15275
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-rupture_mutilate-FullBuffs-LongMultiTarget"
  value: {
-  dps: 8264.05067
-  tps: 6054.67689
+  dps: 7768.90883
+  tps: 5699.99052
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-rupture_mutilate-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8264.05067
-  tps: 6054.67689
+  dps: 7768.90883
+  tps: 5699.99052
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-rupture_mutilate-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 9709.98583
-  tps: 7114.83744
+  dps: 9218.62167
+  tps: 6766.4193
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-rupture_mutilate-NoBuffs-LongMultiTarget"
  value: {
-  dps: 3919.65783
-  tps: 2930.99881
+  dps: 3816.55467
+  tps: 2857.79556
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-rupture_mutilate-NoBuffs-LongSingleTarget"
  value: {
-  dps: 3919.65783
-  tps: 2930.99881
+  dps: 3816.55467
+  tps: 2857.79556
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-rupture_mutilate-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4010.83333
-  tps: 3001.25625
+  dps: 3912.06583
+  tps: 2931.13132
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-rupture_mutilate_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 7599.526
-  tps: 5568.50346
+  dps: 7163.03267
+  tps: 5256.28686
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-rupture_mutilate_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 7599.526
-  tps: 5568.50346
+  dps: 7163.03267
+  tps: 5256.28686
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-rupture_mutilate_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 9080.62333
-  tps: 6656.52507
+  dps: 8474.48333
+  tps: 6221.30442
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-rupture_mutilate_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 3637.42683
-  tps: 2717.60072
+  dps: 3540.24067
+  tps: 2648.59854
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-rupture_mutilate_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 3637.42683
-  tps: 2717.60072
+  dps: 3540.24067
+  tps: 2648.59854
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Deadly-rupture_mutilate_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 3715.8975
-  tps: 2778.34973
+  dps: 3623.06583
+  tps: 2712.43924
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-mutilate-FullBuffs-LongMultiTarget"
  value: {
-  dps: 3620.125
-  tps: 2640.4615
+  dps: 3538.982
+  tps: 2582.84997
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-mutilate-FullBuffs-LongSingleTarget"
  value: {
-  dps: 3620.125
-  tps: 2640.4615
+  dps: 3538.982
+  tps: 2582.84997
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-mutilate-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 3652.465
-  tps: 2664.6489
+  dps: 3572.1375
+  tps: 2607.61637
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-mutilate-NoBuffs-LongMultiTarget"
  value: {
-  dps: 1725.53083
-  tps: 1283.16239
+  dps: 1690.985
+  tps: 1258.63485
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-mutilate-NoBuffs-LongSingleTarget"
  value: {
-  dps: 1725.53083
-  tps: 1283.16239
+  dps: 1690.985
+  tps: 1258.63485
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-mutilate-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 1598.75667
-  tps: 1190.82223
+  dps: 1567.15417
+  tps: 1168.38446
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-mutilate_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 4054.68183
-  tps: 2960.7431
+  dps: 3964.478
+  tps: 2896.69838
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-mutilate_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 4054.68183
-  tps: 2960.7431
+  dps: 3964.478
+  tps: 2896.69838
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-mutilate_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 4698.62917
-  tps: 3431.99337
+  dps: 4593.51333
+  tps: 3357.36113
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-mutilate_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2087.88217
-  tps: 1552.21992
+  dps: 2048.415
+  tps: 1524.19823
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-mutilate_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2087.88217
-  tps: 1552.21992
+  dps: 2048.415
+  tps: 1524.19823
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-mutilate_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 2084.1075
-  tps: 1551.69924
+  dps: 2045.64833
+  tps: 1524.39323
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-rupture_mutilate-FullBuffs-LongMultiTarget"
  value: {
-  dps: 4798.68433
-  tps: 3498.88654
+  dps: 4702.43133
+  tps: 3430.54691
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-rupture_mutilate-FullBuffs-LongSingleTarget"
  value: {
-  dps: 4798.68433
-  tps: 3498.88654
+  dps: 4702.43133
+  tps: 3430.54691
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-rupture_mutilate-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 5500.35917
-  tps: 4011.76126
+  dps: 5387.47667
+  tps: 3931.61468
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-rupture_mutilate-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2408.195
-  tps: 1789.7267
+  dps: 2365.50567
+  tps: 1759.41727
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-rupture_mutilate-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2408.195
-  tps: 1789.7267
+  dps: 2365.50567
+  tps: 1759.41727
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-rupture_mutilate-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 2429.08667
-  tps: 1808.55903
+  dps: 2385.675
+  tps: 1777.73675
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-rupture_mutilate_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 5012.36683
-  tps: 3658.62237
+  dps: 4909.95367
+  tps: 3585.90902
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-rupture_mutilate_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 5012.36683
-  tps: 3658.62237
+  dps: 4909.95367
+  tps: 3585.90902
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-rupture_mutilate_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 5758.76083
-  tps: 4205.35644
+  dps: 5638.95333
+  tps: 4120.29312
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-rupture_mutilate_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2519.58767
-  tps: 1871.72324
+  dps: 2475.652
+  tps: 1840.52892
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-rupture_mutilate_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2519.58767
-  tps: 1871.72324
+  dps: 2475.652
+  tps: 1840.52892
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Human-p1_assassination-MH Instant OH Instant-rupture_mutilate_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 2617.895
-  tps: 1948.02003
+  dps: 2572.4975
+  tps: 1915.78781
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-mutilate-FullBuffs-LongMultiTarget"
  value: {
-  dps: 8948.2335
-  tps: 6603.47897
+  dps: 8422.5435
+  tps: 6228.03424
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-mutilate-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8948.2335
-  tps: 6603.47897
+  dps: 8422.5435
+  tps: 6228.03424
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-mutilate-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 10584.98
-  tps: 7810.27263
+  dps: 9961.5625
+  tps: 7365.25329
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-mutilate-NoBuffs-LongMultiTarget"
  value: {
-  dps: 4296.96617
-  tps: 3249.97008
+  dps: 4176.1045
+  tps: 3164.1583
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-mutilate-NoBuffs-LongSingleTarget"
  value: {
-  dps: 4296.96617
-  tps: 3249.97008
+  dps: 4176.1045
+  tps: 3164.1583
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-mutilate-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4487.09
-  tps: 3395.10115
+  dps: 4368.265
+  tps: 3310.7354
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-mutilate_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 8482.25283
-  tps: 6262.91278
+  dps: 7997.005
+  tps: 5916.56907
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-mutilate_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8482.25283
-  tps: 6262.91278
+  dps: 7997.005
+  tps: 5916.56907
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-mutilate_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 10116.81333
-  tps: 7468.82472
+  dps: 9477.37083
+  tps: 7010.51762
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-mutilate_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 4166.56717
-  tps: 3148.87754
+  dps: 4049.31383
+  tps: 3065.62767
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-mutilate_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 4166.56717
-  tps: 3148.87754
+  dps: 4049.31383
+  tps: 3065.62767
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-mutilate_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4241.635
-  tps: 3206.7231
+  dps: 4128.39583
+  tps: 3126.32329
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-rupture_mutilate-FullBuffs-LongMultiTarget"
  value: {
-  dps: 8740.221
-  tps: 6442.76418
+  dps: 8230.746
+  tps: 6078.55718
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-rupture_mutilate-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8740.221
-  tps: 6442.76418
+  dps: 8230.746
+  tps: 6078.55718
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-rupture_mutilate-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 10417.96917
-  tps: 7681.45328
+  dps: 9852.51833
+  tps: 7278.26443
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-rupture_mutilate-NoBuffs-LongMultiTarget"
  value: {
-  dps: 4163.659
-  tps: 3144.15507
+  dps: 4048.2225
+  tps: 3062.19516
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-rupture_mutilate-NoBuffs-LongSingleTarget"
  value: {
-  dps: 4163.659
-  tps: 3144.15507
+  dps: 4048.2225
+  tps: 3062.19516
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-rupture_mutilate-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4299.56667
-  tps: 3251.58625
+  dps: 4186.48083
+  tps: 3171.29531
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-rupture_mutilate_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 8075.4725
-  tps: 5953.47666
+  dps: 7613.24817
+  tps: 5624.15497
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-rupture_mutilate_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8075.4725
-  tps: 5953.47666
+  dps: 7613.24817
+  tps: 5624.15497
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-rupture_mutilate_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 9715.26083
-  tps: 7162.78036
+  dps: 9081.45083
+  tps: 6711.45484
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-rupture_mutilate_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 3852.393
-  tps: 2906.64371
+  dps: 3744.19017
+  tps: 2829.8197
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-rupture_mutilate_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 3852.393
-  tps: 2906.64371
+  dps: 3744.19017
+  tps: 2829.8197
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-Assassination-rupture_mutilate_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 3969.04167
-  tps: 2998.71642
+  dps: 3863.0625
+  tps: 2923.47121
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-mutilate-FullBuffs-LongMultiTarget"
  value: {
-  dps: 6054.5175
-  tps: 4471.24561
+  dps: 5767.40667
+  tps: 4265.15592
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-mutilate-FullBuffs-LongSingleTarget"
  value: {
-  dps: 6054.5175
-  tps: 4471.24561
+  dps: 5767.40667
+  tps: 4265.15592
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-mutilate-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 7207.25833
-  tps: 5325.52775
+  dps: 6863.21583
+  tps: 5078.85716
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-mutilate-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2881.11367
-  tps: 2184.5678
+  dps: 2836.709
+  tps: 2153.04049
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-mutilate-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2881.11367
-  tps: 2184.5678
+  dps: 2836.709
+  tps: 2153.04049
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-mutilate-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 3073.54167
-  tps: 2333.5585
+  dps: 3030.8525
+  tps: 2303.24919
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-mutilate_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 5716.06533
-  tps: 4224.40932
+  dps: 5462.85867
+  tps: 4043.48234
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-mutilate_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 5716.06533
-  tps: 4224.40932
+  dps: 5462.85867
+  tps: 4043.48234
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-mutilate_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 6869.4525
-  tps: 5079.30353
+  dps: 6524.62167
+  tps: 4832.13988
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-mutilate_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2817.47683
-  tps: 2132.7144
+  dps: 2773.02217
+  tps: 2101.15159
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-mutilate_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2817.47683
-  tps: 2132.7144
+  dps: 2773.02217
+  tps: 2101.15159
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-mutilate_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 2932.36333
-  tps: 2222.91522
+  dps: 2889.8825
+  tps: 2192.75383
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-rupture_mutilate-FullBuffs-LongMultiTarget"
  value: {
-  dps: 6060.74567
-  tps: 4468.96061
+  dps: 5770.205
+  tps: 4260.49457
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-rupture_mutilate-FullBuffs-LongSingleTarget"
  value: {
-  dps: 6060.74567
-  tps: 4468.96061
+  dps: 5770.205
+  tps: 4260.49457
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-rupture_mutilate-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 7231.99917
-  tps: 5336.95458
+  dps: 6906.9625
+  tps: 5105.45479
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-rupture_mutilate-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2849.15383
-  tps: 2155.10724
+  dps: 2804.68
+  tps: 2123.53082
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-rupture_mutilate-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2849.15383
-  tps: 2155.10724
+  dps: 2804.68
+  tps: 2123.53082
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-rupture_mutilate-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 2990.25583
-  tps: 2267.95556
+  dps: 2947.535
+  tps: 2237.62377
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-rupture_mutilate_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 5587.5735
-  tps: 4121.78595
+  dps: 5325.32617
+  tps: 3934.33743
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-rupture_mutilate_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 5587.5735
-  tps: 4121.78595
+  dps: 5325.32617
+  tps: 3934.33743
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-rupture_mutilate_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 6753.885
-  tps: 4987.00685
+  dps: 6372.3775
+  tps: 4712.21027
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-rupture_mutilate_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2660.27917
-  tps: 2009.04423
+  dps: 2616.2625
+  tps: 1977.79239
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-rupture_mutilate_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2660.27917
-  tps: 2009.04423
+  dps: 2616.2625
+  tps: 1977.79239
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Deadly OH Deadly-rupture_mutilate_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 2786.9575
-  tps: 2110.76082
+  dps: 2744.71833
+  tps: 2080.77102
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-mutilate-FullBuffs-LongMultiTarget"
  value: {
-  dps: 8487.4385
-  tps: 6223.43369
+  dps: 7996.49017
+  tps: 5873.51037
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-mutilate-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8487.4385
-  tps: 6223.43369
+  dps: 7996.49017
+  tps: 5873.51037
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-mutilate-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 9971.72167
-  tps: 7310.58422
+  dps: 9403.19917
+  tps: 6906.33783
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-mutilate-NoBuffs-LongMultiTarget"
  value: {
-  dps: 4075.07
-  tps: 3050.7093
+  dps: 3966.0515
+  tps: 2973.30616
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-mutilate-NoBuffs-LongSingleTarget"
  value: {
-  dps: 4075.07
-  tps: 3050.7093
+  dps: 3966.0515
+  tps: 2973.30616
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-mutilate-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4207.29417
-  tps: 3148.74194
+  dps: 4103.22583
+  tps: 3074.85343
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-mutilate_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 8035.93
-  tps: 5894.1674
+  dps: 7557.216
+  tps: 5550.93271
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-mutilate_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8035.93
-  tps: 5894.1674
+  dps: 7557.216
+  tps: 5550.93271
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-mutilate_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 9509.75583
-  tps: 6974.26806
+  dps: 8915.7125
+  tps: 6547.99938
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-mutilate_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 3937.434
-  tps: 2944.49074
+  dps: 3832.24317
+  tps: 2869.80525
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-mutilate_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 3937.434
-  tps: 2944.49074
+  dps: 3832.24317
+  tps: 2869.80525
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-mutilate_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 3962.26833
-  tps: 2962.49943
+  dps: 3863.69667
+  tps: 2892.51355
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-rupture_mutilate-FullBuffs-LongMultiTarget"
  value: {
-  dps: 8318.71933
-  tps: 6093.47174
+  dps: 7814.3555
+  tps: 5732.31884
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-rupture_mutilate-FullBuffs-LongSingleTarget"
  value: {
-  dps: 8318.71933
-  tps: 6093.47174
+  dps: 7814.3555
+  tps: 5732.31884
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-rupture_mutilate-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 9825.0025
-  tps: 7196.64361
+  dps: 9301.4
+  tps: 6824.95542
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-rupture_mutilate-NoBuffs-LongMultiTarget"
  value: {
-  dps: 3936.756
-  tps: 2942.86061
+  dps: 3833.2335
+  tps: 2869.35964
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-rupture_mutilate-NoBuffs-LongSingleTarget"
  value: {
-  dps: 3936.756
-  tps: 2942.86061
+  dps: 3833.2335
+  tps: 2869.35964
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-rupture_mutilate-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 4051.49167
-  tps: 3030.3305
+  dps: 3951.86667
+  tps: 2959.59675
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-rupture_mutilate_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 7650.359
-  tps: 5604.84849
+  dps: 7214.364
+  tps: 5292.92646
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-rupture_mutilate_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 7650.359
-  tps: 5604.84849
+  dps: 7214.364
+  tps: 5292.92646
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-rupture_mutilate_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 9173.33917
-  tps: 6722.36264
+  dps: 8537.29667
+  tps: 6266.01538
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-rupture_mutilate_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 3651.61783
-  tps: 2727.38085
+  dps: 3554.01433
+  tps: 2658.08236
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-rupture_mutilate_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 3651.61783
-  tps: 2727.38085
+  dps: 3554.01433
+  tps: 2658.08236
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Deadly-rupture_mutilate_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 3739.49833
-  tps: 2794.27107
+  dps: 3646.4025
+  tps: 2728.17303
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-mutilate-FullBuffs-LongMultiTarget"
  value: {
-  dps: 3645.91133
-  tps: 2658.77573
+  dps: 3563.77033
+  tps: 2600.45562
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-mutilate-FullBuffs-LongSingleTarget"
  value: {
-  dps: 3645.91133
-  tps: 2658.77573
+  dps: 3563.77033
+  tps: 2600.45562
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-mutilate-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 3706.52833
-  tps: 2703.0432
+  dps: 3623.92167
+  tps: 2644.39247
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-mutilate-NoBuffs-LongMultiTarget"
  value: {
-  dps: 1739.7515
-  tps: 1293.26533
+  dps: 1704.75067
+  tps: 1268.41474
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-mutilate-NoBuffs-LongSingleTarget"
  value: {
-  dps: 1739.7515
-  tps: 1293.26533
+  dps: 1704.75067
+  tps: 1268.41474
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-mutilate-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 1625.74917
-  tps: 1209.99874
+  dps: 1593.3325
+  tps: 1186.98291
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-mutilate_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 4081.43817
-  tps: 2979.74537
+  dps: 3990.1795
+  tps: 2914.95171
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-mutilate_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 4081.43817
-  tps: 2979.74537
+  dps: 3990.1795
+  tps: 2914.95171
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-mutilate_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 4752.735
-  tps: 3470.41535
+  dps: 4645.2975
+  tps: 3394.13473
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-mutilate_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2103.89367
-  tps: 1563.59452
+  dps: 2063.93483
+  tps: 1535.22375
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-mutilate_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2103.89367
-  tps: 1563.59452
+  dps: 2063.93483
+  tps: 1535.22375
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-mutilate_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 2113.675
-  tps: 1572.704
+  dps: 2074.36
+  tps: 1544.79035
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-rupture_mutilate-FullBuffs-LongMultiTarget"
  value: {
-  dps: 4828.25367
-  tps: 3519.88637
+  dps: 4730.97317
+  tps: 3450.81722
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-rupture_mutilate-FullBuffs-LongSingleTarget"
  value: {
-  dps: 4828.25367
-  tps: 3519.88637
+  dps: 4730.97317
+  tps: 3450.81722
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-rupture_mutilate-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 5561.29417
-  tps: 4055.03278
+  dps: 5446.0025
+  tps: 3973.17569
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-rupture_mutilate-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2424.66467
-  tps: 1801.38743
+  dps: 2381.49817
+  tps: 1770.73922
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-rupture_mutilate-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2424.66467
-  tps: 1801.38743
+  dps: 2381.49817
+  tps: 1770.73922
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-rupture_mutilate-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 2460.76833
-  tps: 1831.06485
+  dps: 2416.46667
+  tps: 1799.61067
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-rupture_mutilate_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 5046.3465
-  tps: 3682.80645
+  dps: 4942.71583
+  tps: 3609.22868
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-rupture_mutilate_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 5046.3465
-  tps: 3682.80645
+  dps: 4942.71583
+  tps: 3609.22868
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-rupture_mutilate_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 5819.365
-  tps: 4248.39223
+  dps: 5697.09167
+  tps: 4161.57817
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-rupture_mutilate_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2540.67267
-  tps: 1886.87319
+  dps: 2496.12117
+  tps: 1855.24163
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-rupture_mutilate_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2540.67267
-  tps: 1886.87319
+  dps: 2496.12117
+  tps: 1855.24163
  }
 }
 dps_results: {
  key: "TestAssassination-Settings-Orc-p1_assassination-MH Instant OH Instant-rupture_mutilate_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 2650.755
-  tps: 1971.36247
+  dps: 2604.45917
+  tps: 1938.49243
  }
 }
 dps_results: {
  key: "TestAssassination-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 7676.41233
-  tps: 5657.46476
+  dps: 7215.371
+  tps: 5328.38674
  }
 }
 dps_results: {
  key: "TestAssassination-Talents-TurnTheTables-Average"
  value: {
-  dps: 7824.63087
-  tps: 5771.03753
+  dps: 7337.81519
+  tps: 5422.57253
  }
 }
 ability_results: {
@@ -2143,21 +2143,21 @@ ability_results: {
   entries: {
    key: "player|action|{OtherID: 3, Tag: 1}"
    value: {
-    casts: 412.379
-    hits: 360.052
-    crit_pct: 54.76251
-    amount_per_hit: 1028.33833
-    amount: 370255.271
+    casts: 411.9895
+    hits: 359.8965
+    crit_pct: 51.35879
+    amount_per_hit: 1003.33362
+    amount: 361096.259
    }
   }
   entries: {
    key: "player|action|{OtherID: 3, Tag: 2}"
    value: {
-    casts: 321.0695
-    hits: 280.488
-    crit_pct: 54.63567
-    amount_per_hit: 1015.57866
-    amount: 284857.627
+    casts: 320.7835
+    hits: 280.184
+    crit_pct: 51.20849
+    amount_per_hit: 990.62837
+    amount: 277558.22
    }
   }
   entries: {
@@ -2175,48 +2175,48 @@ ability_results: {
   entries: {
    key: "player|action|{SpellID: 48664}"
    value: {
-    casts: 65.9705
-    hits: 65.9705
-    crit_pct: 62.74623
-    amount_per_hit: 2134.97901
-    amount: 140845.6325
+    casts: 65.0225
+    hits: 65.0225
+    crit_pct: 59.63013
+    amount_per_hit: 2085.09814
+    amount: 135578.2935
    }
   }
   entries: {
    key: "player|action|{SpellID: 48665}"
    value: {
-    casts: 65.9705
-    hits: 65.9705
-    crit_pct: 63.2275
-    amount_per_hit: 2642.70856
-    amount: 174340.805
+    casts: 65.0225
+    hits: 65.0225
+    crit_pct: 60.47753
+    amount_per_hit: 2587.6655
+    amount: 168256.48
    }
   }
   entries: {
    key: "player|action|{SpellID: 48666}"
    value: {
-    casts: 65.9705
-    hits: 65.9705
+    casts: 65.0225
+    hits: 65.0225
    }
   }
   entries: {
    key: "player|action|{SpellID: 48672, Tag: 4}"
    value: {
-    casts: 7.9075
-    hits: 61.901
-    crit_pct: 41.78931
-    amount_per_hit: 856.45943
-    amount: 53015.695
+    casts: 7.6805
+    hits: 60.116
+    crit_pct: 39.07945
+    amount_per_hit: 837.89845
+    amount: 50371.103
    }
   }
   entries: {
    key: "player|action|{SpellID: 48672, Tag: 5}"
    value: {
-    casts: 7.4665
-    hits: 65.4805
-    crit_pct: 42.40805
-    amount_per_hit: 949.9858
-    amount: 62205.545
+    casts: 7.494
+    hits: 65.69
+    crit_pct: 39.73969
+    amount_per_hit: 929.51989
+    amount: 61060.1615
    }
   }
   entries: {
@@ -2228,7 +2228,7 @@ ability_results: {
   entries: {
    key: "player|action|{SpellID: 54758}"
    value: {
-    casts: 5.012
+    casts: 5.0135
    }
   }
   entries: {
@@ -2240,580 +2240,81 @@ ability_results: {
   entries: {
    key: "player|action|{SpellID: 57965, Tag: 1}"
    value: {
-    casts: 286.8355
-    hits: 286.8355
-    crit_pct: 28.20937
-    amount_per_hit: 1696.72569
-    amount: 486681.161
+    casts: 283.171
+    hits: 283.171
+    crit_pct: 25.2939
+    amount_per_hit: 1566.37444
+    amount: 443551.817
    }
   }
   entries: {
    key: "player|action|{SpellID: 57965}"
    value: {
-    casts: 150.21
-    hits: 150.21
-    crit_pct: 28.32967
-    amount_per_hit: 1696.66587
-    amount: 254856.18
+    casts: 148.263
+    hits: 148.263
+    crit_pct: 25.16542
+    amount_per_hit: 1564.07536
+    amount: 231894.5055
    }
   }
   entries: {
    key: "player|action|{SpellID: 57970}"
    value: {
-    casts: 291.838
-    hits: 487.56
-    crit_pct: 11.36158
-    amount_per_hit: 926.09392
-    amount: 451526.3505
+    casts: 288.1735
+    hits: 483.7715
+    crit_pct: 10.23913
+    amount_per_hit: 854.40304
+    amount: 413335.8405
    }
   }
   entries: {
    key: "player|action|{SpellID: 57993, Tag: 4}"
    value: {
-    casts: 11.378
-    hits: 11.378
-    crit_pct: 47.4688
-    amount_per_hit: 7763.25127
-    amount: 88330.273
+    casts: 10.5105
+    hits: 10.5105
+    crit_pct: 44.79806
+    amount_per_hit: 7611.83041
+    amount: 80004.1435
    }
   }
   entries: {
    key: "player|action|{SpellID: 57993, Tag: 5}"
    value: {
-    casts: 3.3245
-    hits: 3.3245
-    crit_pct: 57.60265
-    amount_per_hit: 10359.9618
-    amount: 34441.693
+    casts: 2.9985
+    hits: 2.9985
+    crit_pct: 55.39436
+    amount_per_hit: 10204.68784
+    amount: 30598.7565
    }
   }
   entries: {
    key: "player|action|{SpellID: 6774, Tag: 1}"
    value: {
-    casts: 1.7195
+    casts: 1.961
    }
   }
   entries: {
    key: "player|action|{SpellID: 6774, Tag: 2}"
    value: {
-    casts: 0.4145
+    casts: 0.5305
    }
   }
   entries: {
    key: "player|action|{SpellID: 6774, Tag: 3}"
    value: {
-    casts: 2.9735
+    casts: 3.2645
    }
   }
   entries: {
    key: "player|action|{SpellID: 6774, Tag: 4}"
    value: {
-    casts: 1.414
+    casts: 1.5285
    }
   }
   entries: {
    key: "player|action|{SpellID: 6774, Tag: 5}"
    value: {
-    casts: 1.7745
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 8647, Tag: 1}"
-   value: {
-    casts: 3.334
-    hits: 3.334
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 8647, Tag: 2}"
-   value: {
-    casts: 1.0665
-    hits: 1.0665
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 8647, Tag: 3}"
-   value: {
-    casts: 7.1345
-    hits: 7.1345
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 8647, Tag: 4}"
-   value: {
-    casts: 3.6935
-    hits: 3.6935
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 8647, Tag: 5}"
-   value: {
-    casts: 1.9855
-    hits: 1.9855
-   }
-  }
-  entries: {
-   key: "player|aura|{ItemID: 40211}"
-   value: {
-    uptime_s: 15.00063
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 14177}"
-   value: {
-    uptime_s: 4.06843
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 16190, Tag: -1}"
-   value: {
-    uptime_s: 11.99995
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 1787}"
-   value: {
-    uptime_s: 1.9773
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 2825, Tag: -1}"
-   value: {
-    uptime_s: 39.99997
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 47240}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 47436}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 48932}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 51662}"
-   value: {
-    uptime_s: 296.66784
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 53307}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 54758}"
-   value: {
-    uptime_s: 60.00468
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 57722}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 57724}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 57934}"
-   value: {
-    uptime_s: 3.11425
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 57993}"
-   value: {
-    uptime_s: 76.29932
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 58410}"
-   value: {
-    uptime_s: 299.7524
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 58426}"
-   value: {
-    uptime_s: 60.97726
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 59620, Tag: 1}"
-   value: {
-    uptime_s: 136.85941
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 59620, Tag: 2}"
-   value: {
-    uptime_s: 119.86952
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 59628}"
-   value: {
-    uptime_s: 100.10794
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 60065}"
-   value: {
-    uptime_s: 56.70248
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 60233}"
-   value: {
-    uptime_s: 105.06218
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 6774}"
-   value: {
-    uptime_s: 294.35744
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 11374}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 12873}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 20271}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 20337}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 26016}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 27013}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 29859}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 3043}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 30708}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 33198}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 47467}"
-   value: {
-    uptime_s: 1
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 47502}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 47865}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 48511}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 48566}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 48672}"
-   value: {
-    uptime_s: 224.80216
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 50511}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 51161}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 53408}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 57970}"
-   value: {
-    uptime_s: 299.7524
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 770}"
-   value: {
-    uptime_s: 299.9236
-   }
-  }
-  entries: {
-   key: "target0|aura|{SpellID: 8647}"
-   value: {
-    uptime_s: 292.62337
-   }
-  }
- }
-}
-ability_results: {
- key: "TestAssassination-Talents-TurnTheTables-Average"
- value: {
-  entries: {
-   key: "player|action|{ItemID: 40211}"
-   value: {
-    casts: 1
-   }
-  }
-  entries: {
-   key: "player|action|{ItemID: 7676}"
-   value: {
-    casts: 1.0005
-   }
-  }
-  entries: {
-   key: "player|action|{OtherID: 3, Tag: 1}"
-   value: {
-    casts: 411.9615
-    hits: 359.8675
-    crit_pct: 51.35946
-    amount_per_hit: 1003.33127
-    amount: 361066.3145
-   }
-  }
-  entries: {
-   key: "player|action|{OtherID: 3, Tag: 2}"
-   value: {
-    casts: 320.763
-    hits: 280.1645
-    crit_pct: 51.19706
-    amount_per_hit: 990.52419
-    amount: 277509.715
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 14177}"
-   value: {
-    casts: 2
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 26889}"
-   value: {
-    casts: 2
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 48664}"
-   value: {
-    casts: 65.0065
-    hits: 65.0065
-    crit_pct: 59.66096
-    amount_per_hit: 2085.55934
-    amount: 135574.913
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 48665}"
-   value: {
-    casts: 65.0065
-    hits: 65.0065
-    crit_pct: 60.38781
-    amount_per_hit: 2586.18399
-    amount: 168118.7695
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 48666}"
-   value: {
-    casts: 65.0065
-    hits: 65.0065
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 48672, Tag: 4}"
-   value: {
-    casts: 7.6605
-    hits: 59.9415
-    crit_pct: 39.08811
-    amount_per_hit: 837.86944
-    amount: 50223.151
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 48672, Tag: 5}"
-   value: {
-    casts: 7.5065
-    hits: 65.809
-    crit_pct: 39.73925
-    amount_per_hit: 929.52121
-    amount: 61170.861
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 51662}"
-   value: {
-    casts: 5.5365
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 54758}"
-   value: {
-    casts: 5.014
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 57934}"
-   value: {
-    casts: 10
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 57965, Tag: 1}"
-   value: {
-    casts: 283.0985
-    hits: 283.0985
-    crit_pct: 28.30199
-    amount_per_hit: 1696.90253
-    amount: 480390.562
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 57965}"
-   value: {
-    casts: 148.246
-    hits: 148.246
-    crit_pct: 28.15658
-    amount_per_hit: 1694.21995
-    amount: 251161.331
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 57970}"
-   value: {
-    casts: 288.101
-    hits: 483.6995
-    crit_pct: 11.43634
-    amount_per_hit: 932.49471
-    amount: 451047.2255
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 57993, Tag: 4}"
-   value: {
-    casts: 10.525
-    hits: 10.525
-    crit_pct: 44.74109
-    amount_per_hit: 7608.77031
-    amount: 80082.3075
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 57993, Tag: 5}"
-   value: {
-    casts: 2.9815
-    hits: 2.9815
-    crit_pct: 55.44189
-    amount_per_hit: 10207.76857
-    amount: 30434.462
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 6774, Tag: 1}"
-   value: {
-    casts: 1.9605
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 6774, Tag: 2}"
-   value: {
-    casts: 0.5345
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 6774, Tag: 3}"
-   value: {
-    casts: 3.274
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 6774, Tag: 4}"
-   value: {
-    casts: 1.528
-   }
-  }
-  entries: {
-   key: "player|action|{SpellID: 6774, Tag: 5}"
-   value: {
-    casts: 1.8175
+    casts: 1.824
    }
   }
   entries: {
@@ -2826,53 +2327,53 @@ ability_results: {
   entries: {
    key: "player|action|{SpellID: 8647, Tag: 2}"
    value: {
-    casts: 1.254
-    hits: 1.254
+    casts: 1.2345
+    hits: 1.2345
    }
   }
   entries: {
    key: "player|action|{SpellID: 8647, Tag: 3}"
    value: {
-    casts: 7.0315
-    hits: 7.0315
+    casts: 7.055
+    hits: 7.055
    }
   }
   entries: {
    key: "player|action|{SpellID: 8647, Tag: 4}"
    value: {
-    casts: 3.6275
-    hits: 3.6275
+    casts: 3.619
+    hits: 3.619
    }
   }
   entries: {
    key: "player|action|{SpellID: 8647, Tag: 5}"
    value: {
-    casts: 2.012
-    hits: 2.012
+    casts: 2.0115
+    hits: 2.0115
    }
   }
   entries: {
    key: "player|aura|{ItemID: 40211}"
    value: {
-    uptime_s: 15.00062
+    uptime_s: 15.00064
    }
   }
   entries: {
    key: "player|aura|{SpellID: 14177}"
    value: {
-    uptime_s: 4.29825
+    uptime_s: 4.2802
    }
   }
   entries: {
    key: "player|aura|{SpellID: 16190, Tag: -1}"
    value: {
-    uptime_s: 12.00005
+    uptime_s: 11.99997
    }
   }
   entries: {
    key: "player|aura|{SpellID: 1787}"
    value: {
-    uptime_s: 2.08077
+    uptime_s: 2.06775
    }
   }
   entries: {
@@ -2902,7 +2403,7 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 51662}"
    value: {
-    uptime_s: 296.67032
+    uptime_s: 296.66791
    }
   }
   entries: {
@@ -2914,7 +2415,7 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 54758}"
    value: {
-    uptime_s: 60.00593
+    uptime_s: 60.00558
    }
   }
   entries: {
@@ -2932,61 +2433,55 @@ ability_results: {
   entries: {
    key: "player|aura|{SpellID: 57934}"
    value: {
-    uptime_s: 3.08819
+    uptime_s: 3.08378
    }
   }
   entries: {
    key: "player|aura|{SpellID: 57993}"
    value: {
-    uptime_s: 70.09379
-   }
-  }
-  entries: {
-   key: "player|aura|{SpellID: 58410}"
-   value: {
-    uptime_s: 299.7524
+    uptime_s: 70.13381
    }
   }
   entries: {
    key: "player|aura|{SpellID: 58426}"
    value: {
-    uptime_s: 61.08124
+    uptime_s: 61.06849
    }
   }
   entries: {
    key: "player|aura|{SpellID: 59620, Tag: 1}"
    value: {
-    uptime_s: 136.06078
+    uptime_s: 135.85085
    }
   }
   entries: {
    key: "player|aura|{SpellID: 59620, Tag: 2}"
    value: {
-    uptime_s: 119.76332
+    uptime_s: 120.02177
    }
   }
   entries: {
    key: "player|aura|{SpellID: 59628}"
    value: {
-    uptime_s: 100.10788
+    uptime_s: 100.10838
    }
   }
   entries: {
    key: "player|aura|{SpellID: 60065}"
    value: {
-    uptime_s: 56.08546
+    uptime_s: 56.09369
    }
   }
   entries: {
    key: "player|aura|{SpellID: 60233}"
    value: {
-    uptime_s: 105.06263
+    uptime_s: 105.06221
    }
   }
   entries: {
    key: "player|aura|{SpellID: 6774}"
    value: {
-    uptime_s: 293.66762
+    uptime_s: 293.67238
    }
   }
   entries: {
@@ -3050,6 +2545,12 @@ ability_results: {
    }
   }
   entries: {
+   key: "target0|aura|{SpellID: 45176}"
+   value: {
+    uptime_s: 299.75292
+   }
+  }
+  entries: {
    key: "target0|aura|{SpellID: 47467}"
    value: {
     uptime_s: 1
@@ -3082,7 +2583,7 @@ ability_results: {
   entries: {
    key: "target0|aura|{SpellID: 48672}"
    value: {
-    uptime_s: 221.94802
+    uptime_s: 222.0428
    }
   }
   entries: {
@@ -3106,7 +2607,7 @@ ability_results: {
   entries: {
    key: "target0|aura|{SpellID: 57970}"
    value: {
-    uptime_s: 299.7524
+    uptime_s: 299.75264
    }
   }
   entries: {
@@ -3118,7 +2619,506 @@ ability_results: {
   entries: {
    key: "target0|aura|{SpellID: 8647}"
    value: {
-    uptime_s: 292.28435
+    uptime_s: 292.2554
+   }
+  }
+ }
+}
+ability_results: {
+ key: "TestAssassination-Talents-TurnTheTables-Average"
+ value: {
+  entries: {
+   key: "player|action|{ItemID: 40211}"
+   value: {
+    casts: 1
+   }
+  }
+  entries: {
+   key: "player|action|{ItemID: 7676}"
+   value: {
+    casts: 1.0005
+   }
+  }
+  entries: {
+   key: "player|action|{OtherID: 3, Tag: 1}"
+   value: {
+    casts: 411.6215
+    hits: 359.721
+    crit_pct: 47.86737
+    amount_per_hit: 977.63269
+    amount: 351675.01
+   }
+  }
+  entries: {
+   key: "player|action|{OtherID: 3, Tag: 2}"
+   value: {
+    casts: 320.4995
+    hits: 279.805
+    crit_pct: 47.74396
+    amount_per_hit: 965.58624
+    amount: 270175.8575
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 14177}"
+   value: {
+    casts: 2
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 26889}"
+   value: {
+    casts: 2
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 48664}"
+   value: {
+    casts: 64.065
+    hits: 64.065
+    crit_pct: 56.60189
+    amount_per_hit: 2035.6054
+    amount: 130411.06
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 48665}"
+   value: {
+    casts: 64.065
+    hits: 64.065
+    crit_pct: 57.51034
+    amount_per_hit: 2528.21924
+    amount: 161970.3655
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 48666}"
+   value: {
+    casts: 64.065
+    hits: 64.065
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 48672, Tag: 4}"
+   value: {
+    casts: 7.5445
+    hits: 59.0545
+    crit_pct: 36.38927
+    amount_per_hit: 818.94482
+    amount: 48362.377
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 48672, Tag: 5}"
+   value: {
+    casts: 7.4015
+    hits: 64.9475
+    crit_pct: 37.07533
+    amount_per_hit: 909.57663
+    amount: 59074.728
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 51662}"
+   value: {
+    casts: 5.5325
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 54758}"
+   value: {
+    casts: 5.0125
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 57934}"
+   value: {
+    casts: 10
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 57965, Tag: 1}"
+   value: {
+    casts: 279.7695
+    hits: 279.7695
+    crit_pct: 25.23917
+    amount_per_hit: 1565.33882
+    amount: 437934.059
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 57965}"
+   value: {
+    casts: 146.335
+    hits: 146.335
+    crit_pct: 25.27215
+    amount_per_hit: 1564.68076
+    amount: 228967.559
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 57970}"
+   value: {
+    casts: 284.772
+    hits: 480.2165
+    crit_pct: 10.30681
+    amount_per_hit: 859.77313
+    amount: 412877.241
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 57993, Tag: 4}"
+   value: {
+    casts: 9.6515
+    hits: 9.6515
+    crit_pct: 42.01419
+    amount_per_hit: 7463.01782
+    amount: 72029.3165
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 57993, Tag: 5}"
+   value: {
+    casts: 2.695
+    hits: 2.695
+    crit_pct: 54.4898
+    amount_per_hit: 10130.19944
+    amount: 27300.8875
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 6774, Tag: 1}"
+   value: {
+    casts: 2.1595
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 6774, Tag: 2}"
+   value: {
+    casts: 0.6755
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 6774, Tag: 3}"
+   value: {
+    casts: 3.639
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 6774, Tag: 4}"
+   value: {
+    casts: 1.6485
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 6774, Tag: 5}"
+   value: {
+    casts: 1.847
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 8647, Tag: 1}"
+   value: {
+    casts: 3.268
+    hits: 3.268
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 8647, Tag: 2}"
+   value: {
+    casts: 1.3885
+    hits: 1.3885
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 8647, Tag: 3}"
+   value: {
+    casts: 7.142
+    hits: 7.142
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 8647, Tag: 4}"
+   value: {
+    casts: 3.5405
+    hits: 3.5405
+   }
+  }
+  entries: {
+   key: "player|action|{SpellID: 8647, Tag: 5}"
+   value: {
+    casts: 1.964
+    hits: 1.964
+   }
+  }
+  entries: {
+   key: "player|aura|{ItemID: 40211}"
+   value: {
+    uptime_s: 15.00065
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 14177}"
+   value: {
+    uptime_s: 4.41035
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 16190, Tag: -1}"
+   value: {
+    uptime_s: 12.0002
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 1787}"
+   value: {
+    uptime_s: 2.10215
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 2825, Tag: -1}"
+   value: {
+    uptime_s: 39.99997
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 47240}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 47436}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 48932}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 51662}"
+   value: {
+    uptime_s: 296.67508
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 53307}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 54758}"
+   value: {
+    uptime_s: 60.00413
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 57722}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 57724}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 57934}"
+   value: {
+    uptime_s: 3.06634
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 57993}"
+   value: {
+    uptime_s: 64.0406
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 58426}"
+   value: {
+    uptime_s: 61.10239
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 59620, Tag: 1}"
+   value: {
+    uptime_s: 136.66399
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 59620, Tag: 2}"
+   value: {
+    uptime_s: 118.37581
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 59628}"
+   value: {
+    uptime_s: 100.10856
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 60065}"
+   value: {
+    uptime_s: 55.36442
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 60233}"
+   value: {
+    uptime_s: 105.06294
+   }
+  }
+  entries: {
+   key: "player|aura|{SpellID: 6774}"
+   value: {
+    uptime_s: 292.83015
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 11374}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 12873}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 20271}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 20337}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 26016}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 27013}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 29859}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 3043}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 30708}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 33198}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 45176}"
+   value: {
+    uptime_s: 299.75268
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 47467}"
+   value: {
+    uptime_s: 1
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 47502}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 47865}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 48511}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 48566}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 48672}"
+   value: {
+    uptime_s: 218.88234
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 50511}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 51161}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 53408}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 57970}"
+   value: {
+    uptime_s: 299.75178
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 770}"
+   value: {
+    uptime_s: 299.9236
+   }
+  }
+  entries: {
+   key: "target0|aura|{SpellID: 8647}"
+   value: {
+    uptime_s: 291.98132
    }
   }
  }

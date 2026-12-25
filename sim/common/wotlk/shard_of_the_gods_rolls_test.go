@@ -27,19 +27,19 @@ func TestShardOfTheGodsRollsOnMagicLandingsOnly(t *testing.T) {
 		{"an item's action with no spell mask", core.ActionID{ItemID: 42408, Tag: 1}, core.ProcMaskEmpty, false},
 	} {
 		spell := owner.RegisterSpell(core.SpellConfig{ActionID: c.id, ProcMask: c.procMask})
-		if got := rollsShardOfTheGods(spell); got != c.want {
+		if got := spell.LandingProcFlag(owner.CurrentTarget)&shardProcFlags != 0; got != c.want {
 			t.Errorf("%s: rolls %v, want %v", c.name, got, c.want)
 		}
 	}
 
 	// no proc mask, so only the landing spell's server data can make these roll
-	for id, landsAs := range shardLandingSpellIDs {
+	for id, landsAs := range core.LandingSpellIDs {
 		if serverdata.SpellByID(landsAs) == nil {
 			t.Errorf("%d lands as %d, which has no server data: rerun tools/acore/gen_serverdata", id, landsAs)
 			continue
 		}
 		spell := owner.RegisterSpell(core.SpellConfig{ActionID: core.ActionID{SpellID: id}, ProcMask: core.ProcMaskEmpty})
-		if !rollsShardOfTheGods(spell) {
+		if spell.LandingProcFlag(owner.CurrentTarget)&shardProcFlags == 0 {
 			t.Errorf("%d, landing as %d: doesn't roll, want it to", id, landsAs)
 		}
 	}

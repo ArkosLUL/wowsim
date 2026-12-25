@@ -24,6 +24,8 @@ const (
 	CallbackOnHealDealt
 	CallbackOnPeriodicHealDealt
 	CallbackOnCastComplete
+	// goes by the ProcSpellID entry's proc flags, ProcMask, Outcome and Harmful do nothing here
+	CallbackOnCastLanded
 )
 
 type ProcHandler func(sim *Simulation, spell *Spell, result *SpellResult)
@@ -59,6 +61,9 @@ type ProcTrigger struct {
 	// CanProcFromProcs is the proc aura's SPELL_ATTR3_CAN_PROC_FROM_PROCS: triggered spells proc it too. With
 	// AnyPeriodic, a ticksAsCasts tick then counts as a direct hit of its spell's damage class.
 	CanProcFromProcs bool
+
+	HotCasts      bool
+	EffectiveHeal bool
 }
 
 const (
@@ -142,7 +147,7 @@ func ApplyProcTriggerCallback(unit *Unit, aura *Aura, config ProcTrigger) {
 				return
 			}
 			if anyPeriodic {
-				if spell.ticksAsCasts() && !(config.CanProcFromProcs &&
+				if spell.ticksAsCasts() && !(config.CanProcFromProcs && !config.Callback.Matches(CallbackOnCastLanded) &&
 					(config.ProcMask == ProcMaskUnknown || spell.tickCastMask().Matches(config.ProcMask))) {
 					return
 				}
@@ -153,6 +158,9 @@ func ApplyProcTriggerCallback(unit *Unit, aura *Aura, config ProcTrigger) {
 				return
 			}
 			if config.Harmful && result.Damage == 0 {
+				return
+			}
+			if config.EffectiveHeal && result.HealthGained == 0 {
 				return
 			}
 			if icd.Duration != 0 && !icd.IsReady(sim) {
@@ -211,6 +219,12 @@ func ApplyProcTriggerCallback(unit *Unit, aura *Aura, config ProcTrigger) {
 			if config.ProcMaskExclude != ProcMaskUnknown && spell.ProcMask.Matches(config.ProcMaskExclude) {
 				return
 			}
+			if config.Harmful && !spell.CastsHarmfulMagic() {
+				return
+			}
+			if config.ProcSpellID != 0 && !config.CanProcFromProcs && spell.landsTriggered(CastLanding{}) {
+				return
+			}
 			if icd.Duration != 0 && !icd.IsReady(sim) {
 				return
 			}
@@ -239,9 +253,13 @@ func MakeProcTriggerAura(unit *Unit, config ProcTrigger) *Aura {
 		}
 	}
 
+	isNew := !unit.HasAura(config.Name)
 	ApplyProcTriggerCallback(unit, &aura, config)
-
-	return unit.GetOrRegisterAura(aura)
+	registered := unit.GetOrRegisterAura(aura)
+	if isNew && config.Callback.Matches(CallbackOnCastLanded) {
+		registered.rollOnCastLanded(config)
+	}
+	return registered
 }
 
 type StackingStatAura struct {

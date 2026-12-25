@@ -118,9 +118,8 @@ func (druid *Druid) setupNaturesGrace() {
 		if !result.Outcome.Matches(core.OutcomeCrit) || !spell.Flags.Matches(SpellFlagNaturesGrace) {
 			return
 		}
-		// the cast phase: a missile had it at its launch, another spell the druid casts has it here. A
-		// triggered spell has none (Starfall's stars)
-		if spell.MissileSpeed == 0 && spell.Flags.Matches(core.SpellFlagAPL) {
+		// the cast phase: a missile had it at its launch, another spell has it here
+		if spell.MissileSpeed == 0 {
 			druid.rollNaturesGrace(sim)
 		}
 		druid.rollNaturesGrace(sim)

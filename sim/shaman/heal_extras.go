@@ -94,7 +94,7 @@ func (shaman *Shaman) registerChainedHeal() {
 		ActionID:    core.ActionID{SpellID: 70809},
 		SpellSchool: core.SpellSchoolNature,
 		ProcMask:    core.ProcMaskEmpty,
-		Flags:       core.SpellFlagHelpful | core.SpellFlagNoOnCastComplete,
+		Flags:       core.SpellFlagHelpful | core.SpellFlagNoOnCastComplete | core.SpellFlagIgnoreAttackerModifiers,
 		// no spell_bonus_data row: 9 s of 15, over its 3 ticks
 		HealingTakenCoefficient: core.DefaultHealingTakenCoefficient(9.0 / 15 / 3),
 
@@ -110,9 +110,7 @@ func (shaman *Shaman) registerChainedHeal() {
 			TickLength:    time.Second * 3,
 			TicksCanCrit:  false,
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, _ bool) {
-				// each tick takes the healing done percents and the target's healing taken
-				dot.SnapshotBaseDamage = shaman.chainedHealAmount
-				dot.SnapshotHotMultiplier(1)
+				dot.SnapshotHot(shaman.chainedHealAmount, 1, 0)
 			},
 			OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 				dot.CalcAndDealPeriodicSnapshotHealing(sim, target, dot.OutcomeTick)

@@ -60,7 +60,9 @@ PaladinRetribution and WarriorArms again on 2026-10-22 against the image of 2026
 rogues, ShamanEnhancement, WarriorFury) again on 2026-10-24 against that day's image (rev ea83cc94b, module 9807c45,
 mod-spell-tweaks 8d49040). DeathknightBlood and ShamanEnhancement again on 2026-11-02 against that day's image (rev
 b116692d3, same modules). DeathknightBlood, DeathknightFrost and DeathknightUnholy again on 2026-11-21 against the image
-of 2026-11-20 (rev e98ba65bc, same modules); none of the three has a ghoul.
+of 2026-11-20 (rev e98ba65bc, same modules); none of the three has a ghoul. ShamanEnhancement, DeathknightFrost,
+DeathknightFrostUH, DruidFeral, DruidFeralApl and DruidFeralTank again on 2026-12-25 against that day's image (rev
+cf27b0149, module 18e0552, mod-spell-tweaks 8d49040).
 
 ## Left out
 

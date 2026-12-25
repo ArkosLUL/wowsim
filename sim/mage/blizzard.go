@@ -26,7 +26,7 @@ func (mage *Mage) registerBlizzardSpell() {
 		})
 	}
 
-	blizzardTickSpell := mage.RegisterSpell(core.SpellConfig{
+	mage.blizzardTick = mage.RegisterSpell(core.SpellConfig{
 		ActionID:    core.ActionID{SpellID: 42938},
 		SpellSchool: core.SpellSchoolFrost,
 		// the channel's aura casts each tick, so only procs with SPELL_ATTR3_CAN_PROC_FROM_PROCS take it
@@ -43,14 +43,20 @@ func (mage *Mage) registerBlizzardSpell() {
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 			damage := spell.Direct.Roll(sim) + core.PowerBonus(spell.Direct.SP, spell.SpellPower())
 			spell.AoECapUnits = len(sim.Encounter.Targets)
+			// has to come before the hits, their procs keep both charges
+			if mage.payFingersOfFrost != nil {
+				mage.payFingersOfFrost(sim, spell)
+			}
 			for _, aoeTarget := range sim.Encounter.TargetUnits {
 				result := spell.CalcAndDealDamage(sim, aoeTarget, damage, spell.OutcomeMagicHitAndCrit)
 
-				// spell_mage_imp_blizzard, on each landed tick: Chilled, and its own Fingers of Frost roll
+				// spell_mage_imp_blizzard, on each landed tick: Chilled, whose cast rolls Fingers of Frost through
+				// spell_proc 44545, and a roll of the script's own
 				if improvedBlizzardProcApplication != nil && result.Landed() {
 					improvedBlizzardProcApplication.Cast(sim, aoeTarget)
 					mage.chill(sim, aoeTarget, time.Millisecond*1500)
 					if mage.procFingersOfFrost != nil {
+						mage.procFingersOfFrost(sim)
 						mage.procFingersOfFrost(sim)
 					}
 				}
@@ -81,7 +87,7 @@ func (mage *Mage) registerBlizzardSpell() {
 			TicksCanCrit:        false,
 			AffectedByCastSpeed: true,
 			OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
-				blizzardTickSpell.Cast(sim, target)
+				mage.blizzardTick.Cast(sim, target)
 			},
 		},
 

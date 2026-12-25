@@ -246,6 +246,101 @@ func TestRaiseDeadGhoulAI(t *testing.T) {
 	}
 }
 
+// 46584 starts its cooldown on an event, the ghoul's removal: at the end of its minute, or as Death Pact kills it.
+func TestRaiseDeadCooldownStartsAsTheGhoulLeaves(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		apl  string
+		// how long the ghoul is out
+		leaves func(entries []logEntry, raised time.Duration) time.Duration
+	}{
+		{"its minute runs out", `{"type": "TypeAPL", "priorityList": [{"action": {"castSpell": {"spellId": {"spellId": 46584}}}}]}`,
+			func(_ []logEntry, raised time.Duration) time.Duration { return raised + time.Minute }},
+		{"Death Pact", `{"type": "TypeAPL", "priorityList": [{"action": {"castSpell": {"spellId": {"spellId": 46584}}}},
+			{"action": {"condition": {"cmp": {"op": "OpGe", "lhs": {"currentTime": {}}, "rhs": {"const": {"val": "20s"}}}}, "castSpell": {"spellId": {"spellId": 48743}}}}]}`,
+			func(entries []logEntry, _ time.Duration) time.Duration {
+				if pacts := times(entries, "(#1)", "Casting {SpellID: 48743}"); len(pacts) > 0 {
+					return pacts[0]
+				}
+				return 0
+			}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			entries := runParity(t, parityPlayer(FrostTalents, "p3_frost", tc.apl), 1)
+			raised := times(entries, "(#1)", "Casting {SpellID: 46584}")
+			if len(raised) < 2 {
+				t.Fatalf("raised at %v, want a second one", raised)
+			}
+			left := tc.leaves(entries, raised[0])
+			// no Night of the Dead in this build
+			if want := left + 3*time.Minute; raised[1] < want || raised[1] > want+2*time.Second {
+				t.Errorf("raised again at %v, the ghoul left at %v and the cooldown is 3 min", raised[1], left)
+			}
+		})
+	}
+}
+
+// npc_pet_dk_army_of_the_dead rises defensive and starts on what its owner attacks, or what attacks him, so in a
+// fight nothing swings until the channel ends. CombatAI casts Claw 5 to 10 s apart from there.
+func TestArmyOfTheDeadGhoulAI(t *testing.T) {
+	const ghouls = 8
+	for _, tc := range []struct{ name, apl string }{
+		{"in the fight", `{"type": "TypeAPL", "priorityList": [{"action": {"condition": {"cmp": {"op": "OpGe", "lhs": {"currentTime": {}}, "rhs": {"const": {"val": "5s"}}}}, "castSpell": {"spellId": {"spellId": 42650}}}}]}`},
+		{"before the pull", `{"type": "TypeAPL", "prepullActions": [{"action": {"castSpell": {"spellId": {"spellId": 42650}}}, "doAtValue": {"const": {"val": "-6s"}}}], "priorityList": []}`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			for seed := int64(1); seed <= 5; seed++ {
+				entries := runParity(t, parityPlayer(UnholyTalents, "p3_uh_dw", tc.apl), seed)
+				cast := times(entries, "(#1)", "Casting {SpellID: 42650}")
+				swings := times(entries, "Army of the Dead", "Casting {OtherID: 3, Tag: 1}")
+				claws := times(entries, "Army of the Dead", "Casting {SpellID: 47468}")
+				if len(cast) == 0 || len(swings) == 0 {
+					t.Fatalf("seed %d: Army of the Dead at %v, %d swings", seed, cast, len(swings))
+				}
+				engage := max(0, cast[0]+4*time.Second)
+				if swings[0] < engage || swings[0] > engage+200*time.Millisecond {
+					t.Errorf("seed %d: first swing at %v, the owner attacks from %v", seed, swings[0], engage)
+				}
+				var early int
+				for _, at := range claws {
+					if at < engage+5*time.Second {
+						t.Errorf("seed %d: Claw %v after the ghouls engaged", seed, at-engage)
+					}
+					if at <= engage+10300*time.Millisecond {
+						early++
+					}
+				}
+				if early < ghouls || early > 2*ghouls {
+					t.Errorf("seed %d: %d Claws in the first 10 s, want one or two a ghoul", seed, early)
+				}
+			}
+		})
+	}
+}
+
+// CreatureAI::DoZoneInCombat, which a raid boss runs every 5 s of the fight, sets the ghouls that are out on it before
+// their owner's channel is over; a target that is no boss doesn't.
+func TestArmyOfTheDeadBossPulse(t *testing.T) {
+	apl := `{"type": "TypeAPL", "priorityList": [{"action": {"condition": {"cmp": {"op": "OpGe", "lhs": {"currentTime": {}}, "rhs": {"const": {"val": "7s"}}}}, "castSpell": {"spellId": {"spellId": 42650}}}}]}`
+	for _, boss := range []bool{true, false} {
+		for seed := int64(1); seed <= 5; seed++ {
+			entries := runParityIn(t, parityPlayer(UnholyTalents, "p3_uh_dw", apl), nil, func(target *proto.Target) { target.WorldBoss = &boss }, seed)
+			cast := times(entries, "(#1)", "Casting {SpellID: 42650}")
+			swings := times(entries, "Army of the Dead", "Casting {OtherID: 3, Tag: 1}")
+			if len(cast) == 0 || len(swings) == 0 {
+				t.Fatalf("boss %v, seed %d: Army of the Dead at %v, %d swings", boss, seed, cast, len(swings))
+			}
+			engage := cast[0] + 4*time.Second
+			if boss {
+				engage = 10 * time.Second
+			}
+			if swings[0] < engage || swings[0] > engage+200*time.Millisecond {
+				t.Errorf("boss %v, seed %d: cast at %v, first swing at %v, want it from %v", boss, seed, cast[0], swings[0], engage)
+			}
+		}
+	}
+}
+
 // npc_pet_dk_ebon_gargoyle decides every 400 ms from its summon, casts from 2 s on once it has landed,
 // and flies off 32 s in.
 func TestGargoyleAI(t *testing.T) {

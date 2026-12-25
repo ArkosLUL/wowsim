@@ -14,7 +14,12 @@ import (
 // each main-hand strike lands, and a hook that tells each hit he deals.
 func thassarianSim(t *testing.T, onHit func(*core.Spell, *core.SpellResult)) (*core.Simulation, *DpsDeathknight) {
 	t.Helper()
-	player := parityPlayer(FrostTalents, "p3_frost", noRotation)
+	return thassarianSimWith(t, FrostTalents, onHit)
+}
+
+func thassarianSimWith(t *testing.T, talents string, onHit func(*core.Spell, *core.SpellResult)) (*core.Simulation, *DpsDeathknight) {
+	t.Helper()
+	player := parityPlayer(talents, "p3_frost", noRotation)
 	encounter := core.MakeSingleTargetEncounter(0)
 	encounter.Duration = 1200
 	sim := core.NewSim(&proto.RaidSimRequest{
@@ -162,4 +167,65 @@ func TestThreatOfThassarianStrikeOrder(t *testing.T) {
 			t.Errorf("Rime procced %d times, want 3", rimes)
 		}
 	})
+}
+
+// Killing Machine's proc entry takes PROC_FLAG_DONE_MELEE_AUTO_ATTACK alone, and Rune Strike is a melee class spell.
+func TestRuneStrikeProcsNoKillingMachine(t *testing.T) {
+	sim, dk := thassarianSim(t, func(*core.Spell, *core.SpellResult) {})
+	target := sim.GetTargetUnit(0)
+	procs := func(strike *core.Spell) (n int) {
+		for range 300 {
+			dk.KillingMachineAura.Deactivate(sim)
+			strike.SkipCastAndApplyEffects(sim, target)
+			if dk.KillingMachineAura.IsActive() {
+				n++
+			}
+		}
+		return n
+	}
+	if n := procs(dk.RuneStrike); n != 0 {
+		t.Errorf("300 Rune Strikes procced Killing Machine %d times, want none", n)
+	}
+	if n := procs(dk.AutoAttacks.MHAuto()); n == 0 {
+		t.Error("300 main-hand swings never procced Killing Machine")
+	}
+}
+
+// Necrosis and Blood-Caked Blade proc off Rune Strike (2026_12_06_02), but not off 66217, the off hand's, which Threat
+// of Thassarian casts triggered.
+func TestOffHandRuneStrikeProcsNoNecrosisOrBloodCakedBlade(t *testing.T) {
+	const necrosis, bloodCakedBlade = 8, 11
+	talents := talentsWith(talentsWith(FrostTalents, 2, necrosis, '5'), 2, bloodCakedBlade, '3')
+	var hits []*core.Spell
+	sim, dk := thassarianSimWith(t, talents, func(spell *core.Spell, _ *core.SpellResult) { hits = append(hits, spell) })
+	if dk.Talents.Necrosis != 5 || dk.Talents.BloodCakedBlade != 3 {
+		t.Fatalf("Necrosis %d, Blood-Caked Blade %d", dk.Talents.Necrosis, dk.Talents.BloodCakedBlade)
+	}
+	target := sim.GetTargetUnit(0)
+	const strikes = 200
+	// how many Blood-Caked Blades and Necrosis hits 200 of the hand's Rune Strikes proc
+	procs := func(strike *core.Spell) (blades int, necrosis int32) {
+		before := dk.Necrosis.SpellMetrics[target.UnitIndex].Casts
+		hits = hits[:0]
+		landed := 0
+		for landed < strikes {
+			n := len(hits)
+			strike.SkipCastAndApplyEffects(sim, target)
+			if slices.Contains(hits[n:], strike) {
+				landed++
+			}
+		}
+		for _, spell := range hits {
+			if spell.ActionID.SpellID == 50463 {
+				blades++
+			}
+		}
+		return blades, dk.Necrosis.SpellMetrics[target.UnitIndex].Casts - before
+	}
+	if blades, necrosis := procs(dk.RuneStrikeOh); blades != 0 || necrosis != 0 {
+		t.Errorf("%d off-hand Rune Strikes procced %d Blood-Caked Blades and %d Necrosis hits, want none", strikes, blades, necrosis)
+	}
+	if blades, necrosis := procs(dk.RuneStrike); blades == 0 || necrosis != strikes {
+		t.Errorf("%d Rune Strikes procced %d Blood-Caked Blades and %d Necrosis hits, want some and %d", strikes, blades, necrosis, strikes)
+	}
 }

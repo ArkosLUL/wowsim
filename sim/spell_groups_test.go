@@ -266,8 +266,10 @@ var spellGroupAllowances = map[spellPair]string{
 	{3043, 5570}:   "server: group 1060's same-effect rule never reaches a creature, whose HandleModHitChance adds each debuff to m_modMeleeHitChance and the miss roll reads it raw. The sim stacks them, as the buffs capture shows (-6%).",
 	{2818, 21183}:  poisonReason,
 	{2818, 30708}:  poisonReason,
+	{2818, 45176}:  poisonReason,
 	{13218, 21183}: poisonReason,
 	{13218, 30708}: poisonReason,
+	{13218, 45176}: poisonReason,
 	{34074, 61846}: "server: SpellInfo::IsAuraExclusiveBySpecificPerCasterWith makes a caster's aspects exclusive, not a group row. The sim's Aspect category matches that.",
 	{48263, 48265}: presenceReason,
 	{48263, 48266}: presenceReason,
@@ -277,7 +279,7 @@ var spellGroupAllowances = map[spellPair]string{
 const (
 	stanceReason   = "server: a shapeshift form replaces the previous one (Unit::SetShapeshiftForm), not a group row. The sim's Stance category matches that."
 	presenceReason = "server: SpellInfo::IsAuraExclusiveBySpecificWith makes presences exclusive (SPELL_SPECIFIC_PRESENCE), not a group row. The sim's Presence category matches that."
-	poisonReason   = "server: group 1058 ties the poisons to the crit-taken debuffs, but every poison rank's aura-197 effect is 0 and Master Poisoner's crit is the caster aura 45176 (type 308, outside the group), so the tie never moves a total. The sim stacks them, which is the same result."
+	poisonReason   = "server: group 1058 ties the poisons to the crit-taken debuffs, but every poison rank's aura-197 effect is 0 and the same-effect rule counts the highest, so the tie never moves a total. The sim stacks them, which is the same result."
 )
 
 // everyOn turns every switch of a buff, debuff or party message on: bools, counts and tristates.

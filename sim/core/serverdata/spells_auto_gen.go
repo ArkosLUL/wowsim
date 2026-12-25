@@ -92,7 +92,7 @@ var spells = []Spell{
 	// Shield Wall
 	{
 		ID: 871, Family: 4, FamilyFlags: [3]uint32{0x2000}, SchoolMask: 1, DmgClass: DmgClassMelee, Flags: FlagBinary | FlagPositive,
-		Attributes: [8]uint32{0x50010, 0, 0, 0, 0, 0, 0x80000000}, AttributesCu: 0x100000,
+		Attributes: [8]uint32{0x50010}, AttributesCu: 0x100000,
 		CooldownMs: 300000, CategoryCooldownMs: 12000, Category: 132, DurationMs: 12000, MaxDurationMs: 12000,
 		ProcChance: 101, PowerType: 1, SpellLevel: 28, BaseLevel: 28,
 		CooldownMods: ModBounds{FlatMin: -180000},
@@ -155,7 +155,7 @@ var spells = []Spell{
 	// Recklessness
 	{
 		ID: 1719, Family: 4, FamilyFlags: [3]uint32{0x10}, SchoolMask: 1, DmgClass: DmgClassMelee, Flags: FlagBinary | FlagPositive,
-		Attributes: [8]uint32{0x50010, 0, 0, 0x4000000, 0, 0, 0x80000000}, AttributesCu: 0x100000,
+		Attributes: [8]uint32{0x50010, 0, 0, 0x4000000}, AttributesCu: 0x100000,
 		GCDMs: 1500, GCDCategory: 133, CooldownMs: 300000, CategoryCooldownMs: 12000, Category: 132, DurationMs: 12000, MaxDurationMs: 12000,
 		ProcFlags: 0x1110, ProcChance: 100, ProcCharges: 3, PowerType: 1, SpellLevel: 50, BaseLevel: 50,
 		CooldownMods: ModBounds{FlatMin: -60000, PctMin: -33},
@@ -622,7 +622,7 @@ var spells = []Spell{
 	// Deep Wounds
 	{
 		ID: 12721, Family: 4, FamilyFlags: [3]uint32{0, 0x10}, SchoolMask: 1, Flags: FlagBleed,
-		Attributes: [8]uint32{0x10, 0, 0x4, 0, 0x100, 0, 0x20000000}, AttributesCu: 0x1000,
+		Attributes: [8]uint32{0x10, 0, 0x4, 0, 0x100, 0, 0x20000000}, AttributesCu: 0x9000,
 		DurationMs: 6000, MaxDurationMs: 6000,
 		ProcChance: 101, SpellLevel: 1,
 		Effects: [3]Effect{
@@ -672,7 +672,7 @@ var spells = []Spell{
 	// Deep Wounds (Rank 3)
 	{
 		ID: 12868, SchoolMask: 1, Flags: FlagBleed,
-		Attributes: [8]uint32{0x40190, 0, 0x4}, AttributesCu: 0x1000,
+		Attributes: [8]uint32{0x40190, 0, 0x4}, AttributesCu: 0x9000,
 		ProcChance: 101, SpellLevel: 1,
 		Effects: [3]Effect{
 			{Effect: 3, DamageMultiplier: 1},
@@ -3565,7 +3565,7 @@ var spells = []Spell{
 		DurationMs:   15000, MaxDurationMs: 15000,
 		ProcChance: 101,
 		Effects: [3]Effect{
-			{Effect: 6, Aura: 308},
+			{Effect: 6, Aura: 197},
 		},
 	},
 	// Lightning Bolt (Rank 1)
@@ -3872,7 +3872,7 @@ var spells = []Spell{
 	// Rend (Rank 10)
 	{
 		ID: 47465, Family: 4, FamilyFlags: [3]uint32{0x20}, SchoolMask: 1, DmgClass: DmgClassMelee, Flags: FlagBleed,
-		Attributes: [8]uint32{0x50010, 0x8000200, 0, 0x400, 0, 0, 0x800000}, AttributesCu: 0x1000,
+		Attributes: [8]uint32{0x50010, 0x8000200, 0, 0x400, 0, 0, 0x800000}, AttributesCu: 0x9000,
 		GCDMs: 1500, GCDCategory: 133, DurationMs: 15000, MaxDurationMs: 15000,
 		ProcChance: 101, PowerType: 1, ManaCost: 100, SpellLevel: 76, BaseLevel: 76,
 		Effects: [3]Effect{
@@ -4671,7 +4671,7 @@ var spells = []Spell{
 	},
 	// Hurricane (Rank 5)
 	{
-		ID: 48467, Family: 7, FamilyFlags: [3]uint32{0x400000}, SchoolMask: 8, DmgClass: DmgClassMagic, Flags: FlagHasteAffectsPeriodic | FlagHasteGCD | FlagChanneled,
+		ID: 48467, Family: 7, FamilyFlags: [3]uint32{0x400000, 0, 0x400000}, SchoolMask: 8, DmgClass: DmgClassMagic, Flags: FlagHasteAffectsPeriodic | FlagHasteGCD | FlagChanneled,
 		Attributes: [8]uint32{0x10000, 0x8c, 0x480000, 0, 0, 0x8002000}, AttributesCu: 0x3000,
 		GCDMs: 1500, GCDCategory: 133, Category: 571, DurationMs: 10000, MaxDurationMs: 10000,
 		ProcChance: 101, ManaCostPct: 81, SpellLevel: 80, BaseLevel: 80, MaxLevel: 86,
@@ -4903,7 +4903,7 @@ var spells = []Spell{
 	// Lacerate (Rank 3)
 	{
 		ID: 48568, Family: 7, FamilyFlags: [3]uint32{0, 0x100}, SchoolMask: 1, DmgClass: DmgClassMelee, Flags: FlagBleed,
-		Attributes: [8]uint32{0x10, 0x8000200, 0, 0x80}, AttributesCu: 0x3100,
+		Attributes: [8]uint32{0x10, 0x8000200, 0, 0x80}, AttributesCu: 0xb100,
 		GCDMs: 1500, GCDCategory: 133, DurationMs: 15000, MaxDurationMs: 15000, StackAmount: 5,
 		ProcChance: 101, PowerType: 1, ManaCost: 150, SpellLevel: 80, BaseLevel: 80,
 		Effects: [3]Effect{
@@ -4926,7 +4926,7 @@ var spells = []Spell{
 	// Rake (Rank 7)
 	{
 		ID: 48574, Family: 7, FamilyFlags: [3]uint32{0x1000}, SchoolMask: 1, DmgClass: DmgClassMelee, Flags: FlagBinary | FlagCompletelyBlocked | FlagBleed,
-		Attributes: [8]uint32{0x40010, 0x8000200, 0, 0x8, 0x100000}, AttributesCu: 0x107100,
+		Attributes: [8]uint32{0x40010, 0x8000200, 0, 0x8, 0x100000}, AttributesCu: 0x10f100,
 		GCDMs: 1000, GCDCategory: 133, DurationMs: 9000, MaxDurationMs: 9000,
 		ProcChance: 101, PowerType: 3, ManaCost: 40, SpellLevel: 78, BaseLevel: 78,
 		Effects: [3]Effect{
@@ -5035,7 +5035,7 @@ var spells = []Spell{
 	// Rupture (Rank 9)
 	{
 		ID: 48672, Family: 8, FamilyFlags: [3]uint32{0x100000}, SchoolMask: 1, DmgClass: DmgClassMelee, Flags: FlagBleed,
-		Attributes: [8]uint32{0x50010, 0x100200, 0, 0x400, 0x8, 0, 0x800000}, AttributesCu: 0x1000,
+		Attributes: [8]uint32{0x50010, 0x100200, 0, 0x400, 0x8, 0, 0x800000}, AttributesCu: 0x9000,
 		GCDMs: 1000, GCDCategory: 133, DurationMs: 6000, MaxDurationMs: 16000,
 		ProcChance: 101, PowerType: 3, ManaCost: 25, SpellLevel: 79, BaseLevel: 79,
 		Effects: [3]Effect{
@@ -5046,7 +5046,7 @@ var spells = []Spell{
 	// Garrote (Rank 10)
 	{
 		ID: 48676, Family: 8, FamilyFlags: [3]uint32{0x100}, SchoolMask: 1, DmgClass: DmgClassMelee, Flags: FlagBinary | FlagNoActiveDefense | FlagBleed,
-		Attributes: [8]uint32{0x270010, 0x8000200, 0x100000, 0, 0, 0, 0x800000}, AttributesCu: 0x127000,
+		Attributes: [8]uint32{0x270010, 0x8000200, 0x100000, 0, 0, 0, 0x800000}, AttributesCu: 0x12f000,
 		GCDMs: 1000, GCDCategory: 133, DurationMs: 18000, MaxDurationMs: 18000,
 		ProcChance: 101, PowerType: 3, ManaCost: 50, SpellLevel: 80, BaseLevel: 80,
 		Effects: [3]Effect{
@@ -5596,6 +5596,15 @@ var spells = []Spell{
 			{Effect: 6, Aura: 231, BasePoints: 1, DieSides: 3, DamageMultiplier: 1, MiscValue: 7252, TriggerSpell: 50452, ClassMask: [3]uint32{0, 0x800}},
 		},
 	},
+	// Bonus Mana Regen
+	{
+		ID: 49622, Family: 10, SchoolMask: 1, Flags: FlagPassive | FlagPositive,
+		Attributes: [8]uint32{0xc0, 0, 0, 0x4000000},
+		ProcFlags:  0x54000, ProcChance: 10,
+		Effects: [3]Effect{
+			{Effect: 6, Aura: 42, BasePoints: -1, DieSides: 1, DamageMultiplier: 1, TriggerSpell: 49623, ClassMask: [3]uint32{0x800000}},
+		},
+	},
 	// Effervescence
 	{
 		ID: 49623, SchoolMask: 1, Flags: FlagBinary | FlagPositive,
@@ -5619,7 +5628,7 @@ var spells = []Spell{
 	// Rip (Rank 9)
 	{
 		ID: 49800, Family: 7, FamilyFlags: [3]uint32{0x800000, 0, 0x200000}, SchoolMask: 1, DmgClass: DmgClassMelee, Flags: FlagBleed,
-		Attributes: [8]uint32{0x40010, 0x100200, 0, 0, 0, 0, 0x800000}, AttributesCu: 0x1000,
+		Attributes: [8]uint32{0x40010, 0x100200, 0, 0, 0, 0, 0x800000}, AttributesCu: 0x9000,
 		GCDMs: 1000, GCDCategory: 133, DurationMs: 12000, MaxDurationMs: 12000,
 		ProcChance: 101, PowerType: 3, ManaCost: 30, SpellLevel: 80, BaseLevel: 80,
 		Effects: [3]Effect{
@@ -6825,7 +6834,7 @@ var spells = []Spell{
 	// Savage Rend (Rank 6)
 	{
 		ID: 53582, Family: 9, FamilyFlags: [3]uint32{0, 0x50000000}, SchoolMask: 1, DmgClass: DmgClassMelee, Flags: FlagBleed,
-		Attributes: [8]uint32{0x10, 0x200}, AttributesCu: 0x3100,
+		Attributes: [8]uint32{0x10, 0x200}, AttributesCu: 0xb100,
 		CooldownMs: 60000, DurationMs: 15000, MaxDurationMs: 15000,
 		ProcFlags: 0x10, ProcChance: 100, PowerType: 2, ManaCost: 20, SpellLevel: 80, BaseLevel: 80,
 		CooldownMods: ModBounds{PctMin: -30},
@@ -8082,16 +8091,6 @@ var spells = []Spell{
 			{Effect: 74, BasePoints: -1, DieSides: 1, DamageMultiplier: 1, MiscValue: 501, ClassMask: [3]uint32{0x10000}},
 		},
 	},
-	// Master Poisoner (Rank 3)
-	{
-		ID: 58410, Family: 8, SchoolMask: 1, Flags: FlagBinary | FlagPassive | FlagPositive,
-		Attributes: [8]uint32{0x1d0, 0, 0, 0x4000000}, AttributesCu: 0x100000,
-		ProcFlags: 0x11000, ProcChance: 100, SpellLevel: 1,
-		Effects: [3]Effect{
-			{Effect: 6, Aura: 231, BasePoints: 2, DieSides: 1, DamageMultiplier: 1, MiscValue: 23, TriggerSpell: 45176, ClassMask: [3]uint32{0, 0x80000}},
-			{Effect: 6, Aura: 246, BasePoints: -51, DieSides: 1, DamageMultiplier: 1, MiscValue: 4},
-		},
-	},
 	// Savage Combat (Rank 2)
 	{
 		ID: 58413, Family: 8, SchoolMask: 1, Flags: FlagBinary | FlagPassive | FlagPositive,
@@ -8596,7 +8595,7 @@ var spells = []Spell{
 	// Rake (Rank 6)
 	{
 		ID: 59886, Family: 9, FamilyFlags: [3]uint32{0, 0x10000000}, SchoolMask: 1, DmgClass: DmgClassMelee, Flags: FlagCompletelyBlocked | FlagBleed,
-		Attributes: [8]uint32{0x40010, 0x8000200, 0, 0x8, 0x100000}, AttributesCu: 0x7100,
+		Attributes: [8]uint32{0x40010, 0x8000200, 0, 0x8, 0x100000}, AttributesCu: 0xf100,
 		GCDMs: 1500, GCDCategory: 133, CooldownMs: 10000, DurationMs: 9000, MaxDurationMs: 9000,
 		ProcChance: 101, PowerType: 2, ManaCost: 20, SpellLevel: 80, BaseLevel: 80,
 		CooldownMods: ModBounds{PctMin: -30},
@@ -8971,6 +8970,15 @@ var spells = []Spell{
 	},
 	// Embrace of the Spider
 	{
+		ID: 60490, SchoolMask: 1, Flags: FlagBinary | FlagPassive | FlagPositive,
+		Attributes: [8]uint32{0x40}, AttributesCu: 0x100000,
+		ProcFlags: 0x14000, ProcChance: 10, SpellLevel: 60, BaseLevel: 60,
+		Effects: [3]Effect{
+			{Effect: 6, Aura: 42, DieSides: 1, DamageMultiplier: 1, BonusMultiplier: 1, TriggerSpell: 60492},
+		},
+	},
+	// Embrace of the Spider
+	{
 		ID: 60492, SchoolMask: 1, DmgClass: DmgClassMagic, Flags: FlagBinary | FlagPositive,
 		AttributesCu: 0x100000,
 		DurationMs:   10000, MaxDurationMs: 10000,
@@ -8999,6 +9007,15 @@ var spells = []Spell{
 			{Effect: 6, Aura: 135, BasePoints: 764, DieSides: 1, DamageMultiplier: 1, BonusMultiplier: 1, MiscValue: 126},
 		},
 	},
+	// Soul Preserver
+	{
+		ID: 60510, Family: 10, SchoolMask: 1, Flags: FlagBinary | FlagPassive | FlagPositive,
+		Attributes: [8]uint32{0xc0, 0, 0, 0x4000000}, AttributesCu: 0x100000,
+		ProcFlags: 0x4000, ProcChance: 2,
+		Effects: [3]Effect{
+			{Effect: 6, Aura: 42, BasePoints: 19, DieSides: 1, DamageMultiplier: 1, TriggerSpell: 18350, ClassMask: [3]uint32{0x800000}},
+		},
+	},
 	// Touched by a Troll
 	{
 		ID: 60518, Family: 7, SchoolMask: 8, DmgClass: DmgClassMagic, Flags: FlagBinary | FlagPositive,
@@ -9007,6 +9024,15 @@ var spells = []Spell{
 		ProcChance: 101, SpellLevel: 1,
 		Effects: [3]Effect{
 			{Effect: 6, Aura: 115, BasePoints: 57, DieSides: 1, DamageMultiplier: 1, MiscValue: 126},
+		},
+	},
+	// Spark of Life
+	{
+		ID: 60519, Family: 10, SchoolMask: 1, Flags: FlagPassive | FlagPositive,
+		Attributes: [8]uint32{0xc0, 0, 0, 0x4000000},
+		ProcFlags:  0x14000, ProcChance: 10,
+		Effects: [3]Effect{
+			{Effect: 6, Aura: 42, BasePoints: -1, DieSides: 1, DamageMultiplier: 1, TriggerSpell: 60520, ClassMask: [3]uint32{0x800000}},
 		},
 	},
 	// Spark of Life
@@ -10488,6 +10514,15 @@ var spells = []Spell{
 			{Effect: 6, Aura: 135, BasePoints: 24, DieSides: 1, DamageMultiplier: 1, MiscValue: 126},
 		},
 	},
+	// Eye of the Broodmother
+	{
+		ID: 65007, SchoolMask: 1, Flags: FlagBinary | FlagPassive | FlagPositive,
+		Attributes: [8]uint32{0xc0}, AttributesCu: 0x100000,
+		ProcFlags: 0x54000, ProcChance: 100,
+		Effects: [3]Effect{
+			{Effect: 6, Aura: 42, BasePoints: 99, DieSides: 1, DamageMultiplier: 1, BonusMultiplier: 1, TriggerSpell: 65006},
+		},
+	},
 	// Pyrite Infusion
 	{
 		ID: 65013, SchoolMask: 64, DmgClass: DmgClassMagic, Flags: FlagPassive | FlagPositive,
@@ -11509,15 +11544,6 @@ var spells = []Spell{
 			{Effect: 6, Aura: 79, BasePoints: 9, DieSides: 1, DamageMultiplier: 1, MiscValue: 127},
 		},
 	},
-	// Item - Warrior T10 Melee 4P Bonus
-	{
-		ID: 70847, Family: 6, SchoolMask: 1, Flags: FlagPassive | FlagPositive,
-		Attributes: [8]uint32{0xc0},
-		ProcChance: 101,
-		Effects: [3]Effect{
-			{Effect: 6, Aura: 4, BasePoints: 19, DieSides: 1, DamageMultiplier: 1, MiscValue: 11, ClassMask: [3]uint32{0, 0x100}},
-		},
-	},
 	// Blood Drinker
 	{
 		ID: 70855, SchoolMask: 8, Flags: FlagBinary | FlagPositive,
@@ -11576,6 +11602,26 @@ var spells = []Spell{
 		ProcChance: 101, SpellLevel: 99, BaseLevel: 99,
 		Effects: [3]Effect{
 			{Effect: 6, Aura: 3, AmplitudeMs: 2000, BasePoints: 4, DieSides: 1, DamageMultiplier: 1},
+		},
+	},
+	// Execute GCD Reduced
+	{
+		ID: 71069, Family: 4, SchoolMask: 1, Flags: FlagBinary | FlagPositive,
+		Attributes: [8]uint32{0x180}, AttributesCu: 0x100000,
+		DurationMs: 15000, MaxDurationMs: 15000,
+		ProcChance: 101, ProcCharges: 2,
+		Effects: [3]Effect{
+			{Effect: 6, Aura: 107, BasePoints: -501, DieSides: 1, DamageMultiplier: 1, MiscValue: 21, ClassMask: [3]uint32{0x20000000}},
+		},
+	},
+	// Slam GCD Reduced
+	{
+		ID: 71072, Family: 4, SchoolMask: 1, Flags: FlagBinary | FlagPositive,
+		Attributes: [8]uint32{0x180}, AttributesCu: 0x100000,
+		DurationMs: 15000, MaxDurationMs: 15000,
+		ProcFlags: 0x10, ProcChance: 100, ProcCharges: 2,
+		Effects: [3]Effect{
+			{Effect: 6, Aura: 107, BasePoints: -501, DieSides: 1, DamageMultiplier: 1, MiscValue: 21, ClassMask: [3]uint32{0x200000}},
 		},
 	},
 	// Molten Core

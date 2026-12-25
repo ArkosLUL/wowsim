@@ -157,7 +157,7 @@ var ItemSetCrimsonAcolytesRaiment = core.NewItemSet(core.ItemSet{
 				ActionID:    core.ActionID{SpellID: 70770},
 				SpellSchool: core.SpellSchoolHoly,
 				ProcMask:    core.ProcMaskEmpty,
-				// 70772 has no damage class or bonus row, so no done mods but the tick's healing done percents
+				// 70772 has no damage class or bonus row, so no done mods but the healing done percents
 				Flags: core.SpellFlagNoOnCastComplete | core.SpellFlagHelpful,
 
 				DamageMultiplier: 1,
@@ -171,8 +171,7 @@ var ItemSetCrimsonAcolytesRaiment = core.NewItemSet(core.ItemSet{
 					TickLength:    time.Second * 3,
 					TicksCanCrit:  false,
 					OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, _ bool) {
-						dot.SnapshotBaseDamage = blessedHealingTick(curAmount)
-						dot.SnapshotHotMultiplier(1)
+						dot.SnapshotHot(blessedHealingTick(curAmount), 1, 0)
 					},
 					OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 						dot.CalcAndDealPeriodicSnapshotHealing(sim, target, dot.OutcomeTick)

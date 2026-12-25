@@ -193,7 +193,7 @@ func TestGiftOfTheEarthmother(t *testing.T) {
 }
 
 // Master Shapeshifter casts 48422 in Tree of Life: 2% healing done a point (aura 136), which a direct heal takes
-// with its SPELLMOD_DAMAGE and a hot as int32(tick x it). Improved Tree of Life's 5% of Spirit a point as healing
+// with its SPELLMOD_DAMAGE and a hot's amount before its SPELLMOD_DOT. Improved Tree of Life's 5% of Spirit a point as healing
 // power holds only in the form too (its Stances).
 func TestMasterShapeshifterAndImprovedTreeOfLife(t *testing.T) {
 	sim, druid := healSetup{talents: restoTalents(true), dummies: 1}.build(t)
@@ -218,8 +218,8 @@ func TestMasterShapeshifterAndImprovedTreeOfLife(t *testing.T) {
 	if got := castHeal(sim, druid.HealingTouch.Spell, target); got != want {
 		t.Errorf("Healing Touch healed %v in Tree of Life, want %v", got, want)
 	}
-	amount := math.Floor((338 + power(druid.Rejuvenation.Spell, target, rejuvenationSP)) * rejuvMods)
-	if got, want := rejuvenationTick(), math.Floor(float64(int32(float32(amount)*float32(shapeshifter)))*1.06); got != want {
+	amount := math.Floor((338 + power(druid.Rejuvenation.Spell, target, rejuvenationSP)) * shapeshifter * rejuvMods)
+	if got, want := rejuvenationTick(), math.Floor(amount*1.06); got != want {
 		t.Errorf("a Rejuvenation tick healed %v in Tree of Life, want %v", got, want)
 	}
 

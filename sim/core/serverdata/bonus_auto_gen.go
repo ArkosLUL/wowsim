@@ -154,9 +154,9 @@ var bonuses = []Bonus{
 	{SpellID: 57393, Row: 57393, Direct: 0.333},                                          // Stampede (Rank 6)
 	{SpellID: 57755, Row: 57755, AP: 0.5},                                                // Heroic Throw
 	{SpellID: 57823, Row: 57823, AP: 0.31},                                               // Revenge (Rank 9)
-	{SpellID: 57965, Row: 57965, AP: 0.1},                                                // Instant Poison IX (Rank 9)
-	{SpellID: 57970, Row: 57970, APDot: 0.03},                                            // Deadly Poison IX (Rank 9)
-	{SpellID: 57975, Row: 57975, AP: 0.04},                                               // Wound Poison VII (Rank 7)
+	{SpellID: 57965, Row: 57965, AP: 0.09},                                               // Instant Poison IX (Rank 9)
+	{SpellID: 57970, Row: 57970, APDot: 0.027},                                           // Deadly Poison IX (Rank 9)
+	{SpellID: 57975, Row: 57975, AP: 0.036},                                              // Wound Poison VII (Rank 7)
 	{SpellID: 57984, Row: 57984, Direct: 0.2},                                            // Fire Blast
 	{SpellID: 58381, Row: 58381, Direct: 0.257},                                          // Mind Flay (Rank 9)
 	{SpellID: 58433, Row: 58433, AP: 0.0837},                                             // Volley (Rank 6)

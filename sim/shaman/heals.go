@@ -207,9 +207,9 @@ func (shaman *Shaman) registerRiptideSpell() {
 			TicksCanCrit:  false,
 			Tick:          core.SpellEffect{Effect: 1, Min: 334, Max: 334, SP: 0.188},
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, _ bool) {
-				dot.SnapshotBaseDamage = dot.Tick.Roll(sim) + core.PowerBonus(dot.Tick.SP, shaman.healingPower(dot.Spell, target))
-				// Purification is a healing done percent, which each tick takes from the shaman
-				dot.SnapshotHotMultiplier(dot.Spell.CasterHealingMultiplier() / (1 + .02*float64(shaman.Talents.Purification)))
+				base := dot.Tick.Roll(sim) + core.PowerBonus(dot.Tick.SP, shaman.healingPower(dot.Spell, target))
+				// Purification is a healing done percent, which SnapshotHot takes from the shaman
+				dot.SnapshotHot(base, dot.Spell.CasterHealingMultiplier()/(1+.02*float64(shaman.Talents.Purification)), 0)
 			},
 			OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 				dot.CalcAndDealPeriodicSnapshotHealing(sim, target, dot.OutcomeTick)

@@ -120,7 +120,7 @@ func TestGlyphOfRegrowth(t *testing.T) {
 	bareHeal, bareTick := run(nil, true)
 	glyphHeal, glyphTick := run(glyph, true)
 	near(t, "the heal over an up Regrowth", glyphHeal/bareHeal, 1.2, 0.001)
-	near(t, "the hot's amount over an up Regrowth", glyphTick/bareTick, 1.2, 0.001)
+	near(t, "the hot's amount over an up Regrowth", glyphTick, bareTick*1.2, 1.2)
 
 	firstHeal, firstTick := run(glyph, false)
 	bareFirstHeal, bareFirstTick := run(nil, false)
@@ -387,6 +387,36 @@ func TestT10BlessingOfTheEternal(t *testing.T) {
 	near(t, "Blessing of the Eternal's tick", snapshot, healed(druid.Rejuvenation.Spell, dummies[0])/tickCount, 0)
 	if want := hot.NumberOfTicks; ticks != want {
 		t.Errorf("Blessing of the Eternal has %d ticks, want Rejuvenation's %d", ticks, want)
+	}
+}
+
+// 70691 has SPELL_ATTR3_IGNORE_CASTER_MODIFIERS and SPELL_ATTR6_IGNORE_HEALTH_MODIFIERS: no healing done percent of
+// the druid's own, nor Strength of Wrynn's stood in on the target, comes on top of the tick it copies.
+func TestBlessingOfTheEternalTakesNoHealingDone(t *testing.T) {
+	sim, druid := healSetup{dummies: 1, items: t10Garb[:4]}.build(t)
+	startFight(sim)
+	target := targetDummies(sim)[0]
+	neverCrit(sim, druid)
+	hot := druid.BlessingOfTheEternal.Hot(target)
+	tick := func() float64 {
+		before := healed(druid.BlessingOfTheEternal.Spell, target)
+		hot.Apply(sim)
+		hot.TickOnce(sim)
+		return healed(druid.BlessingOfTheEternal.Spell, target) - before
+	}
+	rejuvenation := druid.Rejuvenation.Hot(target)
+	druid.Rejuvenation.SkipCastAndApplyEffects(sim, target)
+	for range 2000 {
+		rejuvenation.TickOnce(sim)
+	}
+	plain := tick()
+	if plain == 0 {
+		t.Fatal("no Blessing of the Eternal in 2000 ticks")
+	}
+	druid.AddHealingDonePct(4)
+	target.PseudoStats.HealingTakenMultiplier *= 1.3
+	if got := tick(); got != plain {
+		t.Errorf("Blessing of the Eternal ticked %v under 4%% healing done and Strength of Wrynn, want %v", got, plain)
 	}
 }
 

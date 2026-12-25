@@ -128,7 +128,7 @@ func TestServerProcCarriesTheSpellTypeMask(t *testing.T) {
 	}
 	// a cast phase event has every type, so Alacrity of the Elements' damage only mask never filters; a taken
 	// entry (Judgement of Wisdom's, phase 0) is typed on the hit
-	for id, want := range map[int32]uint32{65005: 0, 64714: typeDamage, 20186: typeDamage} {
+	for id, want := range map[int32]uint32{65005: 0, 64714: typeDamage | typeNoDmgHeal, 20186: typeDamage} {
 		if got := ServerProcFor(id).SpellTypeMask; got != want {
 			t.Errorf("spell %d: type mask %d, want %d", id, got, want)
 		}

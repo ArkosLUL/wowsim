@@ -92,8 +92,8 @@ func TestNaturesGraceComesAtWrathsLaunch(t *testing.T) {
 	}
 }
 
-// Only a spell the druid casts has the cast phase (Spell::_cast skips it for a triggered one), so at one
-// point a crit Moonfire rolls the 33% twice at its hit and a crit star of Starfall once.
+// A star of Starfall carries SPELL_ATTR3_NOT_A_PROC, so -16880 takes its cast phase too, though it's triggered:
+// at one point a crit star rolls the 33% twice at its hit, like a crit Moonfire.
 func TestNaturesGraceRollsOncePerPhase(t *testing.T) {
 	player := nakedDruidWith(0, `{"type": "TypeAPL", "priorityList": []}`)
 	// Nature's Grace is the balance tree's 7th talent
@@ -136,7 +136,7 @@ func TestNaturesGraceRollsOncePerPhase(t *testing.T) {
 		want  float64
 	}{
 		{"Moonfire", druid.Moonfire.Spell, 1 - 0.67*0.67},
-		{"a star of Starfall", star, 0.33},
+		{"a star of Starfall", star, 1 - 0.67*0.67},
 	} {
 		// 5 deviations of a rate over 3000 crits
 		if got := rate(c.spell); math.Abs(got-c.want) > 0.046 {
@@ -156,4 +156,38 @@ func TestNaturesGraceRollsOncePerPhase(t *testing.T) {
 	}
 	grace.Deactivate(sim)
 	sim.Cleanup()
+}
+
+func TestNaturesGraceComesAtTyphoonsLaunch(t *testing.T) {
+	encounter := core.MakeSingleTargetEncounter(0)
+	encounter.Targets = []*proto.Target{core.NewDefaultTarget(), core.NewDefaultTarget(), core.NewDefaultTarget()}
+	player := nakedDruidWith(0, `{"type": "TypeAPL", "priorityList": []}`)
+	player.DistanceFromTarget = 25
+	sim := core.NewSim(&proto.RaidSimRequest{
+		Raid:       core.SinglePlayerRaidProto(player, nil, nil, nil),
+		Encounter:  encounter,
+		SimOptions: &proto.SimOptions{Iterations: 1, IsTest: true, RandomSeed: 101},
+	})
+	druid := sim.Raid.Parties[0].Players[0].(*BalanceDruid)
+	sim.Reset()
+	druid.Talents.NaturesGrace = 1
+	druid.AddStatsDynamic(sim, stats.Stats{
+		stats.SpellCrit: 200 * core.CritRatingPerCritChance,
+		stats.SpellHit:  20 * core.SpellHitRatingPerHitChance,
+	})
+	wave := druid.GetSpell(core.ActionID{SpellID: 53227})
+
+	const casts = 3000
+	procs := 0
+	for range casts {
+		druid.NaturesGraceProcAura.Deactivate(sim)
+		wave.Cast(sim, druid.CurrentTarget)
+		if druid.NaturesGraceProcAura.IsActive() {
+			procs++
+		}
+	}
+	// 5 deviations
+	if got := float64(procs) / casts; math.Abs(got-0.33) > 0.043 {
+		t.Errorf("a crit Typhoon on three targets gave Nature's Grace at %.3f of its launches, want 0.33", got)
+	}
 }

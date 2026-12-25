@@ -9,10 +9,10 @@ import (
 	"github.com/wowsims/wotlk/sim/core/stats"
 )
 
-// Renew's aura amount carries its SPELLMOD_DOT talents and glyph, whole, and each tick multiplies that by Blessed
-// Resilience's healing done percent in float32 (AuraEffect::HandlePeriodicHealAurasTick): 464 × 1.03f is 477,
-// where one truncation of 280 × all the talents would give 478.
-func TestRenewTicksTakeTheHealingDoneTalentsLast(t *testing.T) {
+// Renew's aura amount takes Blessed Resilience's healing done percent, then its SPELLMOD_DOT talents and glyph, and
+// is whole only at the end (Unit::SpellHealingBonusDone): 478, where a tick of 464 × 1.03f would be 477. A percent
+// that comes mid-hot, Divine Hymn's or a trinket's, leaves the ticks alone.
+func TestRenewsAmountTakesTheHealingDoneTalents(t *testing.T) {
 	sim := core.NewSim(&proto.RaidSimRequest{
 		Raid: core.SinglePlayerRaidProto(&proto.Player{
 			Race:          proto.Race_RaceUndead,
@@ -44,9 +44,22 @@ func TestRenewTicksTakeTheHealingDoneTalentsLast(t *testing.T) {
 
 	dotMods := (1 + .02*float64(talents.SpiritualHealing)) * (1 + .01*float64(talents.TwinDisciplines)) *
 		(1 + .05*float64(talents.ImprovedRenew)) * 1.25
-	amount := math.Trunc(280 * dotMods)
-	want := float64(int32(float32(amount) * float32(1.03)))
-	if got := metrics.TotalHealing - before; got != want || want != 477 {
-		t.Errorf("Renew ticked %v, want %v (amount %v)", got, want, amount)
+	want := math.Trunc(280 * 1.03 * dotMods)
+	if got := metrics.TotalHealing - before; got != want || want != 478 {
+		t.Errorf("Renew ticked %v, want %v", got, want)
+	}
+
+	priest.AddHealingDonePct(20)
+	before = metrics.TotalHealing
+	hot.TickOnce(sim)
+	if got := metrics.TotalHealing - before; got != want {
+		t.Errorf("Renew ticked %v once 20%% healing done came, want its %v still", got, want)
+	}
+	hot.Apply(sim)
+	want = math.Trunc(280 * 1.03 * 1.2 * dotMods)
+	before = metrics.TotalHealing
+	hot.TickOnce(sim)
+	if got := metrics.TotalHealing - before; got != want {
+		t.Errorf("Renew ticked %v once it went on again under 20%% healing done, want %v", got, want)
 	}
 }

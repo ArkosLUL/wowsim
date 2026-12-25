@@ -308,8 +308,7 @@ func (paladin *Paladin) registerHolyMending() {
 			TickLength:    time.Second * 3,
 			TicksCanCrit:  false,
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, _ bool) {
-				dot.SnapshotBaseDamage = items.holyMendingAmount
-				dot.SnapshotHotMultiplier(1)
+				dot.SnapshotHot(items.holyMendingAmount, 1, 0)
 			},
 			OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 				dot.CalcAndDealPeriodicSnapshotHealing(sim, target, dot.OutcomeTick)

@@ -99,6 +99,7 @@ G = changes goldens. FS = runs all 37 suites.
 | Z17c | EC-UPSTREAM3 (G, FS, live) | ✔ |
 | Z17d | EC-UPSTREAM4 (G, FS, live) | ✔ |
 | Z17e | EC-CLASS-FIX13 (G) | ✔ |
+| Z17f | EC-UPSTREAM5 (G, FS, live) | ✔ |
 | Z18 | EC-CORE-FIX13 (G, FS) · EC-PET-FIX11 (live) · EC-CLASS-FIX12 (live) · EC-TOOLS6 | ✔ |
 
 F2 is an inserted wave, not a fifth item in F: the core swing and cast fixes of PAR-P7-0c have to land
@@ -202,6 +203,9 @@ healer haste caps. Z17c (the user, 2026-11-02), before Z18 too, syncs the server
 ## Current wave
 
 - Wave: Z18 next (Z15's follow-ups), on the user's go.
+  Z17f landed (EC-UPSTREAM5, the e2e-coverage PLAN: the server's upstream merges up to `cf27b0149`; the user's call,
+  2026-12-25), outside the loop: branch `ec-upstream5` off `7db1af013`, fast-forwarded into `master`, so `integration`
+  gets it with the next merge of `master`. Prod not rebuilt and the BiS chain not rerun (the user's call).
   Z17e landed (EC-CLASS-FIX13, the warrior T10 4pc; the user's call, 2026-11-21; base `f6b38c866`, args
   `waveZ17e-build.py`, run `wf_65aeec9a-05b`). No cross-review (one small item, its own review found nothing) and no
   BiS re-baseline (no DPS suite moved beyond the Ymirjar rows). Follow-up: `fury.apl.json` and `fury_sunder.apl.json`
@@ -241,14 +245,14 @@ healer haste caps. Z17c (the user, 2026-11-02), before Z18 too, syncs the server
   spec-balance is closed (2026-10-22). Its `Player.playerbot` switch (`docs/guide/playerbot-rules.md`) stays on in
   presetgen, statweights' capture and the rankings, so the BiS chain optimizes under bot rules.
   Live stages stay short: the user finds hours of recordings not worth it (2026-10-16).
-  The server runs [ac] `e98ba65bc` with mod-sim-validation `f362dfb` (image rebuilt 2026-11-20 17:38 UTC, DB import
-  ran), upstream merges over `b116692d3` that Z17d synced; `b116692d3` (Z17c) merged over `ea83cc94b`; `ea83cc94b` (Z17b) merged over `62fb09c68`, the merge of 338 commits over `3d89793c7`.
+  The server runs [ac] `cf27b0149` (Z17f) with mod-sim-validation `18e0552`, upstream merges over `e98ba65bc`, itself over `b116692d3` that Z17d synced; `b116692d3` (Z17c) merged over `ea83cc94b`; `ea83cc94b` (Z17b) merged over `62fb09c68`, the merge of 338 commits over `3d89793c7`.
   Other sessions rebuild its image for mod-playerbots; a rebuild compiles every module's working tree as it stands,
   so a wave's uncommitted module C++ goes live with it.
   EC-UPSTREAM2 recaptured the eight dual-wield fight logs on `ea83cc94b`; EC-UPSTREAM3 `mobs.jsonl`, `pets.jsonl` and
   the ShamanEnhancement log on `b116692d3`; EC-UPSTREAM4 the spelldump, `simval.jsonl`,
   `damage.jsonl`, `strikes.jsonl` and the DeathknightBlood, DeathknightFrost and DeathknightUnholy logs on
-  `e98ba65bc`. The other committed records and fight logs are older.
+  `e98ba65bc`; EC-UPSTREAM5 the spelldump, those three files, `goldchar.jsonl`'s rogues, `buffs.jsonl` and the
+  ShamanEnhancement, DeathknightFrost, DeathknightFrostUH and three feral logs on `cf27b0149`. The other committed records and fight logs are older.
   Z15's reports: `.wave-loop\z15-run1\*.json` and `xreview.md`; item notes
   `.wave-loop\{ec-core-fix12,ec-pet-fix10,ec-class-fix11,ec-tools5}-tmp`. Briefs to copy: `waveZ15-build.py`, the
   script `wave-loop-z14-wf_05383cd2-e97.js` (session `workflows\scripts`: an item's stages up to its first quiet live

@@ -169,11 +169,11 @@ func NewSimpleStatOffensiveTrinketEffect(itemID int32, bonus stats.Stats, durati
 	NewSimpleStatOffensiveTrinketEffectWithOtherEffects(itemID, bonus, duration, cooldown, nil)
 }
 
-func NewSimpleStatDefensiveTrinketEffect(itemID int32, bonus stats.Stats, duration time.Duration, cooldown time.Duration) {
-	NewSimpleStatItemActiveEffect(itemID, bonus, duration, cooldown, func(character *Character) Cooldown {
+func NewSimpleStatHealthTrinketEffect(itemID int32, health float64, duration time.Duration, cooldown time.Duration) {
+	NewSimpleStatItemActiveEffect(itemID, stats.Stats{stats.Health: health}, duration, cooldown, func(character *Character) Cooldown {
 		return Cooldown{
-			Timer:    character.GetDefensiveTrinketCD(),
-			Duration: duration,
+			Timer:    character.GetHealthTrinketCD(),
+			Duration: cooldown,
 		}
 	}, nil)
 }

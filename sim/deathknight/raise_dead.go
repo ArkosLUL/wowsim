@@ -12,16 +12,18 @@ func (dk *Deathknight) registerRaiseDeadCD() {
 		return
 	}
 
-	raiseDeadAura := dk.RegisterAura(core.Aura{
+	dk.RaiseDeadAura = dk.RegisterAura(core.Aura{
 		Label:    "Raise Dead",
 		ActionID: core.ActionID{SpellID: 46584},
 		Duration: time.Minute * 1,
 		OnGain: func(aura *core.Aura, sim *core.Simulation) {
 			dk.Ghoul.Pet.Enable(sim, dk.Ghoul)
 			dk.Ghoul.rise(sim)
+			dk.RaiseDead.CD.Set(core.NeverExpires)
 		},
 		OnExpire: func(aura *core.Aura, sim *core.Simulation) {
 			dk.Ghoul.Pet.Disable(sim)
+			dk.RaiseDead.CD.Use(sim)
 		},
 	})
 
@@ -41,7 +43,7 @@ func (dk *Deathknight) registerRaiseDeadCD() {
 
 		ApplyEffects: func(sim *core.Simulation, unit *core.Unit, spell *core.Spell) {
 			spell.LandOn(sim, &dk.Unit)
-			raiseDeadAura.Activate(sim)
+			dk.RaiseDeadAura.Activate(sim)
 		},
 	})
 

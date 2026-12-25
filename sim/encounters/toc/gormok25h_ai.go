@@ -41,6 +41,16 @@ func addGormok25H(bossPrefix string) {
 	})
 }
 
+const (
+	impaleEvery     = 11 * time.Second
+	firstStomp      = 16 * time.Second
+	stompEvery      = 21 * time.Second
+	throwEvery      = 21 * time.Second
+	jumpToHand      = 2500 * time.Millisecond
+	swingAfterThrow = 3 * time.Second
+	snobolds        = 4
+)
+
 type Gormok25HAI struct {
 	Target *core.Target
 
@@ -48,6 +58,11 @@ type Gormok25HAI struct {
 	StaggeringStomp *core.Spell
 	RisingAnger     *core.Spell
 	RisingAngerAura *core.Aura
+
+	nextImpale time.Duration
+	nextStomp  time.Duration
+	nextThrow  time.Duration
+	thrown     int
 
 	//ValidStompTarget   bool
 }
@@ -81,6 +96,10 @@ func (ai *Gormok25HAI) Initialize(target *core.Target, _ *proto.Target) {
 }
 
 func (ai *Gormok25HAI) Reset(*core.Simulation) {
+	ai.nextImpale = impaleEvery
+	ai.nextStomp = firstStomp
+	ai.nextThrow = throwEvery
+	ai.thrown = 0
 }
 
 func (ai *Gormok25HAI) registerImpaleSpell(target *core.Target) {
@@ -94,26 +113,16 @@ func (ai *Gormok25HAI) registerImpaleSpell(target *core.Target) {
 		ProcMask:    core.ProcMaskMeleeMHSpecial,
 		Flags:       core.SpellFlagMeleeMetrics,
 
-		Cast: core.CastConfig{
-			CD: core.Cooldown{
-				Timer:    target.NewTimer(),
-				Duration: time.Millisecond * 10000,
-			},
-			DefaultCast: core.Cast{
-				GCD: core.GCDDefault,
-			},
-		},
-
 		DamageMultiplier: 1,
 		CritMultiplier:   1,
 
 		Dot: core.DotConfig{
 			Aura: core.Aura{
 				Label:     "Impale Bleed",
-				MaxStacks: 99,
-				Duration:  time.Second * 40,
+				MaxStacks: 10,
 			},
-			NumberOfTicks: 20,
+			AuraDuration:  time.Second * 45,
+			NumberOfTicks: 22,
 			TickLength:    time.Second * 2,
 			TicksCanCrit:  false,
 
@@ -163,13 +172,8 @@ func (ai *Gormok25HAI) registerStaggeringStompSpell(target *core.Target) {
 		Flags:       core.SpellFlagNone,
 
 		Cast: core.CastConfig{
-			CD: core.Cooldown{
-				Timer:    target.NewTimer(),
-				Duration: time.Second * 20,
-			},
 			DefaultCast: core.Cast{
 				CastTime: time.Millisecond * 500,
-				GCD:      core.GCDDefault,
 			},
 		},
 
@@ -197,8 +201,8 @@ func (ai *Gormok25HAI) registerRisingAngerSpell(target *core.Target) {
 	ai.RisingAngerAura = target.GetOrRegisterAura(core.Aura{
 		Label:     "Rising Anger",
 		ActionID:  actionID.WithTag(1),
-		MaxStacks: 99,
-		Duration:  time.Second * 120,
+		MaxStacks: snobolds,
+		Duration:  core.NeverExpires,
 		OnStacksChange: func(aura *core.Aura, sim *core.Simulation, oldStacks int32, newStacks int32) {
 			aura.Unit.PseudoStats.DamageDealtMultiplier /= 1 + (.15 * float64(oldStacks))
 			aura.Unit.PseudoStats.DamageDealtMultiplier *= 1 + (.15 * float64(newStacks))
@@ -211,16 +215,6 @@ func (ai *Gormok25HAI) registerRisingAngerSpell(target *core.Target) {
 		ProcMask:    core.ProcMaskEmpty,
 		Flags:       core.SpellFlagNone,
 
-		Cast: core.CastConfig{
-			CD: core.Cooldown{
-				Timer:    target.NewTimer(),
-				Duration: time.Second * 20,
-			},
-			DefaultCast: core.Cast{
-				GCD: core.GCDDefault,
-			},
-		},
-
 		DamageMultiplier: 1,
 		CritMultiplier:   1,
 
@@ -232,48 +226,44 @@ func (ai *Gormok25HAI) registerRisingAngerSpell(target *core.Target) {
 
 }
 
+func (ai *Gormok25HAI) throwSnobold(sim *core.Simulation) {
+	ai.nextThrow = sim.CurrentTime + throwEvery
+	ai.thrown++
+
+	swings := &ai.Target.AutoAttacks
+	swings.StopMeleeUntil(sim, sim.CurrentTime+swingAfterThrow-swings.MainhandSwingSpeed(), false)
+
+	core.StartDelayedAction(sim, core.DelayedActionOptions{
+		DoAt:     sim.CurrentTime + jumpToHand,
+		OnAction: func(sim *core.Simulation) { ai.RisingAnger.Cast(sim, &ai.Target.Unit) },
+	})
+}
+
 func (ai *Gormok25HAI) ExecuteCustomRotation(sim *core.Simulation) {
-	if ai.RisingAnger.IsReady(sim) && sim.CurrentTime >= ai.RisingAnger.CD.Duration && ai.Target.GCD.IsReady(sim) {
-		ai.RisingAnger.Cast(sim, &ai.Target.Unit)
+	if !ai.Target.GCD.IsReady(sim) {
 		return
 	}
 
-	if ai.StaggeringStomp.IsReady(sim) && sim.CurrentTime >= ai.StaggeringStomp.CD.Duration && ai.Target.GCD.IsReady(sim) {
+	if sim.CurrentTime >= ai.nextImpale {
+		ai.nextImpale = sim.CurrentTime + impaleEvery
+		if ai.Target.CurrentTarget != nil {
+			ai.Impale.Cast(sim, ai.Target.CurrentTarget)
+		}
+	}
+
+	if ai.thrown < snobolds && sim.CurrentTime >= ai.nextThrow {
+		ai.throwSnobold(sim)
+	}
+
+	if sim.CurrentTime >= ai.nextStomp {
+		ai.nextStomp = sim.CurrentTime + stompEvery
 		ai.StaggeringStomp.Cast(sim, &ai.Target.Unit)
 		return
 	}
 
-	if ai.Target.CurrentTarget != nil {
-		if ai.Impale.IsReady(sim) && sim.CurrentTime >= ai.Impale.CD.Duration && ai.Target.GCD.IsReady(sim) {
-			ai.Impale.Cast(sim, ai.Target.CurrentTarget)
-			return
-		}
+	next := min(ai.nextStomp, ai.nextImpale)
+	if ai.thrown < snobolds {
+		next = min(next, ai.nextThrow)
 	}
-
-	if ai.Target.GCD.IsReady(sim) {
-		nextEventAt := sim.CurrentTime + time.Minute
-
-		// All possible next events
-		events := []time.Duration{
-			max(ai.StaggeringStomp.ReadyAt(), ai.StaggeringStomp.CD.Duration),
-			max(ai.RisingAnger.ReadyAt(), ai.RisingAnger.CD.Duration),
-		}
-
-		if ai.Target.CurrentTarget != nil {
-			events = append(events, max(ai.Impale.ReadyAt(), ai.Impale.CD.Duration))
-		}
-
-		for _, elem := range events {
-			if elem > sim.CurrentTime && elem < nextEventAt {
-				nextEventAt = elem
-			}
-		}
-
-		if nextEventAt == 0 {
-			nextEventAt = time.Millisecond * 100
-		}
-
-		ai.Target.WaitUntil(sim, nextEventAt)
-	}
-
+	ai.Target.WaitUntil(sim, next)
 }

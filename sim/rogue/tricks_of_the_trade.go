@@ -30,7 +30,8 @@ func (rogue *Rogue) registerTricksOfTheTradeSpell() {
 		Label:    "TricksOfTheTradeApplication",
 		Duration: 30 * time.Second,
 		OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-			if result.Landed() {
+			if result.Landed() && spell.ProcMask.Matches(core.ProcMaskMeleeOrRanged) &&
+				(result.Damage > 0 || spell == rogue.Rupture || spell == rogue.Garrote) {
 				tricksOfTheTradeThreatTransferAura.Activate(sim)
 				if targetUnit != nil {
 					core.TricksOfTheTradeAura(targetUnit, rogue.Index, hasGlyph).Activate(sim)

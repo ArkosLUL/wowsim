@@ -309,12 +309,12 @@ func (druid *Druid) registerBlessingOfTheEternal() {
 	}
 	// spell_dru_t10_restoration_4p_bonus_dummy hands the cast its heal as base points. 70691 has
 	// SPELL_ATTR3_IGNORE_CASTER_MODIFIERS: no spell mods but the duration ones (Nature's Splendor, through
-	// Rejuvenation's family flag), no healing power, only the healing done percents each tick takes.
+	// Rejuvenation's family flag), no healing power and no healing done percent.
 	druid.BlessingOfTheEternal = druid.RegisterSpell(Any, core.SpellConfig{
 		ActionID:    core.ActionID{SpellID: spellBlessing},
 		SpellSchool: core.SpellSchoolNature,
 		ProcMask:    core.ProcMaskSpellHealing,
-		Flags:       core.SpellFlagHelpful | core.SpellFlagNoOnCastComplete,
+		Flags:       core.SpellFlagHelpful | core.SpellFlagNoOnCastComplete | core.SpellFlagIgnoreAttackerModifiers,
 
 		DamageMultiplier: 1,
 		ThreatMultiplier: druid.healThreatMultiplier(),
@@ -329,8 +329,7 @@ func (druid *Druid) registerBlessingOfTheEternal() {
 			TicksCanCrit:        false,
 			Tick:                core.SpellEffect{Effect: 0},
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, _ bool) {
-				dot.SnapshotBaseDamage = druid.blessingHeal
-				dot.SnapshotHotMultiplier(1)
+				dot.SnapshotHot(druid.blessingHeal, 1, 0)
 			},
 			OnTick: tickHot,
 		},

@@ -297,16 +297,16 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-AllItems-DislodgedForeignObject-50348"
  value: {
-  dps: 8735.62633
-  tps: 6328.39351
+  dps: 8695.19
+  tps: 6300.08808
   dtps: 8.911
  }
 }
 dps_results: {
  key: "TestRetribution-AllItems-DislodgedForeignObject-50353"
  value: {
-  dps: 8730.87433
-  tps: 6324.63425
+  dps: 8695.54617
+  tps: 6299.90453
   dtps: 8.911
  }
 }
@@ -345,8 +345,8 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-AllItems-EphemeralSnowflake-50260"
  value: {
-  dps: 8581.92383
-  tps: 6219.00302
+  dps: 8603.83483
+  tps: 6233.89603
   dtps: 8.911
  }
 }
@@ -377,8 +377,8 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-AllItems-EyeoftheBroodmother-45308"
  value: {
-  dps: 8683.529
-  tps: 6287.44516
+  dps: 8663.15117
+  tps: 6273.18068
   dtps: 8.911
  }
 }
@@ -465,8 +465,8 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-AllItems-GnomishLightningGenerator-41121"
  value: {
-  dps: 8691.79467
-  tps: 6293.22503
+  dps: 8693.66667
+  tps: 6294.5582
   dtps: 8.911
  }
 }
@@ -505,8 +505,8 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-AllItems-IncisorFragment-37723"
  value: {
-  dps: 8722.42417
-  tps: 6314.67178
+  dps: 8672.27433
+  tps: 6279.13132
   dtps: 8.911
  }
 }
@@ -545,8 +545,8 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-AllItems-Lavanthor'sTalisman-37872"
  value: {
-  dps: 8533.3275
-  tps: 6182.30411
+  dps: 8487.39833
+  tps: 6149.71812
   dtps: 8.911
  }
 }
@@ -649,8 +649,8 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-AllItems-NevermeltingIceCrystal-50259"
  value: {
-  dps: 8610.74117
-  tps: 6236.49368
+  dps: 8568.5545
+  tps: 6206.5331
   dtps: 9.11483
  }
 }
@@ -873,16 +873,16 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-AllItems-SparkofLife-37657"
  value: {
-  dps: 8669.63983
-  tps: 6279.85376
+  dps: 8660.669
+  tps: 6273.56189
   dtps: 8.911
  }
 }
 dps_results: {
  key: "TestRetribution-AllItems-SphereofRedDragon'sBlood-37166"
  value: {
-  dps: 8722.8825
-  tps: 6315.06668
+  dps: 8668.18233
+  tps: 6276.2311
   dtps: 8.911
  }
 }
@@ -993,8 +993,8 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-AllItems-TomeofArcanePhenomena-36972"
  value: {
-  dps: 8575.31983
-  tps: 6212.39718
+  dps: 8592.60017
+  tps: 6225.27657
   dtps: 8.911
  }
 }
@@ -1065,8 +1065,8 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-AllItems-WingedTalisman-37844"
  value: {
-  dps: 8571.83367
-  tps: 6209.26566
+  dps: 8531.6
+  tps: 6180.75878
   dtps: 8.911
  }
 }

@@ -76,11 +76,10 @@ func (dk *Deathknight) newRuneStrikeSpell(isMH bool) *core.Spell {
 			}
 			spell.DealDamage(sim, result)
 
-			if result.Damage > 0 && dk.Talents.Necrosis > 0 {
-				dk.necrosisDamage(result.Damage, sim, target)
-			}
-
 			if isMH {
+				if result.Damage > 0 && dk.Talents.Necrosis > 0 {
+					dk.necrosisDamage(result.Damage, sim, target)
+				}
 				// 56817's charge only goes on a hit or crit (spell_proc's default hit mask), so a miss keeps the window
 				if result.Landed() {
 					dk.RuneStrikeAura.Deactivate(sim)

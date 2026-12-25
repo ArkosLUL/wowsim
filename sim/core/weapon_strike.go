@@ -8,7 +8,7 @@ import (
 
 // strikeTotalPct is the hand's TOTAL_PCT a physical strike or swing carries inside its weapon damage
 // (Player::CalculateMinMaxDamage): half in the off hand, then the aura 79 percents. Off the physical
-// school the weapon is read without it, off hand included.
+// school the weapon is read without it, and only the off hand's part follows (offSchoolHandPct).
 func (spell *Spell) strikeTotalPct(hand Hand) float64 {
 	if !spell.SpellSchool.Matches(SpellSchoolPhysical) {
 		return 1
@@ -22,6 +22,13 @@ func (spell *Spell) strikeTotalPct(hand Hand) float64 {
 		pct *= 0.5
 	}
 	return pct
+}
+
+func (spell *Spell) offSchoolHandPct(hand Hand) float64 {
+	if hand != OffHand || spell.SpellSchool.Matches(SpellSchoolPhysical) {
+		return 1
+	}
+	return 0.5 * spell.TotalPctMultiplier
 }
 
 // strikeDoneMultiplier is what's left of a physical whole strike's attacker multiplier once the hand's
@@ -46,7 +53,8 @@ func (spell *Spell) StrikeDamage(sim *Simulation, weapon *Weapon, hand Hand, spe
 		return math.NaN()
 	}
 	spell.wholeStrike = true
-	return weapon.wholeRoll(sim, speed, attackPower, flat, float32(spell.strikeTotalPct(hand)))
+	damage := weapon.wholeRoll(sim, speed, attackPower, flat, float32(spell.strikeTotalPct(hand)))
+	return float64(int32(float32(damage) * float32(spell.offSchoolHandPct(hand))))
 }
 
 // WholeDamage is a weapon roll with no percent inside, for a hit whose multipliers come after it (a copy of a
@@ -108,16 +116,13 @@ func (spell *Spell) RangedNormalizedStrikeDamage(sim *Simulation, attackPower fl
 // StrikeAverageDamage is StrikeDamage's mean, for expected damage. It marks the spell too.
 func (spell *Spell) StrikeAverageDamage(weapon *Weapon, hand Hand, speed float64, attackPower float64, flat float64) float64 {
 	spell.wholeStrike = true
-	return (weapon.AverageDamage() + attackPower/weapon.AttackPowerPerDPS*speed + flat) * spell.strikeTotalPct(hand)
+	return (weapon.AverageDamage() + attackPower/weapon.AttackPowerPerDPS*speed + flat) * spell.strikeTotalPct(hand) *
+		spell.offSchoolHandPct(hand)
 }
 
-// StrikeFixed is a strike's fixed or scripted bonus after the hand's TOTAL_PCT, truncated: Spell::EffectWeaponDmg
-// scales both for a physical strike only.
+// StrikeFixed is a strike's fixed or scripted bonus after the hand's percent, truncated.
 func (spell *Spell) StrikeFixed(bonus float64, hand Hand) float64 {
-	if bonus == 0 || !spell.SpellSchool.Matches(SpellSchoolPhysical) {
-		return bonus
-	}
-	return float64(int32(float32(bonus) * float32(spell.strikeTotalPct(hand))))
+	return float64(int32(float32(bonus) * float32(spell.strikeTotalPct(hand)*spell.offSchoolHandPct(hand))))
 }
 
 // ApplyPct is the server's ApplyPct on a strike's whole damage, int32(damage × percent / 100) in float32:

@@ -225,7 +225,7 @@ func (dk *Deathknight) applyKillingMachine() {
 				return
 			}
 
-			if !spell.ProcMask.Matches(core.ProcMaskMeleeMHAuto) {
+			if !spell.ProcMask.Matches(core.ProcMaskMeleeMHAuto) || spell.ProcMask.Matches(core.ProcMaskMeleeSpecial) {
 				return
 			}
 

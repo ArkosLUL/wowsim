@@ -551,7 +551,8 @@ type AutoAttacks struct {
 	oh     WeaponAttack
 	ranged WeaponAttack
 
-	enabled bool
+	enabled    bool
+	NotEngaged bool
 
 	// a melee swing, or the action right after it, is running: past this update's extra attacks
 	inMelee bool
@@ -728,7 +729,7 @@ func (aa *AutoAttacks) startPull(sim *Simulation) {
 		return
 	}
 
-	if aa.enabled {
+	if aa.enabled || aa.NotEngaged {
 		return
 	}
 
@@ -796,7 +797,7 @@ func (aa *AutoAttacks) enableAutoSwing(sim *Simulation, newAttack bool) {
 		return
 	}
 
-	if aa.enabled {
+	if aa.enabled || aa.NotEngaged {
 		return
 	}
 

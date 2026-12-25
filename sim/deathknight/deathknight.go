@@ -49,8 +49,9 @@ type Deathknight struct {
 
 	Inputs DeathknightInputs
 
-	Ghoul     *GhoulPet
-	RaiseDead *core.Spell
+	Ghoul         *GhoulPet
+	RaiseDead     *core.Spell
+	RaiseDeadAura *core.Aura
 
 	Gargoyle                 *GargoylePet
 	SummonGargoyle           *core.Spell

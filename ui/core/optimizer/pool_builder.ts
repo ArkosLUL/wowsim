@@ -303,9 +303,9 @@ export const TANK_BOSSES: Record<number, TankBoss> = {
 		noParryHaste: true,
 		abilities: [
 			// 25% of his average swing
-			{ name: 'Freezing Slash', spellId: 66012, school: SpellSchool.SpellSchoolFrost, damage: 20788, periodMin: 15, periodMax: 20, resetsSwing: true },
-			// 5 of 25 players per cast, a 6000 tick every 3 s for 18 s, on the surface 72 of every 80 s
-			{ name: 'Penetrating Cold', spellId: 68510, school: SpellSchool.SpellSchoolFrost, damage: 6000, periodMin: 3, periodMax: 3, landChance: 0.18, canMiss: true },
+			{ name: 'Freezing Slash', spellId: 66012, school: SpellSchool.SpellSchoolFrost, damage: 20788, periodMin: 21, periodMax: 28, resetsSwing: true },
+			// 5 of 25 players per cast, a 6000 tick every 3 s for 18 s, a cast every 18 to 26 s
+			{ name: 'Penetrating Cold', spellId: 68510, school: SpellSchool.SpellSchoolFrost, damage: 6000, periodMin: 3, periodMax: 3, landChance: 0.16, canMiss: true },
 		],
 	},
 	4: {

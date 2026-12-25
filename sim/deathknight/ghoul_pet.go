@@ -19,9 +19,7 @@ type GhoulPet struct {
 
 	uptimePercent float64
 
-	// AggressorAI: the army only swings
-	isArmy bool
-	// Raise Dead's guardian runs CombatAI, which casts Claw on a timer instead of when it can
+	// Raise Dead's guardian and the army run CombatAI, which casts Claw on a timer instead of when it can
 	nextClawAt time.Duration
 }
 
@@ -46,7 +44,6 @@ func (dk *Deathknight) NewArmyGhoulPet(_ int) *GhoulPet {
 	ghoulPet := &GhoulPet{
 		Pet:     core.NewPet("Army of the Dead", &dk.Character, armyGhoulPetBaseStats, dk.armyGhoulStatInheritance(), false, true),
 		dkOwner: dk,
-		isArmy:  true,
 	}
 	ghoulPet.HitScaling = core.PetHitScalingMasterSpell06
 	ghoulPet.BuffImmunity = dkGuardianImmunity
@@ -184,10 +181,6 @@ func (ghoulPet *GhoulPet) Reset(_ *core.Simulation) {
 }
 
 func (ghoulPet *GhoulPet) ExecuteCustomRotation(sim *core.Simulation) {
-	if ghoulPet.isArmy {
-		return
-	}
-
 	if ghoulPet.uptimePercent < 1.0 { // Apply uptime for permanent pet ghoul
 		if sim.GetRemainingDurationPercent() < 1.0-ghoulPet.uptimePercent { // once fight is % completed, disable pet.
 			ghoulPet.Pet.Disable(sim)
@@ -228,8 +221,7 @@ func (ghoulPet *GhoulPet) clawTimer(sim *core.Simulation) time.Duration {
 	return sim.NextServerTick(sim.CurrentTime + time.Duration(delay)*time.Millisecond)
 }
 
-// rise holds a freshly raised ghoul for Risen Ghoul Self Stun. npc_pet_dk_ghoul then attacks, and its
-// CombatAI schedules the first Claw from there.
+// rise holds a freshly raised ghoul for Risen Ghoul Self Stun. npc_pet_dk_ghoul then attacks.
 func (ghoulPet *GhoulPet) rise(sim *core.Simulation) {
 	engageAt := sim.NextServerTick(sim.CurrentTime + risenGhoulStun)
 	ghoulPet.AutoAttacks.CancelAutoSwing(sim)
@@ -238,14 +230,24 @@ func (ghoulPet *GhoulPet) rise(sim *core.Simulation) {
 	sim.AddPendingAction(&core.PendingAction{
 		NextActionAt: engageAt,
 		OnAction: func(sim *core.Simulation) {
-			if !ghoulPet.IsEnabled() {
-				return
+			if ghoulPet.IsEnabled() {
+				ghoulPet.engage(sim)
 			}
-			ghoulPet.AutoAttacks.EnableAutoSwing(sim)
-			ghoulPet.nextClawAt = ghoulPet.clawTimer(sim)
-			ghoulPet.WaitUntil(sim, ghoulPet.nextClawAt)
 		},
 	})
+}
+
+func (ghoulPet *GhoulPet) engage(sim *core.Simulation) {
+	ghoulPet.AutoAttacks.NotEngaged = false
+	ghoulPet.AutoAttacks.EnableAutoSwing(sim)
+	ghoulPet.nextClawAt = ghoulPet.clawTimer(sim)
+	ghoulPet.WaitUntil(sim, ghoulPet.nextClawAt)
+}
+
+func (ghoulPet *GhoulPet) riseDefensive(sim *core.Simulation) {
+	ghoulPet.AutoAttacks.NotEngaged = true
+	ghoulPet.EnableWithTimeout(sim, ghoulPet, time.Second*40)
+	ghoulPet.nextClawAt = core.NeverExpires
 }
 
 // dkPetHaste is spell_dk_pet_scaling's CalculateHasteAmount: the owner's melee attack speed as whole

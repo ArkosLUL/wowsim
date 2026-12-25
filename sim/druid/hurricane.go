@@ -4,7 +4,6 @@ import (
 	"time"
 
 	"github.com/wowsims/wotlk/sim/core"
-	"github.com/wowsims/wotlk/sim/core/proto"
 )
 
 // HurricaneActionID is the channel, and the aura it keeps on every creature in the storm.
@@ -91,10 +90,6 @@ func (druid *Druid) registerHurricaneSpell() {
 		),
 		ThreatMultiplier: 1,
 		Direct:           core.SpellEffect{Effect: 0, Min: 451, Max: 451, SP: 0.12898},
-		Mods: []core.SpellMod{
-			// Glyph of Hurricane's -20 is meant for the slow, but its class mask takes this tick's damage too
-			{Op: core.SpellModEffect1, Flat: core.TernaryInt32(druid.HasMajorGlyph(proto.DruidMajorGlyph_GlyphOfHurricane), -20, 0)},
-		},
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 			damage := spell.Direct.Roll(sim) + core.PowerBonus(spell.Direct.SP, spell.SpellPower())
 			spell.AoECapUnits = len(sim.Encounter.Targets)

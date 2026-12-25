@@ -18,7 +18,7 @@ func TestCastLandsOnceATarget(t *testing.T) {
 			DamageMultiplier: 1,
 			ThreatMultiplier: 1,
 		})
-		a.RegisterOnCastLanded(func(_ *Simulation, s *Spell, target *Unit) {
+		a.RegisterOnCastLanded(func(_ *Simulation, s *Spell, target *Unit, _ CastLanding) {
 			if s == spell {
 				landed = append(landed, target)
 			}
@@ -76,7 +76,7 @@ func TestCastFromAnotherUnitDoesNotLand(t *testing.T) {
 		attack.CastFromAnotherUnit()
 		config.ActionID.Tag = 1
 		own = a.RegisterSpell(config)
-		a.RegisterOnCastLanded(func(_ *Simulation, s *Spell, _ *Unit) {
+		a.RegisterOnCastLanded(func(_ *Simulation, s *Spell, _ *Unit, _ CastLanding) {
 			landed = append(landed, s)
 		})
 	})

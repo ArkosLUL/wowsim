@@ -280,8 +280,8 @@ dps_results: {
 dps_results: {
  key: "TestFrost-AllItems-EyeoftheBroodmother-45308"
  value: {
-  dps: 9314.606
-  tps: 7317.18934
+  dps: 9315.58483
+  tps: 7318.00414
  }
 }
 dps_results: {
@@ -631,7 +631,7 @@ dps_results: {
  key: "TestFrost-AllItems-SparkofLife-37657"
  value: {
   dps: 9194.4075
-  tps: 7220.34548
+  tps: 7220.35514
  }
 }
 dps_results: {

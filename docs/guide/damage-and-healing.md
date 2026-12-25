@@ -23,7 +23,7 @@ rounding, caps and crit damage. Everything else the server does differently is i
     bonuses and the hand's TOTAL_PCT inside (`Spell.StrikeDamage` in `sim/core/weapon_strike.go`;
     `Unit::CalculateDamage`), so `doneDamage` leaves that percent out. `StrikeFixed` scales a fixed bonus,
     `core.ApplyPct` is each percent step (`Spell::EffectWeaponDmg`). Off the physical school there's no
-    TOTAL_PCT, the off hand's half included.
+    TOTAL_PCT but the off hand's 0.5 × aura 122, on the roll and the fixed bonus alike (Frost Strike, Lava Lash).
   - A hit whose multipliers come after the roll takes `Weapon.WholeDamage` (Sweeping Strikes' copy); a
     script adding its own weapon roll, `Weapon.WholeBaseDamage` (Steady Shot's `irand(int32(min),
     int32(max))`). Manifest Anger is `ApplyPct` 50% of a whole strike.
@@ -31,7 +31,9 @@ rounding, caps and crit damage. Everything else the server does differently is i
     `int32(ap × 0.09f × combo)`.
 - **Armor:** `SPELLMOD_IGNORE_ARMOR` percents add up and scale the target's armor before armor pen, whose
   cap then comes off what's left (`Unit::CalcArmorReducedDamage`; `Spell.IgnoreArmorPct`). A white melee
-  swing has no spell, so no mod reaches it; Auto Shot is spell 75 and does.
+  swing has no spell, so no mod reaches it; Auto Shot is spell 75 and does. A bleed effect frees its whole spell from
+  armor, hit and ticks (`SPELL_ATTR0_CU_IGNORE_ARMOR`; `skipsArmor`): Rake, Lacerate, Savage Rend. Pin and Gormok's
+  Impale are no bleeds.
 - **Crit damage:** spells and specials add up the aura 163 bonuses (meta gem, Predatory Instincts, Prey on the
   Weak, Poleaxe) before `SPELLMOD_CRIT_DAMAGE_BONUS` scales the part over 1; white swings multiply them
   (`Character.WhiteCritMultiplier`). Magic-class spells crit from 1.5, the DK's Icy Touch, Death Coil, Blood Boil,
@@ -111,25 +113,25 @@ rounding, caps and crit damage. Everything else the server does differently is i
   - Circle of Healing, past its 5 or 6 targets, keeps the lowest health percents (`circleOfHealingTargets`;
     `HealthPctOrderPred`), a stable sort, so a tie keeps raid order.
 - **Healing done percents** (aura 136: Focused Power, Blessed Resilience, Purification, Avenging Wrath,
-  Divinity; `Unit.AddHealingDonePct`) reach a hot at each tick, after its whole amount:
-  `int32(float32(amount) × the caster's float32 AddPct chain at that tick)` (`sim/core/healing_done.go`;
-  `HandlePeriodicHealAurasTick`). Every unit-aura hot takes them, an item's too, so it snapshots its amount
-  without them (`Dot.SnapshotHotMultiplier`); Ghoul Frenzy (`OBS_MOD_HEALTH`) doesn't.
+  Divinity; `Unit.AddHealingDonePct`) go into a hot's amount as it goes on or refreshes, before a flat
+  `SPELLMOD_DOT`, the stacks and the scripts (`Dot.SnapshotHot` in `sim/core/healing_done.go`;
+  `AuraEffect::CalculatePeriodicData`): a later change waits for the refresh. Every unit-aura hot takes them, an
+  item's too; Ghoul Frenzy (`OBS_MOD_HEALTH`) doesn't.
   - A class's direct heal carries its talents in its own multiplier, so Avenging Wrath's reaches hots only. A
-    direct heal with no damage class (an item's) takes none (`SpellHealingBonusDone` returns early).
+    direct heal with no damage class takes them and nothing else (`SpellHealingBonusDone`). A heal with
+    `SPELL_ATTR6_IGNORE_HEALTH_MODIFIERS` or `SPELL_ATTR3_IGNORE_CASTER_MODIFIERS` takes none.
   - Earth Shield's charge is whole at each step (`spell_sha_earth_shield`; `sim/shaman/heals.go`): 49284's
     healing bonus with Purification in float32, truncated, then the glyph's 20% of it, then Improved Shields'
     percent of what the bonuses added over the base, each truncated. 379 ignores caster modifiers but crits off
     the shaman, its original caster; Tidal Mastery's crit reaches it only at ranks 4 and 5, whose
     class mask lists it.
   - The priest T10 2-piece's 70772 ticks `int32(Flash Heal × 33%) / 3` three times
-    (`spell_pri_t10_heal_2p_bonus`; `blessedHealingTick`), then takes only aura 136 and the target's healing
-    taken.
+    (`spell_pri_t10_heal_2p_bonus`; `blessedHealingTick`), aura 136 in the amount, then the target's healing taken.
 - **Healing taken** percents (aura 118) don't stack: only the highest bonus and the lowest penalty count,
   multiplied (`Unit.AddHealingTakenPct`), so Divinity's 1% a point adds nothing under three points of Improved
-  Devotion Aura (6%). Strength of Wrynn is healing done, which multiplies; a heal with no damage class, or one
-  that ignores caster modifiers (`SpellFlagIgnoreAttackerModifiers`: `Unit::SpellPctHealingModsDone` returns 1),
-  takes none of that, only `Unit.HealingTakenPctMultiplier`.
+  Devotion Aura (6%). Strength of Wrynn is healing done, which multiplies; a heal that ignores caster modifiers
+  (`SpellFlagIgnoreAttackerModifiers`: `Unit::SpellPctHealingModsDone` returns 1) takes none of that, only
+  `Unit.HealingTakenPctMultiplier`.
 - **Flat healing taken** (`BonusHealingTaken`: Talisman of Troll Divinity) is a term of its own:
   `int32(taken × coefficient)` for each target and tick, added after the caster's percent and ahead of the
   target's (`Unit::SpellHealingBonusTaken`; `flatHealingTaken`). `Spell.HealingPower` is the caster's alone.
@@ -150,10 +152,10 @@ rounding, caps and crit damage. Everything else the server does differently is i
   heals with one: Ancestral Awakening (52752), Glyph of Healing Wave (55533), T10's Chained Heal (70809); Earth
   Shield's 49284 has one, but heals as 379.
 - **Heals off another heal:** Empowered Renew's 63544 is 5% a rank of every Renew tick as the target takes it
-  (`Dot.TickHealingTaken`: flat term and percents), then takes the healing done talents and its own taken terms
-  again (`sim/priest/renew.go`). Glyph of Prayer of Healing's 56161 ticks `int32(heal × 20%) / 2` off the
+  (`Dot.TickHealingTaken`: flat term and percents), so it takes the healing done talents and the taken terms twice
+  (`sim/priest/renew.go`). Glyph of Prayer of Healing's 56161 ticks `int32(heal × 20%) / 2` off the
   Prayer of Healing heal on that target, crit and healing taken in, none off a heal of 0; its class mask is 0,
-  so each tick takes only aura 136 and the target's taken terms again (`sim/priest/prayer_of_healing.go`).
+  so its amount takes only aura 136 and each tick the target's taken terms again (`sim/priest/prayer_of_healing.go`).
   Ancestral Awakening is `int32(crit × 10% a rank)` and ignores caster modifiers, Purification included
   (`sim/shaman/heals.go`).
 - **Paladin direct heals** carry Divinity and Healing Light in their multiplier, a libram's `SPELLMOD_DAMAGE` flat
@@ -163,10 +165,10 @@ rounding, caps and crit damage. Everything else the server does differently is i
   (`spell_pal_glyph_of_holy_light_dummy`): heal is the Holy Light's effective heal when that's at least 5444
   (48782's base points plus die sides), else its final heal (crit and taken terms in, overheal too). Class mask 0, ignores caster modifiers and no coefficient: no done terms, no crit, only the target's
   taken terms. Its flat term's default coefficient is an area heal's: `GetCastingTimeForBonus` halves the 1.5 s,
-  0.75 / 3.5 × 1.88. **Holy Mending** 64891 (T8) takes only aura 136 and the target's taken terms per tick.
+  0.75 / 3.5 × 1.88. **Holy Mending** 64891 (T8) takes only aura 136, once in the amount, and the target's taken terms per tick.
 - **Infusion of Light**'s 66922: `CalculatePct(heal / 12, 50% a point)` a tick for 12 1 s ticks, heal being the
-  Flash of Light's whole heal, taken terms and crit in. Family 0 and no damage class: each tick takes only the
-  healing done percents and the target's taken percents.
+  Flash of Light's whole heal, taken terms and crit in. Family 0 and no damage class: it takes only the
+  healing done percents, in the amount, and the target's taken percents a tick.
 - **Beacon of Light** (`spell_pal_light_s_beacon`): Holy Light, Flash of Light or Holy Shock on anyone but the
   beacon target copies its heal before the healed unit's taken terms, crit included
   (`HealInfo::GetHealBeforeTakenMods`), as 53652 / 53653 / 53654; Lay on Hands copies the paladin's max health. The
@@ -175,7 +177,7 @@ rounding, caps and crit damage. Everything else the server does differently is i
   Guardian's 10% a point, then +30% under Strength of Wrynn; no healing done percent (`spell_pal_sacred_shield`).
 - **Druid heal scripts** ([caster mechanics](caster-mechanics.md#druid)):
   - Direct heals carry SPELLMOD_DAMAGE and Master Shapeshifter's aura 136 in `DamageMultiplier`; a hot's amount
-    takes only its SPELLMOD_DOT percents (`hotSnapshot`), aura 136 at each tick. A flat SPELLMOD_DOT or
+    takes its SPELLMOD_DOT percents and aura 136 (`hotSnapshot`). A flat SPELLMOD_DOT or
     SPELLMOD_DAMAGE (Idols of Pure Thoughts, Lush Moss, the Flourishing Life) comes after the percents
     (`Player::ApplySpellMod`: base × percents + flat).
   - With T9's 4-piece a Rejuvenation tick rolls the crit chance the hot took as it went on or refreshed
@@ -193,10 +195,10 @@ rounding, caps and crit damage. Everything else the server does differently is i
     Wild Growth (`Unit::SpellHealingBonusTaken`).
   - Swiftmend (`Spell::EffectHeal`): 1 plus 4 ticks of a Rejuvenation or 6 of a Regrowth, whichever has less
     time left (a tie to the older), the druid's own first, else another druid's (`AURA_STATE_SWIFTMEND` isn't
-    per caster); each tick `int32(amount × its caster's healing done)`, Strength of Wrynn's stand-in included,
-    through the target's taken terms
+    per caster); each tick `int32(amount × its caster's healing done)`, Strength of Wrynn's stand-in included and
+    so counted twice, as the amount already has it (a server bug), through the target's taken terms
     (`Dot.HotTickHealing`, `TickHealingTaken`), then `SPELLMOD_DAMAGE` and the crit; no done or taken of its
     own. It eats the hot, and needs one up.
 - **Mark of Blood**'s 61607 heals the unit the marked target hits for 4% of that unit's max health, Vampiric
-  Blood's included, through its healing taken percents only, never a dead unit (`core.MarkOfBloodAura`). Its
+  Blood's included, through the healing done and taken percents, never a dead unit (`core.MarkOfBloodAura`). Its
   charges: [class mechanics](class-mechanics.md#death-knight).

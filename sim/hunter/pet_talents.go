@@ -161,7 +161,13 @@ func (hp *HunterPet) registerRoarOfRecoveryCD() {
 			},
 		},
 		ExtraCastCondition: func(sim *core.Simulation, target *core.Unit) bool {
-			return sim.CurrentTime < 0 || (hp.IsEnabled() && hunter.CurrentManaPercent() < 0.6)
+			if sim.CurrentTime < 0 {
+				return true
+			}
+			if hunter.Playerbot {
+				return hp.IsEnabled() && hunter.CurrentManaPercent() <= 0.2
+			}
+			return hp.IsEnabled() && hunter.CurrentManaPercent() < 0.6
 		},
 
 		ApplyEffects: func(sim *core.Simulation, _ *core.Unit, _ *core.Spell) {

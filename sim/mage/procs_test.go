@@ -199,8 +199,8 @@ func newProcSim(t *testing.T, player *proto.Player, targets ...*proto.Target) (*
 
 // Shatter's crit under Fingers of Frost reaches only the spells both Shatter's and 44544's class masks
 // cover (Blizzard's isn't in Shatter's), not the mage's crit at large. A charge goes per cast of a spell in
-// spell_proc 74396's mask, not per Icy Veins, and spell_mage_fingers_of_frost takes none for a channel's cast
-// but one for each landed hit of a triggered spell in it, such as Blizzard's ticks.
+// spell_proc 74396's mask, hit or miss, triggered ones such as Blizzard's ticks included, however many targets
+// it has. Icy Veins isn't in the mask, and spell_mage_fingers_of_frost takes none for a channel's cast.
 func TestFingersOfFrostShatterAndCharges(t *testing.T) {
 	sim, mage := newProcSim(t, procMage(FrostTalents, "p3_frost_alliance", `{"type": "TypeAPL", "priorityList": []}`, PlayerOptionsFrost))
 	if mage.Talents.Shatter != 3 || mage.Talents.FingersOfFrost != 2 {
@@ -235,7 +235,10 @@ func TestFingersOfFrostShatterAndCharges(t *testing.T) {
 		t.Errorf("%d charges after Ice Lance, want 1", got)
 	}
 
-	sim, mage = newProcSim(t, procMage(FrostTalents, "p3_frost_alliance", `{"type": "TypeAPL", "priorityList": []}`, PlayerOptionsFrost))
+	player := procMage(FrostTalents, "p3_frost_alliance", `{"type": "TypeAPL", "priorityList": []}`, PlayerOptionsFrost)
+	// no gear, so about one hit in six misses
+	player.Equipment = &proto.EquipmentSpec{}
+	sim, mage = newProcSim(t, player, core.NewDefaultTarget(), core.NewDefaultTarget())
 	target = sim.GetTargetUnit(0)
 	mage.FingersOfFrostAura.Activate(sim)
 	mage.FingersOfFrostAura.SetStacks(sim, 2)
@@ -244,15 +247,59 @@ func TestFingersOfFrostShatterAndCharges(t *testing.T) {
 		t.Errorf("%d charges after Blizzard's cast, want 2", got)
 	}
 	tick := mage.GetSpell(core.ActionID{SpellID: 42938})
-	for want := int32(2); want > 0; {
-		misses := tick.SpellMetrics[target.UnitIndex].Misses
+	misses := func() int32 {
+		return tick.SpellMetrics[target.UnitIndex].Misses + tick.SpellMetrics[sim.GetTargetUnit(1).UnitIndex].Misses
+	}
+	seen := map[int32]bool{}
+	for range 300 {
+		mage.FingersOfFrostAura.Activate(sim)
+		mage.FingersOfFrostAura.SetStacks(sim, 2)
+		before := misses()
 		tick.Cast(sim, target)
-		if tick.SpellMetrics[target.UnitIndex].Misses == misses {
-			want--
+		missed := misses() - before
+		seen[missed] = true
+		if got := mage.FingersOfFrostAura.GetStacks(); got != 1 {
+			t.Fatalf("%d charges after a Blizzard tick that missed %d of 2 targets, want 1", got, missed)
 		}
-		if got := mage.FingersOfFrostAura.GetStacks(); got != want {
-			t.Fatalf("%d charges after a Blizzard tick, want %d", got, want)
+	}
+	if len(seen) != 3 {
+		t.Errorf("Blizzard ticks missed %v of 2 targets, want ticks with 0, 1 and 2 misses", seen)
+	}
+}
+
+// Every landed Blizzard tick rolls Fingers of Frost twice per target: spell_mage_imp_blizzard rolls its own,
+// and 44545 takes the cast of the Chilled it puts on. The tick's own charge goes first, so a tick that procs
+// leaves both charges.
+func TestFingersOfFrostRollsTwicePerBlizzardTick(t *testing.T) {
+	const improvedBlizzardTalents = "23000503110003--0533030313233100030152231351"
+	sim, mage := newProcSim(t, procMage(improvedBlizzardTalents, "p3_frost_alliance", `{"type": "TypeAPL", "priorityList": []}`, PlayerOptionsFrost))
+	if mage.Talents.ImprovedBlizzard != 3 || mage.Talents.FingersOfFrost != 2 {
+		t.Fatalf("talents: Improved Blizzard %d, Fingers of Frost %d", mage.Talents.ImprovedBlizzard, mage.Talents.FingersOfFrost)
+	}
+	target := sim.GetTargetUnit(0)
+	tick := mage.GetSpell(core.ActionID{SpellID: 42938})
+	metrics := &tick.SpellMetrics[target.UnitIndex]
+	landed, procs := 0, 0
+	for range 5000 {
+		mage.FingersOfFrostAura.Deactivate(sim)
+		misses := metrics.Misses
+		tick.Cast(sim, target)
+		if metrics.Misses > misses {
+			if mage.FingersOfFrostAura.IsActive() {
+				t.Fatal("a missed Blizzard tick gave Fingers of Frost")
+			}
+			continue
 		}
+		landed++
+		if mage.FingersOfFrostAura.IsActive() {
+			procs++
+			if got := mage.FingersOfFrostAura.GetStacks(); got != 2 {
+				t.Fatalf("%d charges after a Blizzard tick's proc, want 2", got)
+			}
+		}
+	}
+	if rate, want := float64(procs)/float64(landed), 1-0.85*0.85; rate < want-0.03 || rate > want+0.03 {
+		t.Errorf("%d procs in %d landed ticks (%.3f), want about %.3f", procs, landed, rate, want)
 	}
 }
 

@@ -260,6 +260,7 @@ func init() {
 	})
 
 	blackMagic := core.ServerProcFor(blackMagicSpellID)
+	const shredID, mangleCatID = 48572, 48566
 	core.NewEnchantEffect(3790, func(agent core.Agent) {
 		character := agent.GetCharacter()
 
@@ -276,9 +277,10 @@ func init() {
 			OnReset: func(aura *core.Aura, sim *core.Simulation) {
 				aura.Activate(sim)
 			},
-			// Its spell_proc entry procs on the cast, so a miss counts.
+			// Its spell_proc entry procs on the cast, a triggered one too, so a miss counts.
 			OnCastComplete: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell) {
-				if !spell.ProcMask.Matches(core.ProcMaskSpellDamage | core.ProcMaskWeaponProc) {
+				harmfulMagic := spell.ProcMask.Matches(core.ProcMaskSpellOrProc|core.ProcMaskWeaponProc) && spell.CastsHarmfulMagic()
+				if !harmfulMagic && !spell.IsSpellAction(shredID) && !spell.IsSpellAction(mangleCatID) {
 					return
 				}
 
@@ -351,14 +353,10 @@ func init() {
 					Timer:    character.NewTimer(),
 					Duration: time.Second * 60,
 				},
-				// Shared CD with Offensive trinkets has been removed.
-				// https://twitter.com/AggrendWoW/status/1579664462843633664
-				// Change possibly temporary, but developers have confirmed it was intended.
-
-				// SharedCD: core.Cooldown{
-				// 	Timer:    character.GetOffensiveTrinketCD(),
-				// 	Duration: time.Second * 12,
-				// },
+				SharedCD: core.Cooldown{
+					Timer:    character.GetOffensiveTrinketCD(),
+					Duration: time.Second * 10,
+				},
 			},
 
 			ApplyEffects: func(sim *core.Simulation, _ *core.Unit, _ *core.Spell) {

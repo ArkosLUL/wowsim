@@ -59,8 +59,8 @@ var tankBosses = map[int32]tankBoss{
 	3: {encounters.OptimizerTankBoss{
 		Name: "Anub'arak", DamageModifier: 149.1, NoParryHaste: true,
 		Abilities: []encounters.OptimizerTankAbility{
-			{SpellID: 66012, School: proto.SpellSchool_SpellSchoolFrost, Damage: 20788, PeriodMin: 15, PeriodMax: 20, ResetsSwing: true},
-			{SpellID: 68510, School: proto.SpellSchool_SpellSchoolFrost, Damage: 6000, PeriodMin: 3, PeriodMax: 3, LandChance: 0.18, CanMiss: true},
+			{SpellID: 66012, School: proto.SpellSchool_SpellSchoolFrost, Damage: 20788, PeriodMin: 21, PeriodMax: 28, ResetsSwing: true},
+			{SpellID: 68510, School: proto.SpellSchool_SpellSchoolFrost, Damage: 6000, PeriodMin: 3, PeriodMax: 3, LandChance: 0.16, CanMiss: true},
 		},
 	}, proto.RaidDifficulty_RaidDifficulty25Heroic, false},
 	4: {encounters.OptimizerTankBoss{

@@ -157,7 +157,8 @@ func TestT10TwoPieceInARotation(t *testing.T) {
 }
 
 // T10's 4 piece (spell_sha_t10_restoration_4p_bonus): a Chain Heal crit heals its target over 3 ticks of
-// int32(int32(heal × 25%) / 3) each, with the healing done percents again, and a plain heal none.
+// int32(int32(heal × 25%) / 3) each, and a plain heal none. 70809 has SPELL_ATTR6_IGNORE_HEALTH_MODIFIERS, so no
+// healing done percent comes on it, Strength of Wrynn's stood in on the target included.
 func TestT10FourPieceChainsAHotOffACrit(t *testing.T) {
 	sim, shaman := healSetup{items: t10Garb[:4], dummies: 1}.build(t)
 	startFight(sim)
@@ -173,9 +174,18 @@ func TestT10FourPieceChainsAHotOffACrit(t *testing.T) {
 	shaman.AddStatDynamic(sim, stats.SpellCrit, 1e6+200*core.CritRatingPerCritChance)
 	crit := castHeal(sim, shaman.ChainHeal, target)
 	runUntil(sim, 10*time.Second)
-	tick := math.Trunc(float64(float32(int32(float32(crit)*25/100)/3) * (float32(1) + float32(10)/100)))
+	tick := math.Trunc(float64(int32(float32(crit)*25/100) / 3))
 	if got := healed(chained, target); got != 3*tick {
 		t.Errorf("a %v crit chained %v over the hot, want 3 ticks of %v", crit, got, tick)
+	}
+
+	before := healed(chained, target)
+	hot := chained.Hot(target)
+	hot.Apply(sim)
+	target.PseudoStats.HealingTakenMultiplier *= 1.3
+	hot.TickOnce(sim)
+	if got := healed(chained, target) - before; got != tick {
+		t.Errorf("a tick healed %v under Strength of Wrynn, want %v", got, tick)
 	}
 }
 

@@ -547,7 +547,7 @@ func TestRuneWeaponDeathStrikeTakesNoGlyph(t *testing.T) {
 func TestDancingRuneWeaponLandsOnTheKnight(t *testing.T) {
 	sim, dk := runeWeaponSim(t)
 	var landed []*core.Unit
-	dk.RegisterOnCastLanded(func(_ *core.Simulation, spell *core.Spell, target *core.Unit) {
+	dk.RegisterOnCastLanded(func(_ *core.Simulation, spell *core.Spell, target *core.Unit, _ core.CastLanding) {
 		if spell == dk.DancingRuneWeapon {
 			landed = append(landed, target)
 		}

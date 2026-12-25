@@ -79,8 +79,6 @@ func (shaman *Shaman) registerLavaLashSpell() {
 		Direct: core.SpellEffect{Effect: 0, WeaponPct: 1},
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-			// the whole off hand: Spell::EffectWeaponDmg leaves out TOTAL_PCT mods, the off hand's 50% among
-			// them, for a non-physical spell
 			baseDamage := flatDamageBonus +
 				core.ApplyPct(spell.OHStrikeDamage(sim, spell.MeleeAttackPower()), spell.Direct.WeaponPct)
 

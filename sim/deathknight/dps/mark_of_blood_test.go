@@ -37,8 +37,8 @@ func markOfBloodSwing(target *core.Unit) *core.Spell {
 	})
 }
 
-// 61607 heals the unit hit for 4% of its max health, through its healing taken auras only (no damage class, no
-// bonus row). Its original caster is the mark's, so a heal on the DK himself is his and makes his threat.
+// 61607 heals the unit hit for 4% of its max health, through its healing done and taken auras. Its original caster
+// is the mark's, so a heal on the DK himself is his and makes his threat.
 func TestMarkOfBloodHealsTheUnitHit(t *testing.T) {
 	sim, dk, target := markOfBloodSim(t)
 	dk.MarkOfBlood.SkipCastAndApplyEffects(sim, target)
@@ -73,11 +73,19 @@ func TestMarkOfBloodHealsTheUnitHit(t *testing.T) {
 	if dk.CurrentHealth() != 44700 {
 		t.Errorf("a hit under 35%% healing taken healed to %v, want 44700", dk.CurrentHealth())
 	}
+	// Strength of Wrynn's 30% healing done: 2000 x 1.3
+	dk.RemoveHealth(sim, 2600)
+	dk.PseudoStats.HealingTakenMultiplier *= 1.3
+	markOfBloodHit(t, sim, dk, target, core.OutcomeHit)
+	dk.PseudoStats.HealingTakenMultiplier /= 1.3
+	if dk.CurrentHealth() != 44700 {
+		t.Errorf("a hit under Strength of Wrynn healed to %v, want 44700", dk.CurrentHealth())
+	}
 
 	// DONE_PERIODIC: a tick of the target's dot on him
 	target.OnPeriodicDamageDealt(sim, markOfBloodSwing(target), &core.SpellResult{Target: &dk.Unit, Outcome: core.OutcomeHit, Damage: 1})
-	if dk.CurrentHealth() != 46700 || mark.GetStacks() != 17 {
-		t.Errorf("a tick healed to %v and left %d charges, want 46700 and 17", dk.CurrentHealth(), mark.GetStacks())
+	if dk.CurrentHealth() != 46700 || mark.GetStacks() != 16 {
+		t.Errorf("a tick healed to %v and left %d charges, want 46700 and 16", dk.CurrentHealth(), mark.GetStacks())
 	}
 
 	// the last charge goes with the mark

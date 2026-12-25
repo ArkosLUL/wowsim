@@ -51,6 +51,7 @@ type Mage struct {
 	ArcaneMissiles          *core.Spell
 	ArcaneMissilesTickSpell *core.Spell
 	Blizzard                *core.Spell
+	blizzardTick            *core.Spell
 	DeepFreeze              *core.Spell
 	Ignite                  *core.Spell
 	LivingBomb              *core.Spell
@@ -95,6 +96,7 @@ type Mage struct {
 	t10Aura *core.Aura
 	// nil without the talent
 	procFingersOfFrost func(sim *core.Simulation)
+	payFingersOfFrost  func(sim *core.Simulation, spell *core.Spell)
 	// what Missile Barrage owes the Arcane Missiles channel under way
 	missiles struct {
 		channeling, barrageUsed, t10AtEnd bool

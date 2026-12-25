@@ -154,9 +154,11 @@ class by simval.
     absorbed in full counts as dealing nothing.
   - **No procs at all** off a spell with `SPELL_ATTR3_SUPPRESS_CASTER_PROCS` (Lifebloom's bloom 33778):
     `SpellFlagNoOnDamageDealt` drops its hit, tick and heal callbacks.
+  - **Triggered casts** have a cast phase too, but an aura takes one only with `CAN_PROC_FROM_PROCS` or
+    `TRIGGERED_CAN_PROC`, or when the spell is `NOT_A_PROC`.
   - **Landed casts:** `Spell::DoAllEffectOnTarget` raises a hit-phase proc for every target a cast lands on,
-    whatever it did there. A proc that reads that registers `Unit.RegisterOnCastLanded`
-    (`sim/core/cast_landed.go`): raised once a spell, target and instant by every landed direct hit or heal and
+    whatever it did there. A proc that reads that sets `ProcTrigger`'s `CallbackOnCastLanded`, or registers
+    `Unit.RegisterOnCastLanded` for the `CastLanding` (`sim/core/cast_landed.go`): raised once a spell, target and instant by every landed direct hit or heal and
     every `ticksAsCasts` tick, never a plain tick or a `SpellFlagNoOnDamageDealt` spell. A cast that lands with
     nothing to deal (a hot, shield or aura put on: Renew, Power Word: Shield, Earth Shield, Ignite) calls
     `Spell.LandOn` itself, on each unit the server lands it on: the caster for a self buff (Arcane Torrent,

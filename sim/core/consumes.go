@@ -501,11 +501,7 @@ func makePotionActivation(potionType proto.Potions, character *Character, potion
 		mcd.Spell.ApplyEffects = func(sim *Simulation, target *Unit, spell *Spell) {
 			oldApplyEffects(sim, target, spell)
 			if sim.CurrentTime < 0 {
-				if potionType == proto.Potions_IndestructiblePotion {
-					potionCD.Set(sim.CurrentTime + 2*time.Minute)
-				} else {
-					potionCD.Set(sim.CurrentTime + time.Minute)
-				}
+				potionCD.Set(sim.CurrentTime + time.Minute)
 				character.UpdateMajorCooldowns()
 			}
 		}
@@ -596,6 +592,9 @@ func makePotionActivationInternal(potionType proto.Potions, character *Character
 		aura := character.NewTemporaryStatsAura("Indestructible Potion", actionID, stats.Stats{stats.Armor: 3500}, time.Minute*2)
 		return MajorCooldown{
 			Type: CooldownTypeDPS,
+			ShouldActivate: func(_ *Simulation, _ *Character) bool {
+				return !aura.IsActive()
+			},
 			Spell: character.GetOrRegisterSpell(SpellConfig{
 				ActionID: actionID,
 				Flags:    SpellFlagNoOnCastComplete,

@@ -45,13 +45,23 @@ checks it and the Go effects.
   only Searing Flames 69729, with no heroic ids: 25%, 50 s cooldown.
   - It rolls once for every target a magic-class cast lands on, whatever the cast did there, triggered casts
     too (`SPELL_ATTR3_CAN_PROC_FROM_PROCS`), never a tick or a melee or ranged spell
-    ([landed casts](server-parity.md#other-measured-server-behaviour); `rollsShardOfTheGods`).
+    ([landed casts](server-parity.md#other-measured-server-behaviour); `Spell.LandingProcFlag`).
   - The class is the landing spell's: one with no damage class never rolls (Ardent Defender 66233, Power
     Infusion, Invigorating Earthsiege Health Regen 55341, the item hots, Persistent Shield). A sim spell
-    landing as another id maps it in `shardLandingSpellIDs` (keep the name: `spellids` reads it for
+    landing as another id maps it in `core.LandingSpellIDs` (keep "SpellIDs" in the name: `spellids` reads it for
     `gen_serverdata`); with no server data under its action id (a glyph's heal under its item), the proc mask
     decides.
   - A landing of the wrong kind uses the proc up and casts nothing (`SPELL_FAILED_BAD_TARGETS`).
+- **Proc trinkets** (`core.ProcTrigger`) take their phase from the server row. A hit-phase one rolls on
+  [landed casts](server-parity.md#other-measured-server-behaviour) (`CallbackOnCastLanded`: Sundial, Flare of the
+  Heavens, Spark of Life, Show of Faith), one that also takes a hot's cast sets `HotCasts`. A cast-phase one skips
+  triggered casts unless `CanProcFromProcs`. Val'anyr needs a heal that raised its target's health (`EffectiveHeal`).
+- **Black Magic** takes Shred and Mangle (Cat) on top of harmful magic (`spell_gen_black_magic_enchant`). Not
+  modelled: the script takes Infected Wounds too.
+- **Shared use timers** go by `item_template`'s category, never by what the trinket does: 1141 (the burst trinkets
+  and Hyperspeed Accelerators, blocked as long as the used effect lasts), 1190 (the health trinkets, 3 min) or none
+  (`NoSharedCD`: most tank trinkets). Only spells of one family share (`SpellHistory::CategoryKey`), so Glowing
+  Twilight Scale (75490, paladin) shares with none.
 - Class relics, sigils, totems, idols and a few class set bonuses still carry Classic values until their
   class's P7 item, except Idol of the Ravenous Beast ([caster mechanics](caster-mechanics.md#druid)). Totem of
   the Third Wind also buffs Healing Wave.

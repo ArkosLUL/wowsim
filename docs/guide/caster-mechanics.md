@@ -34,11 +34,11 @@ pets and guardians in [pets](pets.md).
     Scale's 75493).
   - A landed hit without damage rolls: Insect Swarm, Faerie Fire.
 - **Nature's Grace** rolls its chance in the cast phase and again in the hit phase (spell_proc -16880): a crit
-  Wrath gives 16886 at its launch and at its hit, a cast spell without a missile rolls both at its hit, a
-  triggered one (Starfall's stars, Typhoon's 53227) the hit phase only (`rollNaturesGrace`). The hit phase rolls
-  once for each target the cast crits. Its mask has
-  Healing Touch, Regrowth, Nourish and Swiftmend too: the aura reads heals, so one needs only
-  `SpellFlagNaturesGrace`.
+  Wrath gives 16886 at its launch and at its hit, a cast spell without a missile rolls both at its hit
+  (`rollNaturesGrace`). Starfall's stars and Typhoon's 53227 are triggered but `NOT_A_PROC`, so they roll the cast
+  phase too: a star at its hit, Typhoon once at launch if any target crits. The hit phase rolls once for each target
+  the cast crits. Its mask has Healing Touch, Regrowth, Nourish and Swiftmend too: the aura reads heals, so one needs
+  only `SpellFlagNaturesGrace`.
 - **Resto heals** (`sim/druid/heals.go`, `lifebloom.go`, `wild_growth.go`; amounts in
   [damage and healing](damage-and-healing.md#healing)):
   - All cast in Tree of Life: the form has `SHAPESHIFT_FLAG_STANCE`, so acts as no form, and no heal's StancesNot
@@ -96,8 +96,8 @@ pets and guardians in [pets](pets.md).
     on the raid unit lowest in health percent with no druid periodic heal of icon 64 on effect 0, i.e. no
     Rejuvenation or Blessing of the Eternal from any druid (`spell_dru_t10_restoration_4p_bonus`'s iconId
     `GetAuraEffect`): never the unit whose tick procced, a Regrowth doesn't count, and with everyone covered
-    nothing is cast. 70691 ignores caster modifiers (no spell mods, only aura 136 at each tick)
-    but not duration mods: Nature's Splendor makes it 18 s, and Rapid Rejuvenation hastes it. With
+    nothing is cast. 70691 ignores caster modifiers (no spell mods, no healing done percent) but not
+    duration mods: Nature's Splendor makes it 18 s, and Rapid Rejuvenation hastes it. With
     Rejuvenation's family flag, Swiftmend eats it (4 ticks) and Revitalize rolls on its ticks.
   - **Resto relics:** Budding Life -36 and Awakening -106 mana on Rejuvenation; Pure Thoughts +33 on its tick;
     Lush Moss a seventh of 125 on each Lifebloom tick; Idols of Tenacity (every season) +N on the bloom's base per
@@ -137,6 +137,7 @@ pets and guardians in [pets](pets.md).
   - Its second effect slows the attacks of every creature in the storm by 20%, a boss's too, sharing the
     attack speed debuffs' stacking rule (spell_group 1059; `AtkSpdReduction`). On rank 5 (48467) that effect
     has no mechanic; ranks 1 to 4 carry `MECHANIC_SLOW_ATTACK`.
+  - Its glyph only adds a 20% slow.
   - A snare-immune target holds the aura only half the time: `Aura::UpdateTargetMap` compares the effects a
     target has on with the storm's own, immune ones included, takes a mismatch off and puts it back on its
     next pass. A pass runs on the first map update where the updates since the last add up to 500 ms
@@ -171,7 +172,7 @@ pets and guardians in [pets](pets.md).
   33%; 45297 jumps like the cast from its hit's target.
 - **Call of Thunder** (mod-spell-tweaks): +70% crit damage bonus on Lightning Bolt and Chain Lightning,
   overloads included, adding to Elemental Fury's.
-- **Lava Lash** takes the whole off hand and, a melee-class spell, crits ×2, outside Elemental Fury's mask.
+- **Lava Lash** takes [half the off hand](spell-data-and-timing.md#server-data) and, a melee-class spell, crits ×2, outside Elemental Fury's mask.
 - **Enhancing Totems:** Flametongue Totem's 58655 is a raid area aura, so its int32(144 × 1.15) = 165 reaches every
   raid member and pet.
 - **Improved Healing Wave** takes 0.1 s a point off Healing Wave.
@@ -207,7 +208,7 @@ pets and guardians in [pets](pets.md).
   cooldown and 0.2 s off Chain Heal's cast. T9 (Thrall's/Nobundo's Garb) is +20% Riptide, direct and periodic,
   and +5% Chain Heal crit. T10 (Frost Witch's Garb) 2-piece: a Riptide hit gives 20% cast speed (70806) to the
   next cast, 10 s; 4-piece: a Chain Heal crit puts 70809 on its target, 3 ticks of `int32(int32(heal × 25%) / 3)`
-  with the healing done percents again (`spell_sha_t10_restoration_4p_bonus`), plus `int32(old × ticks left / 3)`
+  with no healing done percent again (`spell_sha_t10_restoration_4p_bonus`), plus `int32(old × ticks left / 3)`
   of one already there, read at the crit; it's [munched](spell-data-and-timing.md#update-timing) like Ignite.
 - **Resto totems:** Misery takes 79 off Healing Wave's base cost; Relentless and Wrathful Totems of the Third
   Wind add 404 and 459 healing power to Lesser Healing Wave; Calming Tides rolls 70% (8 s) on a Chain Heal
@@ -279,10 +280,11 @@ pets and guardians in [pets](pets.md).
   (57761) lasts 15 s and is used at the cast.
 - **T10's 2-piece** triggers when Hot Streak or Missile Barrage is used up, never on a timeout. Missile Barrage
   goes at Arcane Missiles' finish phase.
-- **Fingers of Frost** rolls at the cast (spell_proc 44545), hit or miss; Improved Blizzard rolls its own on each
-  landed tick. Only spells in 74396's mask spend charges: one a cast, none a channel's cast, one a landed hit of
-  a triggered spell (Blizzard's ticks, Arcane Missiles' missiles, Living Bomb's explosion). Shatter's crit goes
+- **Fingers of Frost** rolls at the cast (spell_proc 44545), hit or miss; Improved Blizzard rolls its own twice on
+  each landed tick, for each target. Only spells in 74396's mask spend charges: one a cast, hit or miss, a triggered
+  one too (Blizzard's ticks, Arcane Missiles' missiles, Living Bomb's explosion), none a channel's own. Shatter's crit goes
   to spells in both Shatter's and 44544's masks: not item procs, not Blizzard.
+- **Cold Snap** resets Deep Freeze too.
 - **Precision** counts once on Frostfire Bolt; **Arcane Focus**'s hit covers the missiles (42845), not the
   channel cast (42846).
 - **Enduring Winter:** a landed Frostbolt, at most every 6 s (spell_proc -44557). **T8's 4-piece** is 20%.

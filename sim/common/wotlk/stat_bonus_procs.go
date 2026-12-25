@@ -29,6 +29,7 @@ type ProcStatBonusEffect struct {
 
 	AnyPeriodic      bool
 	CanProcFromProcs bool
+	HotCasts         bool
 }
 
 func newProcStatBonusEffect(config ProcStatBonusEffect) {
@@ -72,6 +73,7 @@ func newProcStatBonusEffect(config ProcStatBonusEffect) {
 			ProcSpellID:      config.ProcSpellID,
 			AnyPeriodic:      config.AnyPeriodic,
 			CanProcFromProcs: config.CanProcFromProcs,
+			HotCasts:         config.HotCasts,
 			Handler:          handler,
 		})
 		procAura.Icd = triggerAura.Icd
@@ -103,14 +105,15 @@ func init() {
 	//	ICD:        time.Second * 45,
 	//})
 	newProcStatBonusEffect(ProcStatBonusEffect{
-		Name:       "Spark of Life",
-		ID:         37657,
-		AuraID:     60520,
-		Bonus:      stats.Stats{stats.MP5: 220},
-		Duration:   time.Second * 15,
-		Callback:   core.CallbackOnCastComplete,
-		ProcChance: 0.10,
-		ICD:        time.Second * 50,
+		Name:             "Spark of Life",
+		ID:               37657,
+		AuraID:           60520,
+		Bonus:            stats.Stats{stats.MP5: 220},
+		Duration:         time.Second * 15,
+		Callback:         core.CallbackOnCastLanded,
+		HotCasts:         true,
+		CanProcFromProcs: true,
+		ProcSpellID:      60519,
 	})
 	newProcStatBonusEffect(ProcStatBonusEffect{
 		Name:        "Forge Ember",
@@ -127,14 +130,16 @@ func init() {
 	core.AddEffectsToTest = false
 
 	newProcStatBonusEffect(ProcStatBonusEffect{
-		Name:       "Je'Tze's Bell",
-		ID:         37835,
-		AuraID:     49623,
-		Bonus:      stats.Stats{stats.MP5: 125},
-		Duration:   time.Second * 15,
-		Callback:   core.CallbackOnCastComplete,
-		ProcChance: 0.10,
-		ICD:        time.Second * 50,
+		Name:             "Je'Tze's Bell",
+		ID:               37835,
+		AuraID:           49623,
+		Bonus:            stats.Stats{stats.MP5: 125},
+		Duration:         time.Second * 15,
+		Callback:         core.CallbackOnCastLanded | core.CallbackOnPeriodicDamageDealt | core.CallbackOnPeriodicHealDealt,
+		AnyPeriodic:      true,
+		HotCasts:         true,
+		CanProcFromProcs: true,
+		ProcSpellID:      49622,
 	})
 	//newProcStatBonusEffect(ProcStatBonusEffect{
 	//	Name:       "Valonforth's Remembrance",
@@ -148,15 +153,14 @@ func init() {
 	//	ICD:        time.Second * 45,
 	//})
 	newProcStatBonusEffect(ProcStatBonusEffect{
-		Name:       "Embrace of the Spider",
-		ID:         39229,
-		AuraID:     60492,
-		Bonus:      stats.Stats{stats.MeleeHaste: 505, stats.SpellHaste: 505},
-		Duration:   time.Second * 10,
-		Callback:   core.CallbackOnCastComplete,
-		ProcMask:   core.ProcMaskSpellDamage,
-		ProcChance: 0.10,
-		ICD:        time.Second * 45,
+		Name:        "Embrace of the Spider",
+		ID:          39229,
+		AuraID:      60492,
+		Bonus:       stats.Stats{stats.MeleeHaste: 505, stats.SpellHaste: 505},
+		Duration:    time.Second * 10,
+		Callback:    core.CallbackOnCastLanded,
+		HotCasts:    true,
+		ProcSpellID: 60490,
 	})
 	newProcStatBonusEffect(ProcStatBonusEffect{
 		Name:     "Dying Curse",
@@ -184,15 +188,14 @@ func init() {
 		ProcSpellID: 60436,
 	})
 	newProcStatBonusEffect(ProcStatBonusEffect{
-		Name:       "Sundial of the Exiled",
-		ID:         40682,
-		AuraID:     60064,
-		Bonus:      stats.Stats{stats.SpellPower: 590},
-		Duration:   time.Second * 10,
-		Callback:   core.CallbackOnCastComplete,
-		ProcMask:   core.ProcMaskSpellOrProc,
-		ProcChance: 0.10,
-		ICD:        time.Second * 45,
+		Name:             "Sundial of the Exiled",
+		ID:               40682,
+		AuraID:           60064,
+		Bonus:            stats.Stats{stats.SpellPower: 590},
+		Duration:         time.Second * 10,
+		Callback:         core.CallbackOnCastLanded,
+		CanProcFromProcs: true,
+		ProcSpellID:      60063,
 	})
 	newProcStatBonusEffect(ProcStatBonusEffect{
 		Name:        "Mirror of Truth",
@@ -350,9 +353,7 @@ func init() {
 		AuraID:      64713,
 		Bonus:       stats.Stats{stats.SpellPower: 850},
 		Duration:    time.Second * 10,
-		Callback:    core.CallbackOnSpellHitDealt,
-		ProcMask:    core.ProcMaskSpellDamage,
-		Outcome:     core.OutcomeLanded,
+		Callback:    core.CallbackOnCastLanded,
 		ProcSpellID: 64714,
 	})
 	newProcStatBonusEffect(ProcStatBonusEffect{
@@ -361,8 +362,9 @@ func init() {
 		AuraID:      64739,
 		Bonus:       stats.Stats{stats.MP5: 241},
 		Duration:    time.Second * 15,
-		Callback:    core.CallbackOnSpellHitDealt | core.CallbackOnHealDealt | core.CallbackOnPeriodicDamageDealt | core.CallbackOnPeriodicHealDealt,
-		Outcome:     core.OutcomeLanded,
+		Callback:    core.CallbackOnCastLanded | core.CallbackOnPeriodicDamageDealt | core.CallbackOnPeriodicHealDealt,
+		AnyPeriodic: true,
+		HotCasts:    true,
 		ProcSpellID: 64738,
 	})
 	newProcStatBonusEffect(ProcStatBonusEffect{
@@ -392,8 +394,9 @@ func init() {
 		AuraID:      65003,
 		Bonus:       stats.Stats{stats.MP5: 195},
 		Duration:    time.Second * 15,
-		Callback:    core.CallbackOnSpellHitDealt | core.CallbackOnHealDealt | core.CallbackOnPeriodicDamageDealt | core.CallbackOnPeriodicHealDealt,
-		Outcome:     core.OutcomeLanded,
+		Callback:    core.CallbackOnCastLanded | core.CallbackOnPeriodicDamageDealt | core.CallbackOnPeriodicHealDealt,
+		AnyPeriodic: true,
+		HotCasts:    true,
 		ProcSpellID: 65002,
 	})
 	newProcStatBonusEffect(ProcStatBonusEffect{
@@ -424,10 +427,12 @@ func init() {
 		AuraID:      67669,
 		Bonus:       stats.Stats{stats.SpellPower: 590},
 		Duration:    time.Second * 10,
-		Callback:    core.CallbackOnSpellHitDealt,
-		ProcMask:    core.ProcMaskSpellOrProc,
+		Callback:    core.CallbackOnCastComplete,
+		ProcMask:    core.ProcMaskSpellOrProc | core.ProcMaskWeaponProc,
 		Harmful:     true,
 		ProcSpellID: 67670,
+
+		CanProcFromProcs: true,
 	})
 	newProcStatBonusEffect(ProcStatBonusEffect{
 		Name:        "Banner of Victory",
@@ -463,15 +468,14 @@ func init() {
 		ProcSpellID: 33648,
 	})
 	newProcStatBonusEffect(ProcStatBonusEffect{
-		Name:        "Mithril Pocketwatch",
-		ID:          49076,
-		AuraID:      60064,
-		Bonus:       stats.Stats{stats.SpellPower: 590},
-		Duration:    time.Second * 10,
-		Callback:    core.CallbackOnSpellHitDealt,
-		ProcMask:    core.ProcMaskSpellOrProc,
-		Harmful:     true,
-		ProcSpellID: 60063,
+		Name:             "Mithril Pocketwatch",
+		ID:               49076,
+		AuraID:           60064,
+		Bonus:            stats.Stats{stats.SpellPower: 590},
+		Duration:         time.Second * 10,
+		Callback:         core.CallbackOnCastLanded,
+		CanProcFromProcs: true,
+		ProcSpellID:      60063,
 	})
 	newProcStatBonusEffect(ProcStatBonusEffect{
 		Name:        "Ancient Pickled Egg",
@@ -669,9 +673,12 @@ func init() {
 		AuraID:      75466,
 		Bonus:       stats.Stats{stats.SpellPower: 763},
 		Duration:    time.Second * 15,
-		Callback:    core.CallbackOnSpellHitDealt | core.CallbackOnPeriodicDamageDealt,
-		ProcMask:    core.ProcMaskSpellOrProc,
+		Callback:    core.CallbackOnCastComplete,
+		ProcMask:    core.ProcMaskSpellOrProc | core.ProcMaskWeaponProc,
+		Harmful:     true,
 		ProcSpellID: 75465,
+
+		CanProcFromProcs: true,
 	})
 	newProcStatBonusEffect(ProcStatBonusEffect{
 		Name:        "Charred Twilight Scale H",
@@ -679,9 +686,12 @@ func init() {
 		AuraID:      75473,
 		Bonus:       stats.Stats{stats.SpellPower: 861},
 		Duration:    time.Second * 15,
-		Callback:    core.CallbackOnSpellHitDealt | core.CallbackOnPeriodicDamageDealt,
-		ProcMask:    core.ProcMaskSpellOrProc,
+		Callback:    core.CallbackOnCastComplete,
+		ProcMask:    core.ProcMaskSpellOrProc | core.ProcMaskWeaponProc,
+		Harmful:     true,
 		ProcSpellID: 75474,
+
+		CanProcFromProcs: true,
 	})
 
 	core.AddEffectsToTest = true

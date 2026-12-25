@@ -142,25 +142,25 @@ func TestSwiftmendEatsTheHotWithLessTimeLeft(t *testing.T) {
 	}
 }
 
-// Swiftmend takes the target's healing taken once, on the ticks it reads: Tree of Life's 6%.
-// Each tick carries Master Shapeshifter's healing done in the form, as int32(amount × aura 136).
-func TestSwiftmendTakesHealingTakenOnce(t *testing.T) {
+// Swiftmend takes the target's healing taken once, on the ticks it reads: Tree of Life's 6%. The hot's amount carries
+// Master Shapeshifter's healing done, and Spell::EffectHeal multiplies it by that once more.
+func TestSwiftmendTakesHealingDoneTwice(t *testing.T) {
 	sim, druid := healSetup{talents: restoTalents(true), dummies: 1}.build(t)
 	startFight(sim)
 	target := targetDummies(sim)[0]
 	neverCrit(sim, druid)
 
 	druid.Rejuvenation.SkipCastAndApplyEffects(sim, target)
-	amount := math.Floor((338 + power(druid.Rejuvenation.Spell, target, rejuvenationSP)) * rejuvMods)
+	amount := math.Floor((338 + power(druid.Rejuvenation.Spell, target, rejuvenationSP)) * shapeshifter * rejuvMods)
 	tick := math.Floor(float64(int32(float32(amount)*float32(shapeshifter))) * 1.06)
 	if got, want := castHeal(sim, druid.Swiftmend.Spell, target), 1+4*tick; got != want {
 		t.Errorf("Swiftmend healed %v under Tree of Life, want %v", got, want)
 	}
 }
 
-// Strength of Wrynn's 30% is healing done, so the ticks Swiftmend reads take it with the hot caster's healing
-// done, as a Rejuvenation tick does. The sim stands it in on the healed unit's HealingTakenMultiplier.
-func TestSwiftmendTakesStrengthOfWrynn(t *testing.T) {
+// Strength of Wrynn's 30% is healing done, so a Rejuvenation tick takes it once and the ticks Swiftmend reads twice.
+// The sim stands it in on the healed unit's HealingTakenMultiplier.
+func TestSwiftmendTakesStrengthOfWrynnTwice(t *testing.T) {
 	sim, druid := healSetup{dummies: 1}.build(t)
 	startFight(sim)
 	target := targetDummies(sim)[0]
@@ -175,8 +175,37 @@ func TestSwiftmendTakesStrengthOfWrynn(t *testing.T) {
 	if want := math.Floor(amount * 1.3); tick != want {
 		t.Fatalf("a Rejuvenation tick healed %v under Strength of Wrynn, want %v", tick, want)
 	}
-	if got, want := castHeal(sim, druid.Swiftmend.Spell, target), 1+4*tick; got != want {
+	if got, want := castHeal(sim, druid.Swiftmend.Spell, target), 1+4*math.Floor(tick*1.3); got != want {
 		t.Errorf("Swiftmend healed %v under Strength of Wrynn, want %v", got, want)
+	}
+}
+
+// AuraEffect::CalculatePeriodicData works out a hot's amount as it goes on: leaving Tree of Life mid-hot keeps
+// Master Shapeshifter's healing done in every tick left.
+func TestAHotKeepsItsHealingDone(t *testing.T) {
+	sim, druid := healSetup{dummies: 1}.build(t)
+	startFight(sim)
+	target := targetDummies(sim)[0]
+	neverCrit(sim, druid, druid.Regrowth.Spell)
+	for _, spell := range []*core.Spell{druid.Rejuvenation.Spell, druid.Regrowth.Spell, druid.WildGrowth.Spell, druid.Lifebloom.Spell} {
+		hot := spell.Hot(target)
+		tick := func() float64 {
+			before := healed(spell, target)
+			hot.TickOnce(sim)
+			return healed(spell, target) - before
+		}
+		spell.SkipCastAndApplyEffects(sim, target)
+		bare := tick()
+		hot.Cancel(sim)
+
+		druid.AddHealingDonePct(50)
+		spell.SkipCastAndApplyEffects(sim, target)
+		first := tick()
+		near(t, spell.ActionID.String()+"'s tick under 50% healing done", first, bare*1.5, 3)
+		druid.RemoveHealingDonePct(50)
+		// Wild Growth's ticks lose 2% of its amount each
+		near(t, spell.ActionID.String()+"'s next tick without it", tick(), first, first*0.03)
+		hot.Cancel(sim)
 	}
 }
 

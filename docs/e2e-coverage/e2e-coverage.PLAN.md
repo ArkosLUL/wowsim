@@ -63,6 +63,7 @@ The live e2e and the replays leave timing, costs, threat, pets, gear and buffs u
 | Z17c | EC-UPSTREAM3 (G, FS, live) | The server's 2026-11-02 upstream merge (the user's call) |
 | Z17d | EC-UPSTREAM4 (G, FS, live) | The server's 2026-11-16 upstream merge (the user's call) |
 | Z17e | EC-CLASS-FIX13 (G) | The warrior T10 4pc, a Z17d follow-up (the user's call) |
+| Z17f | EC-UPSTREAM5 (G, FS, live) | The server's upstream merges up to 2026-12-20 (the user's call) |
 | Z18 | EC-CORE-FIX13 (G, FS) · EC-PET-FIX11 (live) · EC-CLASS-FIX12 (live) · EC-TOOLS6 | Z15's follow-ups |
 
 U is taken (the UI wave). Versus the INVESTIGATION's order, B7, A3 and A4 moved forward (cheap, independent) and
@@ -6182,6 +6183,157 @@ Cross-review (2026-11-21; report `.wave-loop\z17d-run1\xreview.md`):
 - Goldens: the P1 suites hold, but the item-set rows wear the 4pc: `TestFury-AllItems-YmirjarLord'sBattlegear` dps
   8912.04 to 8928.30 (+0.182%), `TestArms-AllItems-YmirjarLord'sBattlegear` 9041.65 to 9040.76 (-0.010%); not
   promoted. Both match the scratch runs. db.json: unchanged.
+
+### EC-UPSTREAM5 (Z17f, done; changes goldens, full suite; stages: capture, classes, settle, audit, live)
+
+- The live server moved from [ac] `e98ba65bc` to `cf27b0149` (578 non-merge commits, upstream merges `36aa5ea3b`,
+  `25ab67131`, `2dedb3fe8`, `50b0f2639`; 138 SQL files; image rebuilt 2026-12-25). Every committed record, spelldump
+  line and fight log predates it. Fix each change below in the sim, with a unit test per rule from [ac] source, or name
+  the follow-up. `git -C [ac] show <hash>` has each diff; SQL is in `[ac]/data/sql/updates/db_world/`.
+- Runs outside the wave loop: branch `ec-upstream5`, worktree `wowsimwotlk-upstream5`, fast-forwarded into `master`.
+
+**Confirmed against the sim's code:**
+- **Rogue poisons** (`2026_11_16_05`, `spell_bonus_data`): attack power share 0.09 Instant, 0.036 Wound, 0.027 per Deadly
+  tick. `sim/rogue/poisons.go` has 0.1, 0.04 and 0.03, as does `serverdata`'s bonus table.
+- **Off-hand Frost Strike** (12297cf05): a non-physical off-hand weapon strike takes 0.5 × the off-hand damage percent
+  (Nerves of Cold Steel) on its fixed bonus and on its weapon damage, each truncated to int. `frost_strike.go` skips it
+  on purpose, comment included. Check every other non-physical off-hand strike. mod-sim-validation `18e0552` has the rule.
+- **Master Poisoner** (45176, `2026_12_05_03`): aura 197, so crit taken from every attacker, in `spell_group` 1058 with
+  Heart of the Crusader and Totem of Wrath. `MasterPoisonerAura` (`sim/core/debuffs.go`), `sim/rogue/poisons.go` and
+  `sim/optimizer/raidctx/providers_test.go` hold it to the rogue; the raid debuff and the optimizer's providers follow.
+- **Bleeds** (d5111cae9): a bleed mechanic on the spell or any effect sets `SPELL_ATTR0_CU_IGNORE_ARMOR` for the whole
+  spell, so the first hit of Rake (48574), Lacerate (48568) and Savage Rend (53582) ignores armor too. `rake.go`,
+  `lacerate.go` and `pet_abilities.go` cut it. The recaptured `attributesCu` 0x8000 lists every moved spell.
+- **Glyph of Hurricane** (54831, 83049027f): no longer takes 20% off the ticks (`sim/druid/hurricane.go`).
+- **Army of the Dead** (a8aefa166, fb8debdee, d81cfce89): the ghouls run `CombatAI`: Claw on its timer, Leap (47482) tried
+  at engage, retried after 1 s, 20 s after a success; `REACT_DEFENSIVE`. `ghoul_pet.go` returns at once for `isArmy`.
+- **Raise Dead** (4d9d3db7e, d942bf252): 46584 is `COOLDOWN_STARTED_ON_EVENT`: held while the ghoul is out, its 3 min
+  minus Night of the Dead start as it leaves. `raise_dead.go` starts them at the cast.
+- **Hunter pet size** (2469e3e44): no `CreatureFamily` scale any more. `hunterPetReach` (`sim/hunter/pet_abilities.go`), its
+  test and `pets.md` use 1.5 × the family scale.
+- **Fingers of Frost** (fbb8ff6f3, `2026_11_30_01`): triggered spells fire cast-phase procs, and 74396 drops its charge in
+  the cast phase, so a triggered spell pays one at its cast. `applyFingersOfFrost` (`sim/mage/talents.go`) charges those per
+  landed hit. Check every other cast-phase aura that lets triggered spells through (`Aura::GetProcEffectMask`).
+
+**To settle, from [ac] source, then fix or give a verdict:**
+- **Queued casts** (1ecb4da55): a queued cast's GCD starts where the last one ended, so tick delay no longer adds up. Check
+  whether the sim loses a tick per GCD; bots cast without the queue.
+- **Cooldowns** (4a0701f43, 83c8698e4, `SpellHistory`): a category cooldown blocks only the same source (spell or item)
+  and spell family; an on-use item takes each value it leaves unset from its spell; category cooldowns take cooldown
+  mods (Shield Wall, Recklessness, Retaliation); a pet's cooldown starts at its cast; Readiness, Cold Snap and
+  Preparation are rewritten.
+- **Greater Fire Elemental** (127d7b3e1): owned by its totem, and the scaling scripts use `GetSpellModOwner`: its hit,
+  crit and haste copies, and the buffs that reach it (`sim/shaman/fire_elemental_pet.go`).
+- **Trinkets** (`2026_11_28_00`): 60063, 60482 and 64714 take type mask 0x5, 60063 also `ProcFlags` 0x10000
+  (`damage_procs.go`, `stat_bonus_procs.go`; `sim/core/proc_spell_type_test.go` holds the old 64714).
+- **Necrosis, Blood-Caked Blade** (`2026_12_06_02`): proc from Rune Strike; check the off-hand 66217.
+- **Damage shields** (34dc46de5): spell power counts only on the hit (Thorns, Retribution Aura).
+- **Heals:** HoTs snapshot the healing done percent, class-none heals take `DoneTotalMod` (46d96fbe0); HoT casts proc
+  49622, 60490, 60519, 64738, 65002 and 60510 (`2026_12_07_00`); Val'anyr procs on effective healing only (b6d2913cd);
+  54309 and 59352 are heal-only (`2026_11_28_04`).
+- **Procs and costs:** `ALLOW_CAST_WHILE_CASTING` spells no longer count as triggered (86d80753b); power cost aura charges go
+  for a flat or a percent cost (f6d2fb1ba).
+- **Hunter pet autocast** (c3e629753, 54dc2f34c): new conditions; a direct-damage ability recasts through its own debuff.
+- **Threat** (1d6b87358, 191be4ce8): a creature switches victim on its next update, not its 1 s timer.
+- **Faerie Fire** (`2026_12_01_00`): group 1016 loses its stack rule; re-export `spell_groups.json`.
+- **A verdict each:** 4806bdcbc (Glyph of Sunder Armor), 644184a4d (Tricks of the Trade), 7aebe4f79 (Misdirection),
+  a732d2e41 (wand skill), 0427af6d9 (Blood Reserve), `2026_11_20_07` (57989, Glyph of Shadowfiend), `2026_12_02_00` (32216,
+  Victorious), `2026_11_24_01` (62344), `2026_11_21_04` (56648), `2026_11_20_01` (59555).
+
+**Read, no sim change:** 9471e19c2 (Glyph of Backstab: 56800 stays bound to mod-spell-tweaks' script only), 0fcce5356 (the
+sim casts no Hateful Strike), eb1136c11 (only the character sheet's dodge and parry), the attack power mods' split into
+positive and negative fields, `item_template` (no SQL file changes it), mod-spell-tweaks, mod-racial-trait-swap and
+mod-reforging (no commits).
+
+- **Audit:** every remaining commit gets a verdict: bosses in `sim/encounters` (Northrend Beasts' and Anub'arak's timers
+  moved), creature data SQL, map and unit update timing, item sources (`accatalog`, `acdiff`), mod-playerbots against the
+  Playerbot switch.
+- Spelldump: recapture live, rerun `gen_serverdata`; each moved row is a finding.
+- Live, under the server lock (short stages): Raise Dead's cooldown, Army's casts, the pets' reach, Fire Elemental's
+  scaling, then the default e2e, the records and the fight logs the fixes change.
+- **Owns:** the files above, their tests, the spelldump and serverdata, the re-recorded records and logs with their drop
+  lists and README rows, the guide facts its changes make wrong, a new `#### As built` at the end of this section.
+
+#### As built
+
+Stage capture (live server `cf27b0149`):
+- Spelldump: 10,856 spells, 143 moved (the 6 ids an area export leaves out, 11350, 11351, 50689, 65861, 67485 and 69734,
+  exported by hand); `gen_serverdata` rerun; `spell_groups.json` re-exported (1058 gains 45176, 1016 loses its rule,
+  1001 loses 66624).
+
+Stage classes: every "Confirmed" bullet is fixed as written, each with a test that fails on the old code. What the bullets
+don't say:
+- **Off-hand strikes:** Lava Lash (60103) too, through `offSchoolHandPct` (`sim/core/weapon_strike.go`).
+- **Bleeds:** `skipsArmor` (`sim/core/damage_taken.go`) reads the server flag; `SpellFlagApplyArmorReduction` is gone. Deep
+  Wounds (12867) and Piercing Shots (53238) are the talents' ids, so they carry `SpellFlagNoServerData`.
+- **Fingers of Frost:** Improved Blizzard rolls twice a landed tick; live, 28.9% of ticks gave a charge (one roll: 15%).
+- **Nature's Grace** and the cast-phase trinkets follow the same cast-phase rule.
+- **Army of the Dead:** the ghouls rise defensive and wait (`AutoAttacks.NotEngaged`, the aura "Army of the Dead waits") for
+  their owner's first hit after the channel, a hit on him, or a raid boss's 5 s combat pulse (from the source, not measured).
+
+Stage settle (verdicts):
+- **Fixed:** hit-phase trinkets roll on landings, a dot's or hot's cast included (`CallbackOnCastLanded`); a hot's amount
+  takes the healing done percent as it goes on (`Dot.SnapshotHot`), so Swiftmend and Empowered Renew take it twice, as the
+  server does; heals with no damage class take it; 70691 and 70809 take none; Val'anyr needs an effective heal;
+  Hyperspeed Accelerators share category 1141, Glowing Twilight Scale (a paladin spell) no longer does; off-hand Rune Strike procs neither Necrosis nor Blood-Caked Blade; Tricks of
+  the Trade needs damage; Cold Snap resets Deep Freeze; hunter pets' dots wait for their aura.
+- **Already matched:** queued casts, the Fire Elemental's owner, damage shields, power cost charges, Blood Reserve.
+- **Out of the sim's scope:** threat switches, Glyph of Sunder Armor, Misdirection, wand skill, Glyph of Shadowfiend,
+  Victorious, 54309, 59352, 62344, 56648, 59555.
+
+Stage audit (all 578 commits read): two more changes, both boss timers. Gormok (`gormok25h_ai.go`) and Anub'arak
+(`anub25h_ai.go`; Freezing Slash 21 to 28 s and Penetrating Cold's land chance 0.16 in `pool_builder.ts` and its Go mirror).
+No creature stat, update order, item catalog tier or Playerbot rule moved. `tools/database/azerothcore` now reads a NULL in
+`spell_dbc` as "keep the client's value" (8a6fc08da); no live row has one in a column it reads.
+
+Old gaps fixed on the way: tank and health trinkets share the timer of their item's category, not one "defensive" timer;
+Indestructible Potion's cooldown is 1 min, its automatic use waiting for the first to run out; Killing Machine no longer
+rolls off Rune Strike.
+
+Stage live (lock held 28 min; `TestUpstream5…` in mod-sim-validation):
+- As the sim expects: Raise Dead's 180 and 90 s from the ghoul's end, Death Pact included; Claw every 5.05 to 10.18 s, Leap
+  without damage; reach 1.5 for a crocolisk, serpent and wolf; 40 off-hand strikes inside the probe's range; the bleeds'
+  first hits the same at two armor values.
+- One difference, not modelled: beside a mob that fights back (34515) most army ghouls engage about 1 s after they rise,
+  before any hit on the knight. The core path wasn't found.
+- Re-recorded: `simval.jsonl`, `damage.jsonl`, `strikes.jsonl` (103 new, 66974's two kept), `goldchar.jsonl` (the 11
+  rogue records), `buffs.jsonl`, and the logs of ShamanEnhancement, DeathknightFrost, DeathknightFrostUH, DruidFeral,
+  DruidFeralApl and DruidFeralTank. All replay green; nothing dropped.
+
+Goldens (Average rows, all stages together; every suite moved, most by the trinket rows alone):
+
+| Suite | Change | Why |
+|---|---|---|
+| Assassination, Subtlety, Combat | -6.17%, -2.87%, -1.89% DPS | poisons; Assassination's 3% crit no longer adds to the raid's |
+| DK Frost, FrostUH | -4.30%, -3.33% DPS | off-hand Frost Strike |
+| Enhancement | -2.12% DPS | Lava Lash |
+| Feral, FeralApl, FeralTank | +0.36%, +0.17%, +0.27% DPS | bleeds' first hits |
+| BloodTank | +0.48% DPS, +0.52% damage taken | army Claw; rerolled hits |
+| Restoration Druid, Holy Priest, Disc | +1.46%, +0.21%, +0.09% HPS | hot amounts, Swiftmend, Empowered Renew |
+| Protection Warrior | +1.11% damage taken | his two trinkets, sharing no timer, now go off together |
+| the rest | within 0.2% | |
+
+The boss pulse alone: Unholy with an in-fight army +0.4% (300 s) to +1.2% (60 s) in the `unholy_dw_ss` rows.
+
+BiS presets, the tooltip dataset, stat weights and rankings lag for rogues, Frost DKs, Enhancement, engineers with an
+on-use trinket, Restoration Druid and tanks (Anub'arak's timers).
+
+Follow-ups:
+1. Swiftmend and Empowered Renew counting aura 136 twice is a server bug (`Spell::EffectHeal`'s comment is stale): fix it in
+   [ac], then here, or keep modelling it.
+2. Triggered spells with `SpellFlagNoOnCastComplete` (Death Coil 47632, Typhoon, triggered heals) never reach a cast-phase
+   trinket; Black Magic doesn't roll off Infected Wounds.
+3. Trinkets on hand-written rolls: Flow of Knowledge 44912, Purified Lunar Dust 50358, Nibelung 71845 (rolls a cast, the
+   server a hit). Item heals 71607, 71610, 71641 and 69733 take aura 136 on the server.
+4. The automatic use presses two tank trinkets without a category together; staggering them would suit a tank better.
+5. Small old gaps: the rogue T9 charge lost on a missed ability, Blood Reserve healing on an avoided hit, Slivers of Pure
+   Ice's category, the judging paladin's own percents on Judgement of Light, Earth Shield's charge heal landing with
+   nothing dealt, another hunter's pet dot blocking the autocast, Figurine - Monarch Crab (44063) in category 1141 with
+   no category cooldown of its own (another trinket's 20 s would hold it back, the sim lets it go off).
+6. The army against a mob that fights back (above).
+7. Three uitest tests fail, on `master` before this item too: `caps_live.spec.ts` "live values score the reforge
+   suggestions", `caps_reforge.spec.ts` "the phase picker re-ranks" and `rankings.spec.ts` "the homepage and the sim title
+   dropdown link to the rankings".
 
 ### EC-CORE-FIX13 (Z18; changes goldens, full suite; stages: code)
 

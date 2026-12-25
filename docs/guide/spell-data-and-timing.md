@@ -26,7 +26,8 @@ spell is only as right as its id.
     don't reach it, e.g. school crit (71) or a meta gem's crit damage (163).
   - A physical strike's fixed bonus takes its hand's TOTAL_PCT, 0.5 in the off hand, where a death knight's,
     flat mods included, is doubled first: the DBC already halves Threat of Thassarian's (`offHandStrikeFixed`).
-    Other schools take neither (`Spell::EffectWeaponDmg`). The sim's helpers: `sim/core/weapon_strike.go` and
+    Other schools take the off hand's 0.5 × aura 122 and the doubling, no other percent (`offSchoolHandPct`;
+    `Spell::EffectWeaponDmg`). The sim's helpers: `sim/core/weapon_strike.go` and
     `sim/{deathknight,rogue,warrior}/weapon_strikes.go`.
   - Damage a script hands over (`CastCustomSpell`) is dealt exactly, with no roll.
   - Below its MaxLevel, a spell's spell power part scales by (SpellLevel + 6) / level, at most 1

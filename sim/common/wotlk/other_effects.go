@@ -247,8 +247,7 @@ func init() {
 				TickLength:    time.Second * 3,
 				TicksCanCrit:  false,
 				OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, _ bool) {
-					dot.SnapshotBaseDamage = 3572.0 / 4
-					dot.SnapshotHotMultiplier(dot.Spell.CasterHealingMultiplier())
+					dot.SnapshotHot(3572.0/4, dot.Spell.CasterHealingMultiplier(), 0)
 				},
 				OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 					dot.CalcAndDealPeriodicSnapshotHealing(sim, target, dot.OutcomeTick)
@@ -360,12 +359,12 @@ func init() {
 		})
 
 		core.MakeProcTriggerAura(&character.Unit, core.ProcTrigger{
-			Name:       "Val'anyr, Hammer of Ancient Kings Trigger",
-			Callback:   core.CallbackOnHealDealt | core.CallbackOnPeriodicHealDealt,
-			Harmful:    true, // Better name for this would be, 'nonzero'
-			ProcChance: valanyr.Chance,
-			ActionID:   core.ActionID{ItemID: 46017},
-			ICD:        valanyr.ICD,
+			Name:          "Val'anyr, Hammer of Ancient Kings Trigger",
+			Callback:      core.CallbackOnHealDealt | core.CallbackOnPeriodicHealDealt,
+			EffectiveHeal: true,
+			ProcChance:    valanyr.Chance,
+			ActionID:      core.ActionID{ItemID: 46017},
+			ICD:           valanyr.ICD,
 			Handler: func(sim *core.Simulation, _ *core.Spell, _ *core.SpellResult) {
 				activeAura.Activate(sim)
 			},
@@ -869,8 +868,7 @@ func init() {
 					TicksCanCrit:  false,
 					Tick:          core.SpellEffect{Effect: 0, Min: healingPerTick, Max: healingPerTick},
 					OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, _ bool) {
-						dot.SnapshotBaseDamage = dot.Tick.Roll(sim)
-						dot.SnapshotHotMultiplier(dot.Spell.CasterHealingMultiplier())
+						dot.SnapshotHot(dot.Tick.Roll(sim), dot.Spell.CasterHealingMultiplier(), 0)
 					},
 					OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 						dot.CalcAndDealPeriodicSnapshotHealing(sim, target, dot.OutcomeTick)
@@ -1095,11 +1093,12 @@ func init() {
 		})
 
 		core.MakeProcTriggerAura(&character.Unit, core.ProcTrigger{
-			Name:       "Soul Preserver Trigger",
-			Callback:   core.CallbackOnHealDealt,
-			ProcMask:   core.ProcMaskSpellHealing,
-			ProcChance: 0.02,
-			ActionID:   actionID,
+			Name:             "Soul Preserver Trigger",
+			Callback:         core.CallbackOnCastLanded,
+			HotCasts:         true,
+			CanProcFromProcs: true,
+			ProcSpellID:      60510,
+			ActionID:         actionID,
 			Handler: func(sim *core.Simulation, _ *core.Spell, _ *core.SpellResult) {
 				procAura.Activate(sim)
 			},

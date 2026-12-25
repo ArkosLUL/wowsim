@@ -62,8 +62,7 @@ func (druid *Druid) registerWildGrowthSpell() {
 			Tick:          core.SpellEffect{Effect: 0, Min: 206, Max: 206, SP: 0.115},
 			// spell_dru_wild_growth_aura keeps the amount as the tick's base and rewrites it before each tick
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, _ bool) {
-				dot.SnapshotBaseDamage = wholeHot(sim, target, dot, periodic, 0)
-				dot.SnapshotHotMultiplier(1)
+				dot.SnapshotHot(hotBase(sim, target, dot), periodic, 0)
 				decay := float32(wildGrowthTickDecay)
 				if dot.IsActive() {
 					decay = decays[target.UnitIndex]

@@ -323,17 +323,17 @@ dps_results: {
 dps_results: {
  key: "TestHoly-AllItems-DislodgedForeignObject-50348"
  value: {
-  dps: 157.98983
-  tps: 1577.55986
-  hps: 5441.09183
+  dps: 156.27683
+  tps: 1567.16858
+  hps: 5396.41917
  }
 }
 dps_results: {
  key: "TestHoly-AllItems-DislodgedForeignObject-50353"
  value: {
-  dps: 158.17717
-  tps: 1574.42012
-  hps: 5432.96467
+  dps: 155.57717
+  tps: 1556.14685
+  hps: 5355.827
  }
 }
 dps_results: {
@@ -371,9 +371,9 @@ dps_results: {
 dps_results: {
  key: "TestHoly-AllItems-EphemeralSnowflake-50260"
  value: {
-  dps: 155.23733
-  tps: 1597.77635
-  hps: 5496.94817
+  dps: 155.40467
+  tps: 1597.73752
+  hps: 5502.14767
  }
 }
 dps_results: {
@@ -403,9 +403,9 @@ dps_results: {
 dps_results: {
  key: "TestHoly-AllItems-EyeoftheBroodmother-45308"
  value: {
-  dps: 164.13783
-  tps: 1596.57964
-  hps: 5505.323
+  dps: 163.81483
+  tps: 1595.2149
+  hps: 5500.68033
  }
 }
 dps_results: {
@@ -539,9 +539,9 @@ dps_results: {
 dps_results: {
  key: "TestHoly-AllItems-IncisorFragment-37723"
  value: {
-  dps: 158.99417
-  tps: 1557.03605
-  hps: 5348.98717
+  dps: 159.67967
+  tps: 1565.38356
+  hps: 5382.0255
  }
 }
 dps_results: {
@@ -579,9 +579,9 @@ dps_results: {
 dps_results: {
  key: "TestHoly-AllItems-Lavanthor'sTalisman-37872"
  value: {
-  dps: 154.7305
-  tps: 1552.77239
-  hps: 5348.98717
+  dps: 155.399
+  tps: 1561.1029
+  hps: 5382.0255
  }
 }
 dps_results: {
@@ -651,9 +651,9 @@ dps_results: {
 dps_results: {
  key: "TestHoly-AllItems-LightswornGarb"
  value: {
-  dps: 181.67283
-  tps: 1743.30652
-  hps: 6061.659
+  dps: 182.18383
+  tps: 1744.06673
+  hps: 6062.84133
  }
 }
 dps_results: {
@@ -683,9 +683,9 @@ dps_results: {
 dps_results: {
  key: "TestHoly-AllItems-NevermeltingIceCrystal-50259"
  value: {
-  dps: 163.2285
-  tps: 1595.96899
-  hps: 5504.44633
+  dps: 165.33317
+  tps: 1596.91686
+  hps: 5501.96633
  }
 }
 dps_results: {
@@ -891,17 +891,17 @@ dps_results: {
 dps_results: {
  key: "TestHoly-AllItems-SparkofLife-37657"
  value: {
-  dps: 155.40883
-  tps: 1590.5943
-  hps: 5490.62717
+  dps: 155.59783
+  tps: 1591.74466
+  hps: 5496.55967
  }
 }
 dps_results: {
  key: "TestHoly-AllItems-SphereofRedDragon'sBlood-37166"
  value: {
-  dps: 161.36917
-  tps: 1564.34925
-  hps: 5367.77367
+  dps: 161.92867
+  tps: 1564.83956
+  hps: 5367.68933
  }
 }
 dps_results: {
@@ -1011,9 +1011,9 @@ dps_results: {
 dps_results: {
  key: "TestHoly-AllItems-TomeofArcanePhenomena-36972"
  value: {
-  dps: 157.303
-  tps: 1571.86112
-  hps: 5423.672
+  dps: 158.91217
+  tps: 1573.8799
+  hps: 5426.0155
  }
 }
 dps_results: {
@@ -1077,15 +1077,15 @@ dps_results: {
  value: {
   dps: 163.772
   tps: 1605.03433
-  hps: 5824.31717
+  hps: 5811.33617
  }
 }
 dps_results: {
  key: "TestHoly-AllItems-WingedTalisman-37844"
  value: {
-  dps: 157.15983
-  tps: 1589.18116
-  hps: 5496.62333
+  dps: 158.91783
+  tps: 1586.8672
+  hps: 5483.29383
  }
 }
 dps_results: {
@@ -1390,7 +1390,7 @@ ability_results: {
   entries: {
    key: "player|aura|{ItemID: 40093}"
    value: {
-    uptime_s: 238.99379
+    uptime_s: 238.99381
    }
   }
   entries: {

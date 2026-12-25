@@ -46,845 +46,845 @@ character_stats_results: {
 dps_results: {
  key: "TestSubtlety-AllItems-Althor'sAbacus-50359"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-Althor'sAbacus-50366"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-AshtongueTalismanofLethality-32492"
  value: {
-  dps: 6042.66483
-  tps: 4444.76678
+  dps: 5864.23867
+  tps: 4318.0842
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-AustereEarthsiegeDiamond"
  value: {
-  dps: 6145.85183
-  tps: 4518.05789
+  dps: 5966.39283
+  tps: 4390.642
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-Bandit'sInsignia-40371"
  value: {
-  dps: 6240.26783
-  tps: 4587.07358
+  dps: 6055.2895
+  tps: 4455.73896
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-BaubleofTrueBlood-50354"
  value: {
-  dps: 6031.05167
-  tps: 4436.52143
+  dps: 5852.61783
+  tps: 4309.83341
   hps: 93.21667
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-BaubleofTrueBlood-50726"
  value: {
-  dps: 6031.05167
-  tps: 4436.52143
+  dps: 5852.61783
+  tps: 4309.83341
   hps: 93.21667
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-BeamingEarthsiegeDiamond"
  value: {
-  dps: 6171.208
-  tps: 4536.06893
+  dps: 5991.445
+  tps: 4408.4372
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-BlackBruise-50035"
  value: {
-  dps: 6194.69817
-  tps: 4616.4747
+  dps: 6027.19317
+  tps: 4497.48431
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-BlackBruise-50692"
  value: {
-  dps: 6270.43767
-  tps: 4670.87866
+  dps: 6103.19367
+  tps: 4552.07717
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-BlessedRegaliaofUndeadCleansing"
  value: {
-  dps: 4514.789
-  tps: 3339.05894
+  dps: 4389.843
+  tps: 3250.34728
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-BonescytheBattlegear"
  value: {
-  dps: 5434.709
-  tps: 4005.98656
+  dps: 5280.6525
+  tps: 3896.60644
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-BracingEarthsiegeDiamond"
  value: {
-  dps: 6145.85183
-  tps: 4430.78679
+  dps: 5966.39283
+  tps: 4305.91922
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-ChaoticSkyflareDiamond"
  value: {
-  dps: 6271.92017
-  tps: 4607.57457
+  dps: 6090.88783
+  tps: 4479.04161
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-CorpseTongueCoin-50349"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-CorpseTongueCoin-50352"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-CorrodedSkeletonKey-50356"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
   hps: 64
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-DarkmoonCard:Berserker!-42989"
  value: {
-  dps: 6127.71367
-  tps: 4505.2042
+  dps: 5947.837
+  tps: 4377.49177
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-DarkmoonCard:Death-42990"
  value: {
-  dps: 6193.40067
-  tps: 4551.57239
+  dps: 6013.685
+  tps: 4423.97427
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-DarkmoonCard:Greatness-44255"
  value: {
-  dps: 6176.31467
-  tps: 4539.80033
+  dps: 5993.12633
+  tps: 4409.73661
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-Death'sChoice-47464"
  value: {
-  dps: 6456.5515
-  tps: 4738.69657
+  dps: 6262.08567
+  tps: 4600.62582
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-DeathKnight'sAnguish-38212"
  value: {
-  dps: 6104.20167
-  tps: 4488.79902
+  dps: 5924.4685
+  tps: 4361.18847
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-Deathbringer'sWill-50362"
  value: {
-  dps: 6393.9345
-  tps: 4696.54733
+  dps: 6206.9665
+  tps: 4563.80005
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-Deathbringer'sWill-50363"
  value: {
-  dps: 6446.58367
-  tps: 4733.73324
+  dps: 6258.27083
+  tps: 4600.03112
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-Defender'sCode-40257"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-DestructiveSkyflareDiamond"
  value: {
-  dps: 6172.18283
-  tps: 4536.79198
+  dps: 5992.31783
+  tps: 4409.08783
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-DislodgedForeignObject-50348"
  value: {
-  dps: 6188.9935
-  tps: 4553.8828
+  dps: 6005.69017
+  tps: 4423.73744
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-DislodgedForeignObject-50353"
  value: {
-  dps: 6227.6775
-  tps: 4581.24477
+  dps: 6044.17283
+  tps: 4450.95646
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-EffulgentSkyflareDiamond"
  value: {
-  dps: 6145.85183
-  tps: 4518.05789
+  dps: 5966.39283
+  tps: 4390.642
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-EmberSkyflareDiamond"
  value: {
-  dps: 6145.85183
-  tps: 4518.05789
+  dps: 5966.39283
+  tps: 4390.642
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-EnigmaticSkyflareDiamond"
  value: {
-  dps: 6171.208
-  tps: 4536.06893
+  dps: 5991.445
+  tps: 4408.4372
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-EnigmaticStarflareDiamond"
  value: {
-  dps: 6162.015
-  tps: 4529.3834
+  dps: 5982.36283
+  tps: 4401.83036
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-EphemeralSnowflake-50260"
  value: {
-  dps: 6156.558
-  tps: 4529.23651
+  dps: 5983.113
+  tps: 4406.03723
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-EssenceofGossamer-37220"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-EternalEarthsiegeDiamond"
  value: {
-  dps: 6145.85183
-  tps: 4518.05789
+  dps: 5966.39283
+  tps: 4390.642
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-ExtractofNecromanticPower-40373"
  value: {
-  dps: 6173.74383
-  tps: 4539.41087
+  dps: 5997.531
+  tps: 4414.34459
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-EyeoftheBroodmother-45308"
  value: {
-  dps: 6110.0235
-  tps: 4492.6421
+  dps: 5930.3325
+  tps: 4365.06149
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-Figurine-SapphireOwl-42413"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-ForethoughtTalisman-40258"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-ForgeEmber-37660"
  value: {
-  dps: 6085.76417
-  tps: 4475.33273
+  dps: 5906.5565
+  tps: 4348.09528
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-ForlornSkyflareDiamond"
  value: {
-  dps: 6145.85183
-  tps: 4518.05789
+  dps: 5966.39283
+  tps: 4390.642
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-ForlornStarflareDiamond"
  value: {
-  dps: 6145.85183
-  tps: 4518.05789
+  dps: 5966.39283
+  tps: 4390.642
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-FuryoftheFiveFlights-40431"
  value: {
-  dps: 6240.03167
-  tps: 4584.89723
+  dps: 6050.50117
+  tps: 4450.33058
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-FuturesightRune-38763"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-Gladiator'sVestments"
  value: {
-  dps: 5612.72233
-  tps: 4115.16527
+  dps: 5452.51083
+  tps: 4001.41511
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-GlowingTwilightScale-54573"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-GlowingTwilightScale-54589"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-GnomishLightningGenerator-41121"
  value: {
-  dps: 6100.3735
-  tps: 4485.76185
+  dps: 5934.81617
+  tps: 4368.8224
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-Heartpierce-49982"
  value: {
-  dps: 6269.04883
-  tps: 4605.52775
+  dps: 6089.17483
+  tps: 4477.81722
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-Heartpierce-50641"
  value: {
-  dps: 6269.04883
-  tps: 4605.52775
+  dps: 6089.17483
+  tps: 4477.81722
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-IllustrationoftheDragonSoul-40432"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-ImpassiveSkyflareDiamond"
  value: {
-  dps: 6171.208
-  tps: 4536.06893
+  dps: 5991.445
+  tps: 4408.4372
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-ImpassiveStarflareDiamond"
  value: {
-  dps: 6162.015
-  tps: 4529.3834
+  dps: 5982.36283
+  tps: 4401.83036
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-IncisorFragment-37723"
  value: {
-  dps: 6181.59133
-  tps: 4543.4046
+  dps: 6021.05833
+  tps: 4430.14475
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-InsightfulEarthsiegeDiamond"
  value: {
-  dps: 6145.85183
-  tps: 4518.05789
+  dps: 5966.39283
+  tps: 4390.642
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-InvigoratingEarthsiegeDiamond"
  value: {
-  dps: 6173.0485
-  tps: 4537.36752
+  dps: 5992.63483
+  tps: 4409.27381
   hps: 12.73167
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-Lavanthor'sTalisman-37872"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5876.30567
+  tps: 4327.37036
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-MajesticDragonFigurine-40430"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-MeteoriteWhetstone-37390"
  value: {
-  dps: 6222.02917
-  tps: 4575.94854
+  dps: 6038.991
+  tps: 4445.99144
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-NevermeltingIceCrystal-50259"
  value: {
-  dps: 6074.6565
-  tps: 4467.75078
+  dps: 5914.1295
+  tps: 4354.51736
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-OfferingofSacrifice-37638"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-PersistentEarthshatterDiamond"
  value: {
-  dps: 6167.4135
-  tps: 4533.36667
+  dps: 5987.89183
+  tps: 4405.90629
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-PersistentEarthsiegeDiamond"
  value: {
-  dps: 6173.0485
-  tps: 4537.36752
+  dps: 5992.63483
+  tps: 4409.27381
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-PetrifiedScarab-21685"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-PetrifiedTwilightScale-54571"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-PetrifiedTwilightScale-54591"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-PowerfulEarthshatterDiamond"
  value: {
-  dps: 6145.85183
-  tps: 4518.05789
+  dps: 5966.39283
+  tps: 4390.642
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-PowerfulEarthsiegeDiamond"
  value: {
-  dps: 6145.85183
-  tps: 4518.05789
+  dps: 5966.39283
+  tps: 4390.642
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-PurifiedShardoftheGods"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-ReignoftheDead-47316"
  value: {
-  dps: 6185.57567
-  tps: 4545.97922
+  dps: 6007.01767
+  tps: 4419.20304
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-ReignoftheDead-47477"
  value: {
-  dps: 6202.16567
-  tps: 4557.75812
+  dps: 6023.60767
+  tps: 4430.98194
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-RelentlessEarthsiegeDiamond"
  value: {
-  dps: 6269.04883
-  tps: 4605.52775
+  dps: 6089.17483
+  tps: 4477.81722
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-RevitalizingSkyflareDiamond"
  value: {
-  dps: 6145.85183
-  tps: 4518.05789
+  dps: 5966.39283
+  tps: 4390.642
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-RuneofRepulsion-40372"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-SealofthePantheon-36993"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-Shadowblade'sBattlegear"
  value: {
-  dps: 6663.96167
-  tps: 4881.12228
+  dps: 6481.05167
+  tps: 4751.25618
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-ShinyShardoftheGods"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-Sindragosa'sFlawlessFang-50361"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-Slayer'sArmor"
  value: {
-  dps: 4225.10167
-  tps: 3134.48543
+  dps: 4104.97283
+  tps: 3049.19396
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-SliverofPureIce-50339"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-SliverofPureIce-50346"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-SoulPreserver-37111"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-SouloftheDead-40382"
  value: {
-  dps: 6115.808
-  tps: 4496.7491
+  dps: 5936.01083
+  tps: 4369.09311
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-SparkofLife-37657"
  value: {
-  dps: 6117.30917
-  tps: 4499.65159
+  dps: 5936.73017
+  tps: 4371.4405
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-SphereofRedDragon'sBlood-37166"
  value: {
-  dps: 6227.1835
-  tps: 4579.97312
+  dps: 6036.10217
+  tps: 4444.42662
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-StormshroudArmor"
  value: {
-  dps: 4640.17183
-  tps: 3432.75659
+  dps: 4513.63567
+  tps: 3342.91591
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-SwiftSkyflareDiamond"
  value: {
-  dps: 6173.0485
-  tps: 4537.36752
+  dps: 5992.63483
+  tps: 4409.27381
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-SwiftStarflareDiamond"
  value: {
-  dps: 6167.4135
-  tps: 4533.36667
+  dps: 5987.89183
+  tps: 4405.90629
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-SwiftWindfireDiamond"
  value: {
-  dps: 6158.4195
-  tps: 4526.98093
+  dps: 5977.4795
+  tps: 4398.51353
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-TalismanofTrollDivinity-37734"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-TearsoftheVanquished-47215"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-TerrorbladeBattlegear"
  value: {
-  dps: 5727.254
-  tps: 4217.38692
+  dps: 5563.6365
+  tps: 4101.2185
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-TheFistsofFury"
  value: {
-  dps: 5326.60167
-  tps: 3928.07752
+  dps: 5172.16067
+  tps: 3818.42441
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-TheGeneral'sHeart-45507"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5852.56133
+  tps: 4309.7933
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-ThunderingSkyflareDiamond"
  value: {
-  dps: 6209.04833
-  tps: 4564.68848
+  dps: 6028.052
+  tps: 4436.18109
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-TinyAbominationinaJar-50351"
  value: {
-  dps: 6479.72317
-  tps: 4770.04095
+  dps: 6286.11267
+  tps: 4632.57749
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-TinyAbominationinaJar-50706"
  value: {
-  dps: 6512.37633
-  tps: 4794.3067
+  dps: 6317.24183
+  tps: 4655.7612
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-TirelessSkyflareDiamond"
  value: {
-  dps: 6145.85183
-  tps: 4518.05789
+  dps: 5966.39283
+  tps: 4390.642
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-TirelessStarflareDiamond"
  value: {
-  dps: 6145.85183
-  tps: 4518.05789
+  dps: 5966.39283
+  tps: 4390.642
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-TomeofArcanePhenomena-36972"
  value: {
-  dps: 6111.1795
-  tps: 4495.26386
+  dps: 5906.37883
+  tps: 4350.04581
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-TrenchantEarthshatterDiamond"
  value: {
-  dps: 6145.85183
-  tps: 4518.05789
+  dps: 5966.39283
+  tps: 4390.642
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-TrenchantEarthsiegeDiamond"
  value: {
-  dps: 6145.85183
-  tps: 4518.05789
+  dps: 5966.39283
+  tps: 4390.642
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-UndeadSlayer'sBlessedArmor"
  value: {
-  dps: 4813.41317
-  tps: 3551.59902
+  dps: 4678.71033
+  tps: 3455.96
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-VanCleef'sBattlegear"
  value: {
-  dps: 5681.61817
-  tps: 4186.81556
+  dps: 5518.49133
+  tps: 4070.99551
  }
 }
 dps_results: {
  key: "TestSubtlety-AllItems-WingedTalisman-37844"
  value: {
-  dps: 6030.9875
-  tps: 4436.47588
+  dps: 5876.30567
+  tps: 4327.37036
  }
 }
 dps_results: {
  key: "TestSubtlety-Average-Default"
  value: {
-  dps: 6315.15872
-  tps: 4638.87193
+  dps: 6133.75063
+  tps: 4510.07218
  }
 }
 dps_results: {
  key: "TestSubtlety-Settings-BloodElf-p2_hemosub-Subtlety-combat_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 6269.04883
-  tps: 4605.52775
+  dps: 6089.17483
+  tps: 4477.81722
  }
 }
 dps_results: {
  key: "TestSubtlety-Settings-BloodElf-p2_hemosub-Subtlety-combat_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 6269.04883
-  tps: 4605.52775
+  dps: 6089.17483
+  tps: 4477.81722
  }
 }
 dps_results: {
  key: "TestSubtlety-Settings-BloodElf-p2_hemosub-Subtlety-combat_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 6941.815
-  tps: 5100.44323
+  dps: 6752.3225
+  tps: 4965.90356
  }
 }
 dps_results: {
  key: "TestSubtlety-Settings-BloodElf-p2_hemosub-Subtlety-combat_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2904.21167
-  tps: 2182.24337
+  dps: 2821.87267
+  tps: 2123.78268
  }
 }
 dps_results: {
  key: "TestSubtlety-Settings-BloodElf-p2_hemosub-Subtlety-combat_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2904.21167
-  tps: 2182.24337
+  dps: 2821.87267
+  tps: 2123.78268
  }
 }
 dps_results: {
  key: "TestSubtlety-Settings-BloodElf-p2_hemosub-Subtlety-combat_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 2765.77583
-  tps: 2077.06959
+  dps: 2691.18083
+  tps: 2024.10714
  }
 }
 dps_results: {
  key: "TestSubtlety-Settings-Orc-p2_hemosub-Subtlety-combat_expose-FullBuffs-LongMultiTarget"
  value: {
-  dps: 6292.229
-  tps: 4621.53052
+  dps: 6109.9075
+  tps: 4492.08226
  }
 }
 dps_results: {
  key: "TestSubtlety-Settings-Orc-p2_hemosub-Subtlety-combat_expose-FullBuffs-LongSingleTarget"
  value: {
-  dps: 6292.229
-  tps: 4621.53052
+  dps: 6109.9075
+  tps: 4492.08226
  }
 }
 dps_results: {
  key: "TestSubtlety-Settings-Orc-p2_hemosub-Subtlety-combat_expose-FullBuffs-ShortSingleTarget"
  value: {
-  dps: 6952.51
-  tps: 5105.67102
+  dps: 6760.61417
+  tps: 4969.42498
  }
 }
 dps_results: {
  key: "TestSubtlety-Settings-Orc-p2_hemosub-Subtlety-combat_expose-NoBuffs-LongMultiTarget"
  value: {
-  dps: 2907.8315
-  tps: 2184.1288
+  dps: 2825.01733
+  tps: 2125.33074
  }
 }
 dps_results: {
  key: "TestSubtlety-Settings-Orc-p2_hemosub-Subtlety-combat_expose-NoBuffs-LongSingleTarget"
  value: {
-  dps: 2907.8315
-  tps: 2184.1288
+  dps: 2825.01733
+  tps: 2125.33074
  }
 }
 dps_results: {
  key: "TestSubtlety-Settings-Orc-p2_hemosub-Subtlety-combat_expose-NoBuffs-ShortSingleTarget"
  value: {
-  dps: 2750.2725
-  tps: 2063.98739
+  dps: 2676.37417
+  tps: 2011.51957
  }
 }
 dps_results: {
  key: "TestSubtlety-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 5810.92
-  tps: 4268.00662
+  dps: 5643.15933
+  tps: 4148.89654
  }
 }
 dps_results: {
  key: "TestSubtlety-Talents-ShadowDance-Average"
  value: {
-  dps: 6785.51164
-  tps: 4955.96383
+  dps: 6624.13381
+  tps: 4841.38557
  }
 }
 ability_results: {
@@ -1008,8 +1008,8 @@ ability_results: {
     casts: 175.2195
     hits: 174.0135
     crit_pct: 25.70232
-    amount_per_hit: 1753.13925
-    amount: 305069.897
+    amount_per_hit: 1633.68962
+    amount: 284284.0485
    }
   }
   entries: {
@@ -1018,8 +1018,8 @@ ability_results: {
     casts: 155.6415
     hits: 154.61
     crit_pct: 25.5737
-    amount_per_hit: 1756.99382
-    amount: 271648.814
+    amount_per_hit: 1637.36387
+    amount: 253152.828
    }
   }
   entries: {
@@ -1027,8 +1027,8 @@ ability_results: {
    value: {
     casts: 181.658
     hits: 180.409
-    amount_per_hit: 1154.78956
-    amount: 208334.4295
+    amount_per_hit: 1070.94069
+    amount: 193207.339
    }
   }
   entries: {
@@ -1438,8 +1438,8 @@ ability_results: {
     casts: 132.7075
     hits: 131.8015
     crit_pct: 25.75236
-    amount_per_hit: 1756.56065
-    amount: 231517.329
+    amount_per_hit: 1636.74374
+    amount: 215725.2805
    }
   }
   entries: {
@@ -1448,8 +1448,8 @@ ability_results: {
     casts: 146.923
     hits: 145.9075
     crit_pct: 25.59635
-    amount_per_hit: 1762.23612
-    amount: 257123.4665
+    amount_per_hit: 1642.08034
+    amount: 239591.837
    }
   }
   entries: {
@@ -1457,8 +1457,8 @@ ability_results: {
    value: {
     casts: 139.8435
     hits: 138.893
-    amount_per_hit: 1493.93574
-    amount: 207497.2165
+    amount_per_hit: 1385.38168
+    amount: 192419.818
    }
   }
   entries: {

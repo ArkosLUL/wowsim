@@ -64,8 +64,8 @@ layouts come from [ac] `src/server/shared/DataStores/DBCStructure.h` and `DBCfmt
   (no interrupts), -355 Gormok's 10 and 25 normal (no disarm).
 - Spell.dbc field indices: ProcChance 35, DurationIndex 40, Effect 71, DieSides 74, BasePoints 80,
   Aura 95, ItemType 107, MiscValue 110, TriggerSpell 116, Name 136.
-- Cooldown and PPM precedence follow `Player::CastItemCombatSpell` and
-  `Player::AddSpellAndCategoryCooldowns`.
+- A NULL in `spell_dbc` keeps the client's value; in a row the client lacks it's 0 (`DBCDatabaseLoader`).
+- PPM precedence follows `Player::CastItemCombatSpell`, cooldown precedence `SpellHistory::GetCooldownDurations`.
 - Proc-triggered spells and passive auras never start cooldowns (`Spell::SendSpellCooldown`).
 
 ## Characters (`acore_characters`)

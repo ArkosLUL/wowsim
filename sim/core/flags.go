@@ -179,7 +179,6 @@ const (
 	SpellFlagIgnoreResists            SpellFlag = 1 << iota // skip spell resist/armor
 	SpellFlagIgnoreTargetModifiers                          // skip target damage modifiers
 	SpellFlagIgnoreAttackerModifiers                        // skip attacker damage modifiers
-	SpellFlagApplyArmorReduction                            // Forces damage reduction from armor to apply, even if it otherwise wouldn't.
 	SpellFlagCannotBeDodged                                 // SPELL_ATTR7_NO_ATTACK_DODGE
 	SpellFlagCannotBeParried                                // SPELL_ATTR7_NO_ATTACK_PARRY
 	SpellFlagNoActiveDefense                                // SPELL_ATTR0_NO_ACTIVE_DEFENSE: can miss, nothing else

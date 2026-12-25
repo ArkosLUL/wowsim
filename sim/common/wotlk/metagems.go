@@ -100,7 +100,7 @@ func init() {
 			ThreatMultiplier: 1,
 
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-				baseHealing := 0.02 * target.MaxHealth()
+				baseHealing := target.CountPctFromMaxHealth(2) * float64(character.HealingDonePctMultiplier())
 				spell.CalcAndDealHealing(sim, target, baseHealing, spell.OutcomeHealingCrit)
 			},
 		})

@@ -143,7 +143,8 @@ type Spell struct {
 	CritMultiplier           float64
 	// the part of DamageMultiplier that's in the hand's TOTAL_PCT, which a physical weapon hit's flat attack power
 	// bonus doesn't take: an item-restricted aura 79 (Ranged Weapon Specialization on ranged attacks) or the off
-	// hand's SPELL_AURA_MOD_OFFHAND_DAMAGE_PCT (Dual Wield Specialization, Nerves of Cold Steel)
+	// hand's SPELL_AURA_MOD_OFFHAND_DAMAGE_PCT (Dual Wield Specialization, Nerves of Cold Steel). A strike off the
+	// physical school has the latter here alone, DamageMultiplier would count it twice.
 	TotalPctMultiplier float64
 	// its hits are whole strikes: StrikeDamage rolled the base with the hand's TOTAL_PCT inside
 	wholeStrike bool
@@ -739,6 +740,13 @@ func (spell *Spell) ServerSpell() *serverdata.Spell {
 		return nil
 	}
 	return spell.serverSpell
+}
+
+func (spell *Spell) CastsHarmfulMagic() bool {
+	if sd := spell.ServerSpell(); sd != nil {
+		return sd.DmgClass == serverdata.DmgClassMagic && sd.Flags&serverdata.FlagPositive == 0
+	}
+	return !spell.Flags.Matches(SpellFlagHelpful) && spell.ProcMask.Matches(ProcMaskSpellOrProc)
 }
 
 // ServerConflicts lists what the spell declared that its server data rules out, and the server flags an

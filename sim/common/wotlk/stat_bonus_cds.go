@@ -56,10 +56,16 @@ func init() {
 	//newAttackPowerActive(38081, 280, time.Second*20, time.Minute*2)  // Scarab of Isanoth
 	newAttackPowerActive(38761, 248, time.Second*20, time.Minute*2)  // Talon of Hatred
 	newAttackPowerActive(39257, 670, time.Second*20, time.Minute*2)  // Loatheb's Shadow
-	newAttackPowerActive(44014, 432, time.Second*15, time.Minute*2)  // Fezzik's Pocketwatch
 	newAttackPowerActive(45263, 856, time.Second*20, time.Minute*2)  // Wrathstone
 	newAttackPowerActive(46086, 752, time.Second*20, time.Minute*2)  // Platinum Disks of Battle
 	newAttackPowerActive(47734, 1024, time.Second*20, time.Minute*2) // Mark of Supremacy
+
+	sharedFor20s := func(character *core.Character) core.Cooldown {
+		return core.Cooldown{Timer: character.GetOffensiveTrinketCD(), Duration: time.Second * 20}
+	}
+	core.AddEffectsToTest = false
+	core.NewSimpleStatItemActiveEffect(44014, stats.Stats{stats.AttackPower: 432, stats.RangedAttackPower: 432}, time.Second*15, time.Minute*2, sharedFor20s, nil) // Fezzik's Pocketwatch
+	core.AddEffectsToTest = true
 
 	newSpellPowerActive := testFirstOnly(func(itemID int32, bonus float64, duration time.Duration, cooldown time.Duration) {
 		core.NewSimpleStatOffensiveTrinketEffect(itemID, stats.Stats{stats.SpellPower: bonus}, duration, cooldown)
@@ -95,46 +101,37 @@ func init() {
 	newArmorPenActive(37723, 291, time.Second*20, time.Minute*2) // Incisor Fragment
 
 	newHealthActive := testFirstOnly(func(itemID int32, bonus float64, duration time.Duration, cooldown time.Duration) {
-		core.NewSimpleStatDefensiveTrinketEffect(itemID, stats.Stats{stats.Health: bonus}, duration, cooldown)
+		core.NewSimpleStatItemEffect(itemID, stats.Stats{stats.Health: bonus}, duration, cooldown)
 	})
 	newHealthActive(37638, 3025, time.Second*15, time.Minute*3) // Offering of Sacrifice
 	newHealthActive(39292, 3025, time.Second*15, time.Minute*3) // Repelling Charge
-	newHealthActive(42128, 3385, time.Second*15, time.Minute*3) // Battlemaster's Hostility
-	newHealthActive(42129, 3385, time.Second*15, time.Minute*3) // Battlemaster's Accuracy
-	newHealthActive(42130, 3385, time.Second*15, time.Minute*3) // Battlemaster's Avidity
-	newHealthActive(42131, 3385, time.Second*15, time.Minute*3) // Battlemaster's Conviction
-	newHealthActive(42132, 3385, time.Second*15, time.Minute*3) // Battlemaster's Bravery
-	newHealthActive(42133, 4608, time.Second*15, time.Minute*3) // Battlemaster's Fury
-	newHealthActive(42134, 4608, time.Second*15, time.Minute*3) // Battlemaster's Precision
-	newHealthActive(42135, 4608, time.Second*15, time.Minute*3) // Battlemaster's Vivacity
-	newHealthActive(42136, 4608, time.Second*15, time.Minute*3) // Battlemaster's Rage
-	newHealthActive(42137, 4608, time.Second*15, time.Minute*3) // Battlemaster's Ruination
-	newHealthActive(47080, 4610, time.Second*15, time.Minute*3) // Satrina's Impeding Scarab
-	newHealthActive(47088, 5186, time.Second*15, time.Minute*3) // Satrina's Impeding Scarab H
-	newHealthActive(47290, 4610, time.Second*15, time.Minute*3) // Juggernaut's Vitality
-	newHealthActive(47451, 5186, time.Second*15, time.Minute*3) // Juggernaut's Vitality H
-	newHealthActive(50235, 4104, time.Second*15, time.Minute*3) // Ick's Rotting Thumb
+	core.AddEffectsToTest = false
+	core.NewSimpleStatHealthTrinketEffect(42128, 3385, time.Second*15, time.Minute*3) // Battlemaster's Hostility
+	core.NewSimpleStatHealthTrinketEffect(42129, 3385, time.Second*15, time.Minute*3) // Battlemaster's Accuracy
+	core.NewSimpleStatHealthTrinketEffect(42130, 3385, time.Second*15, time.Minute*3) // Battlemaster's Avidity
+	core.NewSimpleStatHealthTrinketEffect(42131, 3385, time.Second*15, time.Minute*3) // Battlemaster's Conviction
+	core.NewSimpleStatHealthTrinketEffect(42132, 3385, time.Second*15, time.Minute*3) // Battlemaster's Bravery
+	core.NewSimpleStatHealthTrinketEffect(42133, 4608, time.Second*15, time.Minute*3) // Battlemaster's Fury
+	core.NewSimpleStatHealthTrinketEffect(42134, 4608, time.Second*15, time.Minute*3) // Battlemaster's Precision
+	core.NewSimpleStatHealthTrinketEffect(42135, 4608, time.Second*15, time.Minute*3) // Battlemaster's Vivacity
+	core.NewSimpleStatHealthTrinketEffect(42136, 4608, time.Second*15, time.Minute*3) // Battlemaster's Rage
+	core.NewSimpleStatHealthTrinketEffect(42137, 4608, time.Second*15, time.Minute*3) // Battlemaster's Ruination
+	core.NewSimpleStatHealthTrinketEffect(47080, 4610, time.Second*15, time.Minute*3) // Satrina's Impeding Scarab
+	core.NewSimpleStatHealthTrinketEffect(47088, 5186, time.Second*15, time.Minute*3) // Satrina's Impeding Scarab H
+	core.NewSimpleStatHealthTrinketEffect(47290, 4610, time.Second*15, time.Minute*3) // Juggernaut's Vitality
+	core.NewSimpleStatHealthTrinketEffect(47451, 5186, time.Second*15, time.Minute*3) // Juggernaut's Vitality H
+	core.NewSimpleStatHealthTrinketEffect(50235, 4104, time.Second*15, time.Minute*3) // Ick's Rotting Thumb
+	core.AddEffectsToTest = true
 
-	newArmorActive := testFirstOnly(func(itemID int32, bonus float64, duration time.Duration, cooldown time.Duration) {
-		core.NewSimpleStatDefensiveTrinketEffect(itemID, stats.Stats{stats.Armor: bonus}, duration, cooldown)
-	})
-	newArmorActive(36993, 3570, time.Second*20, time.Minute*2) // Seal of the Pantheon
-	newArmorActive(45313, 5152, time.Second*20, time.Minute*2) // Furnace Stone
+	core.NewSimpleStatItemEffect(36993, stats.Stats{stats.Armor: 3570}, time.Second*20, time.Minute*2) // Seal of the Pantheon
+	core.AddEffectsToTest = false
+	core.NewSimpleStatOffensiveTrinketEffect(45313, stats.Stats{stats.Armor: 5152}, time.Second*20, time.Minute*2) // Furnace Stone
+	core.AddEffectsToTest = true
 
-	newBlockValueActive := testFirstOnly(func(itemID int32, bonus float64, duration time.Duration, cooldown time.Duration) {
-		//core.NewSimpleStatDefensiveTrinketEffect(itemID, stats.Stats{stats.BlockValue: bonus}, duration, cooldown)
-		// Hack for Lavanthor's Talisman Shared CD being shorter than its effect
-		core.NewSimpleStatItemActiveEffect(itemID, stats.Stats{stats.BlockValue: bonus}, duration, cooldown, func(character *core.Character) core.Cooldown {
-			return core.Cooldown{
-				Timer:    character.GetDefensiveTrinketCD(),
-				Duration: time.Second * 20,
-			}
-		}, nil)
-	})
-	newBlockValueActive(37872, 440, time.Second*40, time.Minute*2) // Lavanthor's Talisman
+	core.NewSimpleStatItemActiveEffect(37872, stats.Stats{stats.BlockValue: 440}, time.Second*40, time.Minute*2, sharedFor20s, nil) // Lavanthor's Talisman
 
 	newDodgeActive := testFirstOnly(func(itemID int32, bonus float64, duration time.Duration, cooldown time.Duration) {
-		core.NewSimpleStatDefensiveTrinketEffect(itemID, stats.Stats{stats.Dodge: bonus}, duration, cooldown)
+		core.NewSimpleStatItemEffect(itemID, stats.Stats{stats.Dodge: bonus}, duration, cooldown)
 	})
 	newDodgeActive(40257, 455, time.Second*20, time.Minute*2) // Defender's Code
 	newDodgeActive(40683, 335, time.Second*20, time.Minute*2) // Valor Medal of the First War
@@ -144,19 +141,19 @@ func init() {
 	newDodgeActive(47735, 512, time.Second*20, time.Minute*2) // Glyph of Indomitability
 
 	newParryActive := testFirstOnly(func(itemID int32, bonus float64, duration time.Duration, cooldown time.Duration) {
-		core.NewSimpleStatDefensiveTrinketEffect(itemID, stats.Stats{stats.Parry: bonus}, duration, cooldown)
+		core.NewSimpleStatItemEffect(itemID, stats.Stats{stats.Parry: bonus}, duration, cooldown)
 	})
 	newParryActive(40372, 375, time.Second*20, time.Minute*2) // Rune of Repulsion
 	newParryActive(46021, 380, time.Second*20, time.Minute*2) // Royal Seal of King Llane
 
 	newSpiritActive := testFirstOnly(func(itemID int32, bonus float64, duration time.Duration, cooldown time.Duration) {
-		core.NewSimpleStatDefensiveTrinketEffect(itemID, stats.Stats{stats.Spirit: bonus}, duration, cooldown)
+		core.NewSimpleStatItemEffect(itemID, stats.Stats{stats.Spirit: bonus}, duration, cooldown)
 	})
 	newSpiritActive(38763, 184, time.Second*20, time.Minute*2) // Futuresight Rune
 	newSpiritActive(39388, 336, time.Second*20, time.Minute*2) // Spirit-World Glass
 
 	newResistsActive := testFirstOnly(func(itemID int32, bonus float64, duration time.Duration, cooldown time.Duration) {
-		core.NewSimpleStatDefensiveTrinketEffect(itemID, stats.Stats{stats.ArcaneResistance: bonus, stats.FireResistance: bonus, stats.FrostResistance: bonus, stats.NatureResistance: bonus, stats.ShadowResistance: bonus}, duration, cooldown)
+		core.NewSimpleStatItemEffect(itemID, stats.Stats{stats.ArcaneResistance: bonus, stats.FireResistance: bonus, stats.FrostResistance: bonus, stats.NatureResistance: bonus, stats.ShadowResistance: bonus}, duration, cooldown)
 	})
 	newResistsActive(50361, 239, time.Second*10, time.Minute*1) // Sindragona's Flawless Fang
 	newResistsActive(50364, 268, time.Second*10, time.Minute*1) // Sindragona's Flawless Fang H

@@ -1,7 +1,6 @@
 package priest
 
 import (
-	"math"
 	"time"
 
 	"github.com/wowsims/wotlk/sim/core"
@@ -29,9 +28,9 @@ func (priest *Priest) registerRenewSpell() {
 
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 				// spell_pri_renew: 5% a rank of every tick of the hot's amount as the target takes it, so 63544
-				// takes the target's terms a second time
+				// takes the healing done percents and the target's terms a second time
 				hot := priest.Renew.Hot(target)
-				tick := hot.TickHealingTaken(target, math.Trunc(hot.SnapshotBaseDamage*priest.renewDotMultiplier()))
+				tick := hot.TickHealingTaken(target, hot.HotTickHealing())
 				baseHealing := float64(5 * priest.Talents.EmpoweredRenew * priest.renewTicks() * int32(tick) / 100)
 				spell.CalcAndDealHealing(sim, target, baseHealing, spell.OutcomeHealingCrit)
 			},
@@ -71,8 +70,8 @@ func (priest *Priest) registerRenewSpell() {
 			TicksCanCrit: false,
 			Tick:         core.SpellEffect{Effect: 0, Min: 280, Max: 280, SP: 0.376},
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, _ bool) {
-				dot.SnapshotBaseDamage = dot.Tick.Roll(sim) + core.PowerBonus(dot.Tick.SP, dot.Spell.HealingPower(target))
-				dot.SnapshotHotMultiplier(dot.Spell.CasterHealingMultiplier())
+				base := dot.Tick.Roll(sim) + core.PowerBonus(dot.Tick.SP, dot.Spell.HealingPower(target))
+				dot.SnapshotHot(base, dot.Spell.CasterHealingMultiplier(), 0)
 			},
 			OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 				dot.CalcAndDealPeriodicSnapshotHealing(sim, target, dot.OutcomeTick)
@@ -95,8 +94,8 @@ func (priest *Priest) renewTicks() int32 {
 	return 5 - core.TernaryInt32(priest.HasMajorGlyph(proto.PriestMajorGlyph_GlyphOfRenew), 1, 0)
 }
 
-// renewDotMultiplier is Renew's SPELLMOD_DOT talents and glyph, what its aura's amount carries. Each tick takes
-// the healing done talents after it.
+// renewDotMultiplier is Renew's SPELLMOD_DOT talents and glyph. Its aura's amount takes the healing done talents
+// beside it (Dot.SnapshotHot).
 func (priest *Priest) renewDotMultiplier() float64 {
 	return 1 *
 		(1 + .02*float64(priest.Talents.SpiritualHealing)) *

@@ -133,7 +133,7 @@ func coalesced(columns []string) string {
 	for i, column := range columns {
 		zero := "0"
 		switch {
-		case column == "name" || strings.HasPrefix(column, "Name_") || strings.HasPrefix(column, "Description_") || strings.HasPrefix(column, "AuraDescription_"):
+		case column == "name":
 			zero = "''"
 		case strings.HasPrefix(column, "spellcooldown_") || strings.HasPrefix(column, "spellcategorycooldown_"):
 			zero = "-1" // unset; 0 would mean no cooldown
@@ -172,6 +172,27 @@ func LoadSpellProcs(db *sql.DB) (map[int32]SpellProc, error) {
 	return procs, rows.Err()
 }
 
+type spellDBCRow struct {
+	id      int32
+	stances sql.Null[uint32]
+	// same order as dbcNumbers and the columns ApplySpellDBCOverrides selects
+	numbers [25]sql.NullInt32
+	texts   [3]sql.NullString
+}
+
+func (s *SpellEntry) dbcNumbers() []*int32 {
+	fields := []*int32{&s.RecoveryTime, &s.CategoryRecoveryTime, &s.ProcChance, &s.DurationIndex}
+	for _, arr := range []*[3]int32{&s.Effect, &s.EffectDieSides, &s.EffectBasePoints, &s.EffectApplyAuraName,
+		&s.EffectItemType, &s.EffectMiscValue, &s.EffectTriggerSpell} {
+		fields = append(fields, &arr[0], &arr[1], &arr[2])
+	}
+	return fields
+}
+
+func quotedColumns(columns []string) string {
+	return "`" + strings.Join(columns, "`, `") + "`"
+}
+
 // ApplySpellDBCOverrides merges acore_world.spell_dbc into the DBC spells. The worldserver lets
 // those rows replace client DBC entries with the same ID and adds server-side spells.
 func ApplySpellDBCOverrides(db *sql.DB, dbc *DBC) (int, error) {
@@ -183,7 +204,7 @@ func ApplySpellDBCOverrides(db *sql.DB, dbc *DBC) (int, error) {
 	}
 	columns = append(columns, "Name_Lang_enUS", "Description_Lang_enUS", "AuraDescription_Lang_enUS")
 
-	rows, err := db.Query("SELECT " + coalesced(columns) + " FROM spell_dbc")
+	rows, err := db.Query("SELECT " + quotedColumns(columns) + " FROM spell_dbc")
 	if err != nil {
 		return 0, err
 	}
@@ -191,39 +212,49 @@ func ApplySpellDBCOverrides(db *sql.DB, dbc *DBC) (int, error) {
 
 	count := 0
 	for rows.Next() {
-		spell := &SpellEntry{}
-		dest := []any{&spell.ID, &spell.Stances, &spell.RecoveryTime, &spell.CategoryRecoveryTime, &spell.ProcChance, &spell.DurationIndex}
-		for _, arr := range []*[3]int32{&spell.Effect, &spell.EffectDieSides, &spell.EffectBasePoints, &spell.EffectApplyAuraName,
-			&spell.EffectItemType, &spell.EffectMiscValue, &spell.EffectTriggerSpell} {
-			dest = append(dest, &arr[0], &arr[1], &arr[2])
+		var row spellDBCRow
+		dest := []any{&row.id, &row.stances}
+		for i := range row.numbers {
+			dest = append(dest, &row.numbers[i])
 		}
-		dest = append(dest, &spell.Name, &spell.Description, &spell.AuraDescription)
+		for i := range row.texts {
+			dest = append(dest, &row.texts[i])
+		}
 
 		if err := rows.Scan(dest...); err != nil {
 			return 0, err
 		}
-		dbc.Spells[spell.ID] = overrideSpell(dbc.Spells[spell.ID], spell)
+		dbc.Spells[row.id] = overrideSpell(dbc.Spells[row.id], row)
 		count++
 	}
 	return count, rows.Err()
 }
 
 // overrideSpell applies a spell_dbc row over the client spell with the same ID, if any. Like
-// DBCDatabaseLoader, it keeps the client's text where the row's string column is empty.
-func overrideSpell(client, row *SpellEntry) *SpellEntry {
-	if client == nil {
-		return row
+// DBCDatabaseLoader, it keeps the client's number where the row's column is NULL, and its text where it's empty.
+func overrideSpell(client *SpellEntry, row spellDBCRow) *SpellEntry {
+	spell := SpellEntry{ID: row.id}
+	if client != nil {
+		spell = *client
 	}
-	if row.Name == "" {
-		row.Name = client.Name
+	if row.stances.Valid {
+		spell.Stances = row.stances.V
 	}
-	if row.Description == "" {
-		row.Description = client.Description
+	overrideNumbers(spell.dbcNumbers(), row.numbers[:])
+	for i, text := range []*string{&spell.Name, &spell.Description, &spell.AuraDescription} {
+		if row.texts[i].String != "" {
+			*text = row.texts[i].String
+		}
 	}
-	if row.AuraDescription == "" {
-		row.AuraDescription = client.AuraDescription
+	return &spell
+}
+
+func overrideNumbers(fields []*int32, columns []sql.NullInt32) {
+	for i, field := range fields {
+		if columns[i].Valid {
+			*field = columns[i].Int32
+		}
 	}
-	return row
 }
 
 // ApplySpellCooldownOverrides applies acore_world.spell_cooldown_overrides, which the worldserver

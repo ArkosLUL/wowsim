@@ -192,8 +192,7 @@ func (paladin *Paladin) registerInfusionOfLight() {
 			TickLength:    time.Second,
 			TicksCanCrit:  false,
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, _ bool) {
-				dot.SnapshotBaseDamage = infusion.hotAmount
-				dot.SnapshotHotMultiplier(1)
+				dot.SnapshotHot(infusion.hotAmount, 1, 0)
 			},
 			OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 				dot.CalcAndDealPeriodicSnapshotHealing(sim, target, dot.OutcomeTick)

@@ -134,7 +134,7 @@ func (s *Spell) GCDRange() (lo, hi int32) {
 	return min(max(lo, 1000), 1500), min(max(hi, 1000), 1500)
 }
 
-// CooldownRange is Player::AddSpellAndCategoryCooldowns for one of the two cooldowns: base * pct + flat,
+// CooldownRange is SpellHistory::StartCooldown for one of the two cooldowns: base * pct + flat,
 // no lower than 0. SPELL_ATTR6_NO_CATEGORY_COOLDOWN_MODS keeps the category cooldown unmodified.
 func (s *Spell) CooldownRange(baseMs int32, category bool) (lo, hi int32) {
 	if category && s.Attributes[6]&attr6NoCategoryCooldownMods != 0 {

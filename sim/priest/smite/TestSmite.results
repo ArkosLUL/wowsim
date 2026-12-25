@@ -266,8 +266,8 @@ dps_results: {
 dps_results: {
  key: "TestSmite-AllItems-EphemeralSnowflake-50260"
  value: {
-  dps: 3037.279
-  tps: 2562.35175
+  dps: 3030.46933
+  tps: 2557.61989
  }
 }
 dps_results: {
@@ -294,8 +294,8 @@ dps_results: {
 dps_results: {
  key: "TestSmite-AllItems-EyeoftheBroodmother-45308"
  value: {
-  dps: 3147.79783
-  tps: 2654.82245
+  dps: 3147.324
+  tps: 2654.40869
  }
 }
 dps_results: {
@@ -385,8 +385,8 @@ dps_results: {
 dps_results: {
  key: "TestSmite-AllItems-GnomishLightningGenerator-41121"
  value: {
-  dps: 3114.35283
-  tps: 2633.70412
+  dps: 3107.1725
+  tps: 2628.47722
  }
 }
 dps_results: {
@@ -420,8 +420,8 @@ dps_results: {
 dps_results: {
  key: "TestSmite-AllItems-IncisorFragment-37723"
  value: {
-  dps: 3044.14617
-  tps: 2569.47622
+  dps: 3026.70267
+  tps: 2556.13435
  }
 }
 dps_results: {
@@ -455,8 +455,8 @@ dps_results: {
 dps_results: {
  key: "TestSmite-AllItems-Lavanthor'sTalisman-37872"
  value: {
-  dps: 3044.14617
-  tps: 2569.47622
+  dps: 3026.70267
+  tps: 2556.13435
  }
 }
 dps_results: {
@@ -476,8 +476,8 @@ dps_results: {
 dps_results: {
  key: "TestSmite-AllItems-NevermeltingIceCrystal-50259"
  value: {
-  dps: 3143.0545
-  tps: 2651.12605
+  dps: 3122.15233
+  tps: 2634.63792
  }
 }
 dps_results: {
@@ -665,15 +665,15 @@ dps_results: {
 dps_results: {
  key: "TestSmite-AllItems-SparkofLife-37657"
  value: {
-  dps: 3145.5735
-  tps: 2657.07542
+  dps: 3138.661
+  tps: 2653.42535
  }
 }
 dps_results: {
  key: "TestSmite-AllItems-SphereofRedDragon'sBlood-37166"
  value: {
-  dps: 3074.0595
-  tps: 2593.70829
+  dps: 3064.39717
+  tps: 2586.96415
  }
 }
 dps_results: {
@@ -756,8 +756,8 @@ dps_results: {
 dps_results: {
  key: "TestSmite-AllItems-TomeofArcanePhenomena-36972"
  value: {
-  dps: 3081.28167
-  tps: 2599.82529
+  dps: 3085.42083
+  tps: 2603.41305
  }
 }
 dps_results: {
@@ -791,8 +791,8 @@ dps_results: {
 dps_results: {
  key: "TestSmite-AllItems-WingedTalisman-37844"
  value: {
-  dps: 3178.4975
-  tps: 2682.01992
+  dps: 3164.1905
+  tps: 2671.08605
  }
 }
 dps_results: {

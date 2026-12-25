@@ -30,7 +30,7 @@ type ItemSpell struct {
 }
 
 // CooldownMs returns the item's cooldown for the spell, or -1 when the item leaves it to the spell
-// (Player::AddSpellAndCategoryCooldowns only falls back when both item cooldowns are unset).
+// (SpellHistory::GetCooldownDurations: a proc or equip spell only falls back when both item cooldowns are unset).
 func (s ItemSpell) CooldownMs() int32 {
 	if s.Cooldown < 0 && s.CategoryCooldown < 0 {
 		return -1

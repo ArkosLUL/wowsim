@@ -42,12 +42,19 @@ func addAnub25H(bossPrefix string) {
 	})
 }
 
+const (
+	freezingSlashMin = 21 * time.Second
+	freezingSlashMax = 28 * time.Second
+)
+
 type Anub25HAI struct {
 	Target *core.Target
 
 	FreezingSlash     *core.Spell
 	LeechingSwarm     *core.Spell
 	LeechingSwarmHeal *core.Spell
+
+	nextFreezingSlash time.Duration
 }
 
 func NewAnub25HAI() core.AIFactory {
@@ -62,7 +69,13 @@ func (ai *Anub25HAI) Initialize(target *core.Target, _ *proto.Target) {
 	ai.registerLeechingSwarmSpell(target)
 }
 
-func (ai *Anub25HAI) Reset(*core.Simulation) {
+func (ai *Anub25HAI) Reset(sim *core.Simulation) {
+	ai.scheduleFreezingSlash(sim)
+}
+
+func (ai *Anub25HAI) scheduleFreezingSlash(sim *core.Simulation) {
+	spread := float64(freezingSlashMax - freezingSlashMin)
+	ai.nextFreezingSlash = sim.CurrentTime + freezingSlashMin + time.Duration(spread*sim.RandomFloat("Freezing Slash AI"))
 }
 
 func (ai *Anub25HAI) registerFreezingSlashSpell(target *core.Target) {
@@ -75,10 +88,6 @@ func (ai *Anub25HAI) registerFreezingSlashSpell(target *core.Target) {
 		Flags:       core.SpellFlagIgnoreResists,
 
 		Cast: core.CastConfig{
-			CD: core.Cooldown{
-				Timer:    target.NewTimer(),
-				Duration: time.Second * 20,
-			},
 			DefaultCast: core.Cast{
 				GCD: time.Millisecond * 1620,
 			},
@@ -185,18 +194,13 @@ func (ai *Anub25HAI) ExecuteCustomRotation(sim *core.Simulation) {
 		return
 	}
 
-	if ai.Target.CurrentTarget != nil &&
-		ai.FreezingSlash.IsReady(sim) &&
-		sim.CurrentTime >= ai.FreezingSlash.CD.Duration {
-		// Based on log analysis, Freezing Slash appears to have a ~30% chance to "proc" on every 1.62 second server tick once it is off cooldown.
-		procRoll := sim.RandomFloat("Freezing Slash AI")
-
-		if procRoll < 0.3 {
+	if sim.CurrentTime >= ai.nextFreezingSlash {
+		ai.scheduleFreezingSlash(sim)
+		if ai.Target.CurrentTarget != nil {
 			ai.FreezingSlash.Cast(sim, ai.Target.CurrentTarget)
 			return
 		}
 	}
 
-	// 1.62s is this AI's own decision cadence, not a real server tick.
-	ai.Target.WaitUntil(sim, sim.CurrentTime+time.Millisecond*1620)
+	ai.Target.WaitUntil(sim, ai.nextFreezingSlash)
 }

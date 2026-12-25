@@ -833,6 +833,72 @@ func TestServerDataConflicts(t *testing.T) {
 	declarations.verify(t)
 }
 
+// Unit::IsDamageReducedByArmor goes by SPELL_ATTR0_CU_IGNORE_ARMOR, which SpellMgr puts on every spell with a
+// bleed effect: its first hit skips armor like its ticks. Any other physical spell meets it, dots included.
+func TestBleedsSkipArmor(t *testing.T) {
+	env, _, _ := core.NewEnvironment(presetNamed("Fire").raid(), core.MakeSingleTargetEncounter(0), false)
+	unit := &env.Raid.Parties[0].Players[0].GetCharacter().Unit
+	table := unit.AttackTables[env.Encounter.TargetUnits[0].UnitIndex]
+	for _, tc := range []struct {
+		name  string
+		id    int32
+		skips bool
+	}{
+		{"Deep Wounds", 12721, true},
+		{"Rend", 47465, true},
+		{"Lacerate", 48568, true},
+		{"Rake", 48574, true},
+		{"Rupture", 48672, true},
+		{"Garrote", 48676, true},
+		{"Rip", 49800, true},
+		{"Savage Rend", 53582, true},
+		{"the pet's Rake", 59886, true},
+		{"Shred", 48572, false},
+		{"Pin", 53548, false},
+		{"Gormok's Impale", 66331, false},
+	} {
+		spell := unit.RegisterSpell(core.SpellConfig{ActionID: core.ActionID{SpellID: tc.id, Tag: 99}, SpellSchool: core.SpellSchoolPhysical})
+		if spell.ServerSpell() == nil {
+			t.Fatalf("%s has no server data", tc.name)
+		}
+		armor := table.GetArmorDamageModifier(spell)
+		if armor >= 1 {
+			t.Fatalf("armor leaves x%v of a physical hit", armor)
+		}
+		want := armor
+		if tc.skips {
+			want = 1
+		}
+		for _, isPeriodic := range []bool{false, true} {
+			if got := spell.ResistanceMultiplier(nil, isPeriodic, table); got != want {
+				t.Errorf("%s, periodic %v: x%v left, want x%v", tc.name, isPeriodic, got, want)
+			}
+		}
+	}
+}
+
+// Both bleeds go by their talent's id, whose server spell has no bleed effect.
+func TestTalentBleedsSkipArmor(t *testing.T) {
+	for _, tc := range []struct {
+		preset string
+		id     int32
+	}{
+		{"Fury", 12867},
+		{"MM", 53238},
+	} {
+		env, _, _ := core.NewEnvironment(presetNamed(tc.preset).raid(), core.MakeSingleTargetEncounter(0), false)
+		unit := &env.Raid.Parties[0].Players[0].GetCharacter().Unit
+		bleed := unit.GetSpell(core.ActionID{SpellID: tc.id})
+		if bleed == nil {
+			t.Fatalf("%s has no %d", tc.preset, tc.id)
+		}
+		table := unit.AttackTables[env.Encounter.TargetUnits[0].UnitIndex]
+		if got := bleed.ResistanceMultiplier(nil, true, table); got != 1 {
+			t.Errorf("%s's %d: armor leaves x%v of a tick, want all of it", tc.preset, tc.id, got)
+		}
+	}
+}
+
 // RegisterSpell against spells no entry covers, and one an entry keeps as declared.
 func TestServerDataApplied(t *testing.T) {
 	env, _, _ := core.NewEnvironment(presetNamed("Fire").raid(), core.MakeSingleTargetEncounter(0), false)

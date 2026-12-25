@@ -170,6 +170,10 @@ func applyDebuffEffects(target *Unit, targetIdx int, debuffs *proto.Debuffs, rai
 		MakePermanent(TotemOfWrathDebuff(target))
 	}
 
+	if debuffs.MasterPoisoner {
+		MakePermanent(MasterPoisonerDebuff(target, 3))
+	}
+
 	if debuffs.HeartOfTheCrusader && targetIdx == 0 {
 		MakePermanent(HeartOfTheCrusaderDebuff(target, 3))
 	}
@@ -268,13 +272,14 @@ func JudgementOfLightAura(target *Unit) *Aura {
 				return
 			}
 
-			// spell_pal_judgement_of_light_heal: 20267 for 2% of the attacker's max health. The judging paladin is
-			// its original caster, so the healing done and its threat are his, and no done percent or crit
-			// reaches it (no damage class, no bonus row). One row on the attacker, whichever judged target he hit.
+			// spell_pal_judgement_of_light_heal: 20267 for 2% of the attacker's max health, with no crit (no damage
+			// class). The judging paladin is its original caster, so its threat is his, and so are the healing done
+			// percents it takes: only Strength of Wrynn's is counted, the debuff doesn't know the paladin. One row on
+			// the attacker, whichever judged target he hit.
 			if unit.judgementOfLightMetrics == nil {
 				unit.judgementOfLightMetrics = unit.NewHealthMetrics(ActionID{SpellID: 20267})
 			}
-			unit.GainHealth(sim, wholeHeal(unit.CountPctFromMaxHealth(2)*unit.HealingTakenPctMultiplier()), unit.judgementOfLightMetrics)
+			unit.GainHealing(sim, unit.CountPctFromMaxHealth(2), unit.judgementOfLightMetrics)
 		},
 	})
 }
@@ -887,8 +892,7 @@ func MarkOfBloodAura(target *Unit, caster *Unit) *Aura {
 				}
 				healed[victim] = metrics
 			}
-			// no damage class or bonus row, so no done percents, only the healing taken auras
-			victim.GainHealth(sim, wholeHeal(victim.CountPctFromMaxHealth(4)*victim.HealingTakenPctMultiplier()), metrics)
+			victim.GainHealing(sim, victim.CountPctFromMaxHealth(4), metrics)
 		}
 		aura.RemoveStack(sim)
 	}
@@ -957,23 +961,8 @@ func TotemOfWrathDebuff(target *Unit) *Aura {
 	return minorCritDebuffAura(target, "Totem of Wrath Debuff", ActionID{SpellID: 30708}, time.Minute*5, 3*CritRatingPerCritChance)
 }
 
-// MasterPoisonerAura is the debuff 45176, SPELL_AURA_MOD_CRIT_CHANCE_FOR_CASTER
-// (Unit::GetUnitCriticalChance, Unit::SpellTakenCritChance): it only raises crit chance for the rogue
-// whose poison carries it, so it's registered on that caster, not the target. sim/rogue/poisons.go
-// toggles it with its own Deadly/Wound Poison debuff.
-func MasterPoisonerAura(caster *Unit, points int32) *Aura {
-	critBonus := float64(points) * CritRatingPerCritChance
-	return caster.GetOrRegisterAura(Aura{
-		Label:    "Master Poisoner",
-		ActionID: ActionID{SpellID: 58410},
-		Duration: time.Second * 15,
-		OnGain: func(aura *Aura, sim *Simulation) {
-			aura.Unit.AddStatsDynamic(sim, stats.Stats{stats.MeleeCrit: critBonus, stats.SpellCrit: critBonus})
-		},
-		OnExpire: func(aura *Aura, sim *Simulation) {
-			aura.Unit.AddStatsDynamic(sim, stats.Stats{stats.MeleeCrit: -critBonus, stats.SpellCrit: -critBonus})
-		},
-	})
+func MasterPoisonerDebuff(target *Unit, points int32) *Aura {
+	return minorCritDebuffAura(target, "Master Poisoner-"+strconv.Itoa(int(points)), ActionID{SpellID: 45176}, time.Second*15, float64(points)*CritRatingPerCritChance)
 }
 
 func HeartOfTheCrusaderDebuff(target *Unit, points int32) *Aura {

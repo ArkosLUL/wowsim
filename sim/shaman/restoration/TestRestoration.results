@@ -392,8 +392,8 @@ dps_results: {
 dps_results: {
  key: "TestRestoration-AllItems-EyeoftheBroodmother-45308"
  value: {
-  tps: 2364.98618
-  hps: 4530.28167
+  tps: 2364.40026
+  hps: 4529.10983
  }
 }
 dps_results: {
@@ -441,8 +441,8 @@ dps_results: {
 dps_results: {
  key: "TestRestoration-AllItems-FrostWitch'sGarb"
  value: {
-  tps: 2609.24311
-  hps: 5046.04133
+  tps: 2610.4372
+  hps: 5047.30033
  }
 }
 dps_results: {
@@ -812,8 +812,8 @@ dps_results: {
 dps_results: {
  key: "TestRestoration-AllItems-SparkofLife-37657"
  value: {
-  tps: 2329.06451
-  hps: 4455.2045
+  tps: 2328.12801
+  hps: 4454.24617
  }
 }
 dps_results: {
@@ -896,8 +896,8 @@ dps_results: {
 dps_results: {
  key: "TestRestoration-AllItems-Thrall'sGarb"
  value: {
-  tps: 2451.59663
-  hps: 4716.88317
+  tps: 2451.64588
+  hps: 4716.98167
  }
 }
 dps_results: {
@@ -1023,7 +1023,7 @@ dps_results: {
  key: "TestRestoration-AllItems-Val'anyr,HammerofAncientKings-46017"
  value: {
   tps: 2325.91443
-  hps: 4653.86133
+  hps: 4652.75183
  }
 }
 dps_results: {

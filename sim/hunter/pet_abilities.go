@@ -5,7 +5,6 @@ import (
 	"time"
 
 	"github.com/wowsims/wotlk/sim/core"
-	"github.com/wowsims/wotlk/sim/core/proto"
 	"github.com/wowsims/wotlk/sim/core/stats"
 )
 
@@ -499,8 +498,6 @@ func (hp *HunterPet) newPin() *core.Spell {
 		ActionID:    core.ActionID{SpellID: 53548},
 		SpellSchool: core.SpellSchoolPhysical,
 		ProcMask:    core.ProcMaskEmpty,
-		// a root, not a bleed, so armor cuts its ticks (Unit::IsDamageReducedByArmor)
-		Flags: core.SpellFlagApplyArmorReduction,
 
 		Cast: core.CastConfig{
 			CD: core.Cooldown{
@@ -565,6 +562,10 @@ func (hp *HunterPet) newPoisonSpit() *core.Spell {
 			},
 		},
 
+		ExtraCastCondition: func(_ *core.Simulation, target *core.Unit) bool {
+			return !hp.specialAbility.Dot(target).IsActive()
+		},
+
 		DamageMultiplier: 1 * hp.hunterOwner.markedForDeathMultiplier(),
 		ThreatMultiplier: 1,
 
@@ -606,53 +607,12 @@ func (hp *HunterPet) newPoisonSpit() *core.Spell {
 	})
 }
 
-// hunterPetScales is Pet::GetNativeObjectScale for a pet of level 60 or more: its family's maxScale in
-// CreatureFamily.dbc, or 1 for the families the function pins there.
-var hunterPetScales = map[proto.Hunter_Options_PetType]float32{
-	proto.Hunter_Options_Bat:         0.63,
-	proto.Hunter_Options_Bear:        1,
-	proto.Hunter_Options_BirdOfPrey:  0.8,
-	proto.Hunter_Options_Boar:        1,
-	proto.Hunter_Options_CarrionBird: 0.9,
-	proto.Hunter_Options_Cat:         1.1,
-	proto.Hunter_Options_Chimaera:    1,
-	proto.Hunter_Options_CoreHound:   1,
-	proto.Hunter_Options_Crab:        1,
-	proto.Hunter_Options_Crocolisk:   0.6,
-	proto.Hunter_Options_Devilsaur:   1,
-	proto.Hunter_Options_Dragonhawk:  0.65,
-	proto.Hunter_Options_Gorilla:     1,
-	proto.Hunter_Options_Hyena:       0.9,
-	proto.Hunter_Options_Moth:        0.65,
-	proto.Hunter_Options_NetherRay:   1,
-	proto.Hunter_Options_Raptor:      0.8,
-	proto.Hunter_Options_Ravager:     0.9,
-	proto.Hunter_Options_Rhino:       1,
-	proto.Hunter_Options_Scorpid:     1,
-	proto.Hunter_Options_Serpent:     0.8,
-	proto.Hunter_Options_Silithid:    1,
-	proto.Hunter_Options_Spider:      1,
-	proto.Hunter_Options_SpiritBeast: 1.1,
-	proto.Hunter_Options_SporeBat:    0.9,
-	proto.Hunter_Options_Tallstrider: 0.8,
-	proto.Hunter_Options_Turtle:      1,
-	proto.Hunter_Options_WarpStalker: 1,
-	proto.Hunter_Options_Wasp:        1,
-	proto.Hunter_Options_WindSerpent: 1,
-	proto.Hunter_Options_Wolf:        1,
-	proto.Hunter_Options_Worm:        1,
-}
-
-// hunterPetReach is a pet's reach before any scale aura, DEFAULT_COMBAT_REACH times its family's scale
-// (Creature::SetObjectScale). It stops at the pull and keeps that spot under Bloodlust.
-func hunterPetReach(petType proto.Hunter_Options_PetType) float64 {
-	return 1.5 * float64(hunterPetScales[petType])
-}
+const hunterPetReach = 1.5
 
 // standAtReachOf stands the pet where its chase mostly stops: PetAI's path to a spot at the target's reach comes back
 // incomplete, so DispatchSplineToPosition falls back to GetNearPoint2D's ring point, both reaches out from the centre.
 func (hp *HunterPet) standAtReachOf(target *core.Unit) {
-	hp.DistanceFromTarget = target.EnemyCombatReach + hunterPetReach(hp.hunterOwner.Options.PetType)
+	hp.DistanceFromTarget = target.EnemyCombatReach + hunterPetReach
 }
 
 func (hp *HunterPet) newRake() *core.Spell {
@@ -721,8 +681,7 @@ func (hp *HunterPet) newSavageRend() *core.Spell {
 		ActionID:    actionID,
 		SpellSchool: core.SpellSchoolPhysical,
 		ProcMask:    core.ProcMaskSpellDamage,
-		// a bleed: armor cuts the first hit, not the ticks (Unit::IsDamageReducedByArmor)
-		Flags: core.SpellFlagMeleeMetrics | core.SpellFlagIncludeTargetBonusDamage,
+		Flags:       core.SpellFlagMeleeMetrics | core.SpellFlagIncludeTargetBonusDamage,
 
 		FocusCost: core.FocusCostOptions{
 			Cost: 20,
@@ -802,6 +761,10 @@ func (hp *HunterPet) newScorpidPoison() *core.Spell {
 				Timer:    hp.NewTimer(),
 				Duration: hp.hunterOwner.applyLongevity(time.Second * 10),
 			},
+		},
+
+		ExtraCastCondition: func(_ *core.Simulation, target *core.Unit) bool {
+			return !hp.specialAbility.Dot(target).IsActive()
 		},
 
 		DamageMultiplier: 1 * hp.hunterOwner.markedForDeathMultiplier(),
@@ -914,6 +877,13 @@ func (hp *HunterPet) newSporeCloud() *core.Spell {
 				Timer:    hp.NewTimer(),
 				Duration: hp.hunterOwner.applyLongevity(time.Second * 10),
 			},
+		},
+
+		ExtraCastCondition: func(_ *core.Simulation, target *core.Unit) bool {
+			debuff := debuffs.Get(target)
+			minorArmor := debuff.ExclusiveEffects[0]
+			active := minorArmor.Category.GetHighestPrioActiveEffect()
+			return !debuff.IsActive() && !hp.specialAbility.AOEDot().IsActive() && (active == nil || active.Priority <= minorArmor.Priority)
 		},
 
 		DamageMultiplier: 1 * hp.hunterOwner.markedForDeathMultiplier(),
